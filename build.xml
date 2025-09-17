@@ -1,0 +1,48 @@
+<project name="AlgoCompiler" default="dist" basedir=".">
+	<description>
+		Algo compiler
+	</description>
+
+	<property name="src" location="src"/>
+	<property name="antlr_build" location="build/antlr"/>
+	<property name="java_build" location="build/java"/>
+	<property name="dist" location="dist"/>
+
+	<target name="init">
+		<tstamp/>
+		<mkdir dir="${antlr_build}"/>
+		<mkdir dir="${java_build}"/>
+	</target>
+
+	<target name="antlr" depends="init" description="compile the grammars">
+		<java classname="org.antlr.v4.Tool" fork="true" failonerror="true">
+			<arg value="-Werror"/>
+			<arg value="-o"/>
+			<arg path="${antlr_build}"/>
+			<arg path="${src}/Algo.g4"/>
+		</java>
+	</target>
+
+	<target name="compile" depends="init,antlr" description="compile the source">
+		<javac srcdir="${antlr_build}" destdir="${java_build}" includeantruntime="true"/>
+		<javac srcdir="${src}" destdir="${java_build}" includeantruntime="true"/>
+	</target>
+
+	<target name="dist" depends="compile" description="generate the distribution">
+		<mkdir dir="${dist}"/>
+
+		<jar destfile="${dist}/algo.jar">
+			<fileset dir="${java_build}"/>
+			<zipfileset includes="**/*.class" src="lib/antlr-4.13.2-complete.jar"/>
+			<manifest>
+				<attribute name="Main-Class" value="Main"/>
+			</manifest>
+		</jar>
+	</target>
+
+	<target name="clean" description="clean up">
+		<delete dir="${antlr_build}"/>
+		<delete dir="${java_build}"/>
+		<delete dir="${dist}"/>
+	</target>
+</project>

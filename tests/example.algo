@@ -1,0 +1,23 @@
+fonction lOuvrageRechMotClé(lOuvrage : entier, mot : entier) : entier
+début
+	plOuvrage ← tete(lOuvrage)
+	tant que non finliste(lOuvrage, plOuvrage) faire
+		ouvrage ← val(lOuvrage, plOuvrage)
+		lMots ← ouvrage
+		plMot ← tete(lMots)
+		arrêt ← faux
+		tant que non finliste(lMots, plMot) et non arrêt faire
+			motClé ← val(lMots, plMot)
+			si motClé = mot alors
+				arrêt ← vrai
+			sinon
+				plMot ← suc(lMots, plMot)
+			fsi
+		ftq
+		si arrêt alors
+			écrire(ouvrage)
+		fsi
+		plOuvrage ← suc(lOuvrage, plOuvrage)
+	ftq
+	retourne 4
+fin
