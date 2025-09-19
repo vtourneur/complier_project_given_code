@@ -5,7 +5,7 @@ import java.util.List;
 public class AST {
 
 	public static abstract class Node {
-		public abstract <T> T accept(Visitor<T> v);
+		public abstract <T> T accept(Visitor<T> v) throws Exception;
 	}
 
 	public static class Algo extends Node {
@@ -18,7 +18,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -31,7 +31,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -46,7 +46,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -65,7 +65,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -76,7 +76,7 @@ public class AST {
 		public BooleanType() { }
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -85,7 +85,7 @@ public class AST {
 		public IntegerType() { }
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -94,7 +94,7 @@ public class AST {
 		public StringType() { }
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -107,7 +107,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -122,7 +122,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -139,7 +139,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -154,7 +154,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -173,22 +173,22 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
 
 	public static class Assign extends StatementNode {
-		public String id;
+		public Node lvalue;
 		public Node value;
 
-		public Assign(String id, Node value) {
-			this.id = id;
+		public Assign(Node lvalue, Node value) {
+			this.lvalue = lvalue;
 			this.value = value;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -201,12 +201,14 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
 
-	public static abstract class ExpressionNode extends Node { }
+	public static abstract class ExpressionNode extends Node {
+		public TypeNode type;
+	}
 
 	public static class UPlus extends ExpressionNode {
 		public Node opd;
@@ -216,7 +218,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -229,7 +231,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -244,7 +246,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -259,7 +261,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	 }
@@ -274,7 +276,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -289,7 +291,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -304,7 +306,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -319,7 +321,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -334,7 +336,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -349,7 +351,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -364,7 +366,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -379,7 +381,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -394,7 +396,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -409,7 +411,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -422,7 +424,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -436,7 +438,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -451,7 +453,20 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
+			return v.visit(this);
+		}
+	}
+
+	public static class BooleanLiteral extends ExpressionNode {
+		public boolean value;
+
+		public BooleanLiteral(boolean value) {
+			this.value = value;
+		}
+
+		@Override
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -464,7 +479,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}
@@ -477,7 +492,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) {
+		public <T> T accept(Visitor<T> v) throws Exception {
 			return v.visit(this);
 		}
 	}

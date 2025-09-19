@@ -117,10 +117,10 @@ public class ASTBuilder extends AlgoBaseVisitor<AST.Node> {
 
 	@Override
 	public AST.Node visitAssign(AlgoParser.AssignContext ctx) {
-		String id = ctx.ID().getText();
+		AST.Node lvalue = new AST.Variable(ctx.ID().getText());
 		AST.Node expr = visit(ctx.expression());
 
-		return new AST.Assign(id, expr);
+		return new AST.Assign(lvalue, expr);
 	}
 
 	@Override
@@ -175,8 +175,24 @@ public class ASTBuilder extends AlgoBaseVisitor<AST.Node> {
 	}
 
 	@Override
+	public AST.Node visitExprBoolLiteral(AlgoParser.ExprBoolLiteralContext ctx) {
+		if ("vrai".equals(ctx.bool.getText())) {
+			return new AST.BooleanLiteral(true);
+		} else {
+			return new AST.BooleanLiteral(false);
+		}
+	}
+
+	@Override
 	public AST.Node visitExprIntLiteral(AlgoParser.ExprIntLiteralContext ctx) {
 		return new AST.IntegerLiteral(Integer.valueOf(ctx.NOMBRE().getText()));
+	}
+
+	@Override
+	public AST.Node visitExprStrLiteral(AlgoParser.ExprStrLiteralContext ctx) {
+		String str = ctx.CHAÎNE_LIT().getText();
+
+		return new AST.StringLiteral(str.substring(1, str.length() - 1));
 	}
 
 	@Override

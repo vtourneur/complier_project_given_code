@@ -42,7 +42,9 @@ return: RETOURNE expression ;
 expression
 	: '(' expression ')'                   # ExprParen
 	| ID                                   # ExprID
+	| bool=(VRAI | FAUX)                   # ExprBoolLiteral
 	| NOMBRE                               # ExprIntLiteral
+	| CHAÎNE_LIT                           # ExprStrLiteral
 	| funCall                              # ExprFunCall
 	| sign=('+' | '-') expression          # ExprSign
 	| expression op=('*' | '/') expression # ExprMultBinOp
@@ -84,7 +86,10 @@ FAIRE: 'faire' ;
 DE: 'de' ;
 À: 'à' ;
 LF: '\n'+ ;
-ID: [\p{Alpha}\p{General_Category=Other_Letter}_] [\p{Alnum}\p{General_Category=Other_Letter}_]* ;
+VRAI: 'vrai' ;
+FAUX: 'faux' ;
 NOMBRE : [0-9]+ ;
+CHAÎNE_LIT : '"' .*? '"';
+ID: [\p{Alpha}\p{General_Category=Other_Letter}_] [\p{Alnum}\p{General_Category=Other_Letter}_]* ;
 COMMENTAIRE : '/*' .*? '*/' -> skip;
 WS : [ \t\r]+ -> skip ;

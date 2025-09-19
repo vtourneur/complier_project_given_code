@@ -1,9 +1,6 @@
 package Print;
 
-import java.util.Map.*;
-
 import AST.*;
-import AST.AST.Node;
 
 public class Printer extends Visitor<String> {
 
@@ -11,12 +8,12 @@ public class Printer extends Visitor<String> {
 
 	private static final int step = 2;
 
-	public static String print(AST.Node node) {
+	public static String print(AST.Node node) throws Exception {
 		Printer printer = new Printer(0);
 		return printer.visit(node);
 	}
 
-	private String indent(AST.Node node) {
+	private String indent(AST.Node node) throws Exception {
 		Printer printer = new Printer(indent + 1);
 		return printer.visit(node);
 	}
@@ -34,14 +31,14 @@ public class Printer extends Visitor<String> {
 	}
 
 	@Override
-	protected String visit(AST.Algo n) {
+	protected String visit(AST.Algo n) throws Exception {
 		return "lexique\n" + step() + spaces() + indent(n.declarations) + "\n" +
 			spaces() + "flex\n" +
 			visit(n.function);
 	}
 
 	@Override
-	protected String visit(AST.DeclarationList n) {
+	protected String visit(AST.DeclarationList n) throws Exception {
 		String text = "";
 
 		boolean first = true;
@@ -58,12 +55,12 @@ public class Printer extends Visitor<String> {
 	}
 
 	@Override
-	protected String visit(AST.Declaration n) {
+	protected String visit(AST.Declaration n) throws Exception {
 		return n.id + " : " + visit(n.type);
 	}
 
 	@Override
-	protected String visit(AST.Function n) {
+	protected String visit(AST.Function n) throws Exception {
 		String s1 = spaces() + "fonction " + n.id + "(" + visit(n.declarations) + ")";
 
 		String s2 = "";
@@ -90,7 +87,7 @@ public class Printer extends Visitor<String> {
 	}
 
 	@Override
-	protected String visit(AST.Code n) {
+	protected String visit(AST.Code n) throws Exception {
 		String text = "";
 		for (AST.Node stat : n.statements) {
 			text += spaces() + visit(stat) + "\n";
@@ -99,12 +96,12 @@ public class Printer extends Visitor<String> {
 	}
 
 	@Override
-	protected String visit(AST.ExpressionStatement n) {
+	protected String visit(AST.ExpressionStatement n) throws Exception {
 		return visit(n.expr);
 	}
 
 	@Override
-	protected String visit(AST.IfThenElse n) {
+	protected String visit(AST.IfThenElse n) throws Exception {
 		return "si " + visit(n.cond) + " alors\n" +
 			indent(n.if_code) +
 			spaces() + "sinon\n" +
@@ -113,111 +110,111 @@ public class Printer extends Visitor<String> {
 	}
 
 	@Override
-	protected String visit(AST.While n) {
+	protected String visit(AST.While n) throws Exception {
 		return "tant que " + visit(n.cond) + " faire\n" +
 			indent(n.code) +
 			spaces() + "ftq";
 	}
 
 	@Override
-	protected String visit(AST.For n) {
+	protected String visit(AST.For n) throws Exception {
 		return "pour " + n.declaration.id + " de " + visit(n.first) + " à " + visit(n.last) + " faire\n" +
 			indent(n.code) +
 			spaces() + "fpour";
 	}
 
 	@Override
-	protected String visit(AST.Assign n) {
-		return n.id + " ← " + visit(n.value);
+	protected String visit(AST.Assign n) throws Exception {
+		return visit(n.lvalue) + " ← " + visit(n.value);
 	}
 
 	@Override
-	protected String visit(AST.Return n) {
+	protected String visit(AST.Return n) throws Exception {
 		return "retourne " + visit(n.value);
 	}
 
 	@Override
-	protected String visit(AST.UPlus n) {
+	protected String visit(AST.UPlus n) throws Exception {
 		return "+(" + visit(n.opd) + ")";
 	}
 
 	@Override
-	protected String visit(AST.UMinus n) {
+	protected String visit(AST.UMinus n) throws Exception {
 		return "-(" + visit(n.opd) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Add n) {
+	protected String visit(AST.Add n) throws Exception {
 		return "(" + visit(n.left) + " + " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Sub n) {
+	protected String visit(AST.Sub n) throws Exception {
 		return "(" + visit(n.left) + " - " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Mult n) {
+	protected String visit(AST.Mult n) throws Exception {
 		return "(" + visit(n.left) + " * " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Div n) {
+	protected String visit(AST.Div n) throws Exception {
 		return "(" + visit(n.left) + " / " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Sup n) {
+	protected String visit(AST.Sup n) throws Exception {
 		return "(" + visit(n.left) + " > " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.SupEq n) {
+	protected String visit(AST.SupEq n) throws Exception {
 		return "(" + visit(n.left) + " ≥ " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Inf n) {
+	protected String visit(AST.Inf n) throws Exception {
 		return "(" + visit(n.left) + " < " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.InfEq n) {
+	protected String visit(AST.InfEq n) throws Exception {
 		return "(" + visit(n.left) + " ≤ " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Equal n) {
+	protected String visit(AST.Equal n) throws Exception {
 		return "(" + visit(n.left) + " = " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.NotEqual n) {
+	protected String visit(AST.NotEqual n) throws Exception {
 		return "(" + visit(n.left) + " ≠ " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.And n) {
+	protected String visit(AST.And n) throws Exception {
 		return "(" + visit(n.left) + " et " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Or n) {
+	protected String visit(AST.Or n) throws Exception {
 		return "(" + visit(n.left) + " ou " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Not n) {
+	protected String visit(AST.Not n) throws Exception {
 		return "non (" + visit(n.opd) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Variable n) {
+	protected String visit(AST.Variable n) throws Exception {
 		return n.id;
 	}
 
 	@Override
-	protected String visit(AST.FunCall n) {
+	protected String visit(AST.FunCall n) throws Exception {
 		String text = n.id + "(";
 
 		boolean first = true;
@@ -234,12 +231,21 @@ public class Printer extends Visitor<String> {
 	}
 
 	@Override
-	protected String visit(AST.IntegerLiteral n) {
+	protected String visit(AST.BooleanLiteral n) throws Exception {
+		if (n.value) {
+			return "vrai";
+		} else {
+			return "faux";
+		}
+	}
+
+	@Override
+	protected String visit(AST.IntegerLiteral n) throws Exception {
 		return n.value.toString();
 	}
 
 	@Override
-	protected String visit(AST.StringLiteral n) {
+	protected String visit(AST.StringLiteral n) throws Exception {
 		return "\"" + n.value + "\"";
 	}
 }
