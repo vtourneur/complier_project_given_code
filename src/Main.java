@@ -3,15 +3,20 @@ import org.antlr.v4.runtime.tree.*;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        AlgoLexer lexer = new AlgoLexer(CharStreams.fromFileName("tests/example.algo"));
+        Parse.AlgoLexer lexer = new Parse.AlgoLexer(CharStreams.fromFileName("tests/example.algo"));
 
         CommonTokenStream tokens = new CommonTokenStream(lexer);
 
-        AlgoParser parser = new AlgoParser(tokens);
+        Parse.AlgoParser parser = new Parse.AlgoParser(tokens);
 
-        ParseTree tree = parser.program();
+        ParseTree tree = parser.algo();
 
-        System.out.println(tree.toStringTree(parser));
+        Parse.ASTBuilder builder = new Parse.ASTBuilder();
+
+        AST.AST.Node ast = builder.visit(tree);
+
+        System.out.println(Print.Printer.print(ast));
+
+        Bind.Binder.bind(ast);
     }
 }
-

@@ -4,7 +4,7 @@
 	</description>
 
 	<property name="src" location="src"/>
-	<property name="antlr_build" location="build/antlr"/>
+	<property name="antlr_build" location="build/antlr/Parse"/>
 	<property name="java_build" location="build/java"/>
 	<property name="dist" location="dist"/>
 
@@ -16,10 +16,14 @@
 
 	<target name="antlr" depends="init" description="compile the grammars">
 		<java classname="org.antlr.v4.Tool" fork="true" failonerror="true">
+			<arg value="-package"/>
+			<arg value="Parse"/>
+			<arg value="-visitor"/>
+			<arg value="-no-listener"/>
 			<arg value="-Werror"/>
 			<arg value="-o"/>
 			<arg path="${antlr_build}"/>
-			<arg path="${src}/Algo.g4"/>
+			<arg path="${src}/Parse/Algo.g4"/>
 		</java>
 	</target>
 

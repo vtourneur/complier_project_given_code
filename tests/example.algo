@@ -1,8 +1,14 @@
+lexique
+	lOuvrage : entier
+	mot : entier
+flex
 fonction lOuvrageRechMotClé(lOuvrage : entier, mot : entier) : entier
 début
 	plOuvrage ← tete(lOuvrage)
 	tant que non finliste(lOuvrage, plOuvrage) faire
 		ouvrage ← val(lOuvrage, plOuvrage)
+		test ← 6 + 3
+		var : entier
 		lMots ← ouvrage
 		plMot ← tete(lMots)
 		arrêt ← faux
