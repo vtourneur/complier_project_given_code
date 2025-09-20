@@ -1,17 +1,14 @@
 package Bind;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import AST.*;
 
-public class Binder extends VoidVisitor {
+public class Binder extends Visitor<Void> {
 
-	private Map<String, AST.Declaration> declarations;
+	private Environment environment;
 	private Binder previous;
 
 	public static void bind(AST.Node n) throws Exception {
-		Binder binder = new Binder(null);
+		Binder binder = new Binder();
 		binder.visit(n);
 	}
 
@@ -20,26 +17,42 @@ public class Binder extends VoidVisitor {
 		binder.visit(n);
 	}
 
+	private Binder() {
+		this.environment = Environment.base();
+	}
+
 	private Binder(Binder previous) {
-		this.declarations = new HashMap<String, AST.Declaration>();
+		this.environment = new Environment();
 		this.previous = previous;
 	}
 
-	private AST.Declaration lookup(String id) throws Exception {
-		AST.Declaration declaration = declarations.get(id);
+	private AST.VariableDeclaration lookupVariable(String id) throws Exception {
+		AST.VariableDeclaration declaration = environment.getVariable(id);
 
 		if (declaration != null) {
 			return declaration;
 		} else if (previous != null) {
-			return previous.lookup(id);
+			return previous.lookupVariable(id);
 		} else {
 			throw new Exception("Variable " + id + " undeclared.");
 		}
 	}
 
+	private AST.FunctionDeclaration lookupFunction(String id) throws Exception {
+		AST.FunctionDeclaration declaration = environment.getFunction(id);
+
+		if (declaration != null) {
+			return declaration;
+		} else if (previous != null) {
+			return previous.lookupFunction(id);
+		} else {
+			throw new Exception("Function " + id + " undeclared.");
+		}
+	}
+
 	@Override
-	protected Void visit(AST.Declaration n) throws Exception {
-		if (declarations.putIfAbsent(n.id, n) != null) {
+	protected Void visit(AST.VariableDeclaration n) throws Exception {
+		if (environment.putVariable(n.id, n) != null) {
 			throw new Exception("Redeclaration of variable " + n.id + " in the same scope.");
 		}
 
@@ -48,8 +61,20 @@ public class Binder extends VoidVisitor {
 
 	@Override
 	protected Void visit(AST.Variable n) throws Exception {
-		AST.Declaration declaration = lookup(n.id);
+		AST.VariableDeclaration declaration = lookupVariable(n.id);
 		n.declaration = declaration;
+
+		return null;
+	}
+
+	@Override
+	protected Void visit(AST.FunctionCall n) throws Exception {
+		AST.FunctionDeclaration declaration = lookupFunction(n.id);
+		n.declaration = declaration;
+
+		for (AST.Node arg : n.args) {
+			visit(arg);
+		}
 
 		return null;
 	}

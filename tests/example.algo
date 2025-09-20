@@ -5,31 +5,30 @@ lexique
 	plMot : entier
 	arrêt : booléen
 	test : entier
-flex
 fonction lOuvrageRechMotClé(lOuvrage : entier, mot : entier) : entier
 début
-	plOuvrage ← tete(lOuvrage)
-	tant que non finliste(lOuvrage, plOuvrage) faire
-		ouvrage ← val(lOuvrage, plOuvrage)
+	plOuvrage ← lire(lOuvrage)
+	tant que non vrai faire
+		ouvrage ← lOuvrage
 		test ← 6 + 3
 		var : entier
 		lMots ← ouvrage
-		plMot ← tete(lMots)
+		plMot ← lire()
 		arrêt ← faux
-		tant que non finliste(lMots, plMot) et non arrêt faire
+		tant que non arrêt et non arrêt faire
 			motClé : entier
-			motClé ← val(lMots, plMot)
+			motClé ← 534
 			si motClé = mot alors
 				arrêt ← vrai
 			sinon
-				plMot ← suc(lMots, plMot)
-				motClé ← val(lMots, plMot)
+				plMot ←  plMot
+				motClé ← -motClé
 			fsi
 		ftq
 		si arrêt alors
 			écrire(ouvrage)
 		fsi
-		plOuvrage ← suc(lOuvrage, plOuvrage)
+		plOuvrage ← lOuvrage
 	ftq
 	retourne 4
 fin

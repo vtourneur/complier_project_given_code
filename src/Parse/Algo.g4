@@ -2,7 +2,7 @@ grammar Algo;
 
 algo: lexicon function ;
 
-lexicon: LEXIQUE LF (declaration (',' | LF))* FLEX LF;
+lexicon: LEXIQUE LF (declaration (',' | LF))* ;
 
 declaration: ID ':' type ;
 
@@ -72,7 +72,6 @@ ET: 'et' ;
 OU: 'ou' ;
 DÉBUT: 'début' ;
 FIN: 'fin' ;
-FLEX: 'flex' ;
 FSI: 'fsi' ;
 FTQ: 'ftq' ;
 FPOUR: 'fpour' ;

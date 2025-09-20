@@ -3,7 +3,7 @@ import org.antlr.v4.runtime.tree.*;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        Parse.AlgoLexer lexer = new Parse.AlgoLexer(CharStreams.fromFileName("tests/example.algo"));
+        Parse.AlgoLexer lexer = new Parse.AlgoLexer(CharStreams.fromFileName("tests/base.algo"));
 
         CommonTokenStream tokens = new CommonTokenStream(lexer);
 
@@ -18,5 +18,7 @@ public class Main {
         System.out.println(Print.Printer.print(ast));
 
         Bind.Binder.bind(ast);
+
+        Typecheck.Typechecker.typecheck(ast);
     }
 }

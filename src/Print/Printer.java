@@ -32,13 +32,12 @@ public class Printer extends Visitor<String> {
 
 	@Override
 	protected String visit(AST.Algo n) throws Exception {
-		return "lexique\n" + step() + spaces() + indent(n.declarations) + "\n" +
-			spaces() + "flex\n" +
+		return spaces() + "lexique\n" + step() + spaces() + indent(n.declarations) + "\n" +
 			visit(n.function);
 	}
 
 	@Override
-	protected String visit(AST.DeclarationList n) throws Exception {
+	protected String visit(AST.VariableDeclarationList n) throws Exception {
 		String text = "";
 
 		boolean first = true;
@@ -55,30 +54,35 @@ public class Printer extends Visitor<String> {
 	}
 
 	@Override
-	protected String visit(AST.Declaration n) throws Exception {
+	protected String visit(AST.VariableDeclaration n) throws Exception {
 		return n.id + " : " + visit(n.type);
 	}
 
 	@Override
-	protected String visit(AST.Function n) throws Exception {
+	protected String visit(AST.FunctionDeclaration n) throws Exception {
 		String s1 = spaces() + "fonction " + n.id + "(" + visit(n.declarations) + ")";
 
 		String s2 = "";
-		if (n.return_type != null) {
+		if (n.return_type != AST.VoidType.get()) {
 			s2 = " : " + visit(n.return_type);
 		}
 
-		return s1 + s2 + "\n" + spaces() + "début\n" + indent(n.code) + "fin";
+		return s1 + s2 + "\n" + spaces() + "début\n" + indent(n.code) + spaces() + "fin";
 	}
 
 	@Override
-	protected String visit(AST.IntegerType n) {
-		return "entier";
+	protected String visit(AST.VoidType n) {
+		return "vide";
 	}
 
 	@Override
 	protected String visit(AST.BooleanType n) {
 		return "booléen";
+	}
+
+	@Override
+	protected String visit(AST.IntegerType n) {
+		return "entier";
 	}
 
 	@Override
@@ -164,13 +168,13 @@ public class Printer extends Visitor<String> {
 	}
 
 	@Override
-	protected String visit(AST.Sup n) throws Exception {
-		return "(" + visit(n.left) + " > " + visit(n.right) + ")";
+	protected String visit(AST.Equal n) throws Exception {
+		return "(" + visit(n.left) + " = " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.SupEq n) throws Exception {
-		return "(" + visit(n.left) + " ≥ " + visit(n.right) + ")";
+	protected String visit(AST.NotEqual n) throws Exception {
+		return "(" + visit(n.left) + " ≠ " + visit(n.right) + ")";
 	}
 
 	@Override
@@ -184,13 +188,13 @@ public class Printer extends Visitor<String> {
 	}
 
 	@Override
-	protected String visit(AST.Equal n) throws Exception {
-		return "(" + visit(n.left) + " = " + visit(n.right) + ")";
+	protected String visit(AST.Sup n) throws Exception {
+		return "(" + visit(n.left) + " > " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.NotEqual n) throws Exception {
-		return "(" + visit(n.left) + " ≠ " + visit(n.right) + ")";
+	protected String visit(AST.SupEq n) throws Exception {
+		return "(" + visit(n.left) + " ≥ " + visit(n.right) + ")";
 	}
 
 	@Override
@@ -214,7 +218,7 @@ public class Printer extends Visitor<String> {
 	}
 
 	@Override
-	protected String visit(AST.FunCall n) throws Exception {
+	protected String visit(AST.FunctionCall n) throws Exception {
 		String text = n.id + "(";
 
 		boolean first = true;

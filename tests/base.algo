@@ -1,0 +1,11 @@
+lexique
+	s1 : chaîne
+	s2 : chaîne
+fonction afficher_chaine()
+début
+	s1 ← lire()
+
+	s2 <- "La chaîne lue est : " + s1
+
+	écrire(s2)
+fin

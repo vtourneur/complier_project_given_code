@@ -18,56 +18,52 @@ public class ASTBuilder extends AlgoBaseVisitor<AST.Node> {
 
 	@Override
 	public AST.Node visitLexicon(AlgoParser.LexiconContext ctx) {
-		List<AST.Node> declarations = new ArrayList<AST.Node>();
+		List<AST.VariableDeclaration> declarations = new ArrayList<AST.VariableDeclaration>();
 		for (AlgoParser.DeclarationContext declaration : ctx.declaration()) {
-			declarations.add(visit(declaration));
+			String id = declaration.ID().getText();
+			AST.Node type = visit(declaration.type());
+			declarations.add(new AST.VariableDeclaration(id, type));
 		}
 
-		return new AST.DeclarationList(declarations);
-	}
-
-	@Override
-	public AST.Node visitDeclaration(AlgoParser.DeclarationContext ctx) {
-		String id = ctx.ID().getText();
-		AST.Node type = visit(ctx.type());
-
-		return new AST.Declaration(id, type);
+		return new AST.VariableDeclarationList(declarations);
 	}
 
 	@Override
 	public AST.Node visitTypeInteger(AlgoParser.TypeIntegerContext ctx) {
-		return new AST.IntegerType();
+		return AST.IntegerType.get();
 	}
 
 	@Override
 	public AST.Node visitTypeBoolean(AlgoParser.TypeBooleanContext ctx) {
-		return new AST.BooleanType();
+		return AST.BooleanType.get();
 	}
 
 	@Override
 	public AST.Node visitTypeString(AlgoParser.TypeStringContext ctx) {
-		return new AST.StringType();
+		return AST.StringType.get();
 	}
 
 	@Override
 	public AST.Node visitFunction(AlgoParser.FunctionContext ctx) {
 		String name = ctx.ID().getText();
 
-		List<AST.Node> declarations = new ArrayList<AST.Node>();
+		List<AST.VariableDeclaration> declarations = new ArrayList<AST.VariableDeclaration>();
 		for (AlgoParser.DeclarationContext declaration : ctx.argListDef().declaration()) {
-			declarations.add(visit(declaration));
+			String id = declaration.ID().getText();
+			AST.Node type = visit(declaration.type());
+			declarations.add(new AST.VariableDeclaration(id, type));
 		}
 
 		AST.Node return_type;
 		if (ctx.type() != null) {
 			return_type = visit(ctx.type());
 		} else {
-			return_type = null;
+			return_type = AST.VoidType.get();
 		}
 
 		AST.Node code = visit(ctx.code());
 
-		return new AST.Function(name, new AST.DeclarationList(declarations), return_type, code);
+		return new AST.FunctionDeclaration(name, new AST.VariableDeclarationList(declarations), return_type, code);
 	}
 
 	@Override
@@ -87,7 +83,9 @@ public class ASTBuilder extends AlgoBaseVisitor<AST.Node> {
 
 	@Override
 	public AST.Node visitStatDeclaration(AlgoParser.StatDeclarationContext ctx) {
-		return visit(ctx.declaration());
+		String id = ctx.declaration().ID().getText();
+		AST.Node type = visit(ctx.declaration().type());
+		return new AST.VariableDeclaration(id, type);
 	}
 
 	@Override
@@ -149,7 +147,7 @@ public class ASTBuilder extends AlgoBaseVisitor<AST.Node> {
 	@Override
 	public AST.Node visitFor(AlgoParser.ForContext ctx) {
 		String id = ctx.ID().getText();
-		AST.Declaration declaration = new AST.Declaration(id, new AST.IntegerType());
+		AST.VariableDeclaration declaration = new AST.VariableDeclaration(id, AST.IntegerType.get());
 		AST.Node first = visit(ctx.expression(0));
 		AST.Node last = visit(ctx.expression(1));
 		AST.Node code = visit(ctx.code());
@@ -291,6 +289,6 @@ public class ASTBuilder extends AlgoBaseVisitor<AST.Node> {
 			args.add(visit(expr));
 		}
 		
-		return new AST.FunCall(id, args);
+		return new AST.FunctionCall(id, args);
 	}
 }

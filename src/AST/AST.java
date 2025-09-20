@@ -23,10 +23,10 @@ public class AST {
 		}
 	}
 
-	public static class DeclarationList extends Node {
-		public List<Node> declarations;
+	public static class VariableDeclarationList extends Node {
+		public List<VariableDeclaration> declarations;
 
-		public DeclarationList(List<Node> declarations) {
+		public VariableDeclarationList(List<VariableDeclaration> declarations) {
 			this.declarations = declarations;
 		}
 
@@ -36,11 +36,11 @@ public class AST {
 		}
 	}
 
-	public static class Declaration extends Node {
+	public static class VariableDeclaration extends Node {
 		public String id;
 		public Node type;
 
-		public Declaration(String id, Node type) {
+		public VariableDeclaration(String id, Node type) {
 			this.id = id;
 			this.type = type;
 		}
@@ -51,13 +51,13 @@ public class AST {
 		}
 	}
 
-	public static class Function extends Node {
+	public static class FunctionDeclaration extends Node {
 		public String id;
-		public Node declarations;
+		public VariableDeclarationList declarations;
 		public Node return_type;
 		public Node code;
 
-		public Function(String id, Node declarations, Node return_type, Node code) {
+		public FunctionDeclaration(String id, VariableDeclarationList declarations, Node return_type, Node code) {
 			this.id = id;
 			this.declarations = declarations;
 			this.return_type = return_type;
@@ -72,8 +72,29 @@ public class AST {
 
 	public static abstract class TypeNode extends Node { }
 
+	public static class VoidType extends TypeNode {
+		private static final VoidType instance = new VoidType();
+
+		private VoidType() { }
+
+		public static VoidType get() {
+			return instance;
+		}
+
+		@Override
+		public <T> T accept(Visitor<T> v) throws Exception {
+			return v.visit(this);
+		}
+	}
+
 	public static class BooleanType extends TypeNode {
-		public BooleanType() { }
+		private static final BooleanType instance = new BooleanType();
+
+		private BooleanType() { }
+
+		public static BooleanType get() {
+			return instance;
+		}
 
 		@Override
 		public <T> T accept(Visitor<T> v) throws Exception {
@@ -82,7 +103,13 @@ public class AST {
 	}
 
 	public static class IntegerType extends TypeNode {
-		public IntegerType() { }
+		private static final IntegerType instance = new IntegerType();
+
+		private IntegerType() { }
+
+		public static IntegerType get() {
+			return instance;
+		}
 
 		@Override
 		public <T> T accept(Visitor<T> v) throws Exception {
@@ -91,7 +118,13 @@ public class AST {
 	}
 
 	public static class StringType extends TypeNode {
-		public StringType() { }
+		private static final StringType instance = new StringType();
+
+		private StringType() { }
+
+		public static StringType get() {
+			return instance;
+		}
 
 		@Override
 		public <T> T accept(Visitor<T> v) throws Exception {
@@ -160,12 +193,12 @@ public class AST {
 	}
 
 	public static class For extends StatementNode {
-		public Declaration declaration;
+		public VariableDeclaration declaration;
 		public Node first;
 		public Node last;
 		public Node code;
 
-		public For(Declaration declaration, Node first, Node last, Node code) {
+		public For(VariableDeclaration declaration, Node first, Node last, Node code) {
 			this.declaration = declaration;
 			this.first = first;
 			this.last = last;
@@ -431,7 +464,7 @@ public class AST {
 
 	public static class Variable extends ExpressionNode {
 		public String id;
-		public Declaration declaration;
+		public VariableDeclaration declaration;
 
 		public Variable(String id) {
 			this.id = id;
@@ -443,11 +476,12 @@ public class AST {
 		}
 	}
 
-	public static class FunCall extends ExpressionNode {
+	public static class FunctionCall extends ExpressionNode {
 		public String id;
 		public List<Node> args;
+		public FunctionDeclaration declaration;
 
-		public FunCall(String id, List<Node> args) {
+		public FunctionCall(String id, List<Node> args) {
 			this.id = id;
 			this.args = args;
 		}
