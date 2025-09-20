@@ -1,6 +1,6 @@
 grammar Algo;
 
-algo: lexicon function ;
+algo: LF? lexicon? function ;
 
 lexicon: LEXIQUE LF (declaration (',' | LF))* ;
 
@@ -18,9 +18,8 @@ argListDef: (declaration (',' declaration)*)? ;
 
 code: (statement LF)* ;
 
-
 statement
-	: assign      # StatAssign
+	: assign      # StatAssignation
 	| declaration # StatDeclaration
 	| expression  # StatExpression
 	| if          # StatIf
@@ -47,7 +46,7 @@ expression
 	| CHAÎNE_LIT                           # ExprStrLiteral
 	| funCall                              # ExprFunCall
 	| sign=('+' | '-') expression          # ExprSign
-	| expression op=('*' | '/') expression # ExprMultBinOp
+	| expression op=('*' | '÷' | '/') expression # ExprMultBinOp
 	| expression op=('+' | '-') expression # ExprAddBinOp
 	| expression op=('=' | '!=' | '≠'
 		| '<' | '<=' | '≤' | '>' | '>='

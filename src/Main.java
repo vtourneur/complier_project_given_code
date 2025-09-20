@@ -2,23 +2,22 @@ import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.*;
 
 public class Main {
-    public static void main(String[] args) throws Exception {
-        Parse.AlgoLexer lexer = new Parse.AlgoLexer(CharStreams.fromFileName("tests/base.algo"));
+	public static void main(String[] args) throws Exception {
 
-        CommonTokenStream tokens = new CommonTokenStream(lexer);
+		try {
+			Parse.AlgoLexer lexer = new Parse.AlgoLexer(CharStreams.fromFileName("tests/base.algo"));
+			CommonTokenStream tokens = new CommonTokenStream(lexer);
+			Parse.AlgoParser parser = new Parse.AlgoParser(tokens);
 
-        Parse.AlgoParser parser = new Parse.AlgoParser(tokens);
+			ParseTree tree = parser.algo();
+			AST.AST.Node ast = Parse.ASTBuilder.build(tree);
+			Bind.Binder.bind(ast);
+			Typecheck.Typechecker.typecheck(ast);
 
-        ParseTree tree = parser.algo();
+			System.out.println(ast);
 
-        Parse.ASTBuilder builder = new Parse.ASTBuilder();
-
-        AST.AST.Node ast = builder.visit(tree);
-
-        System.out.println(Print.Printer.print(ast));
-
-        Bind.Binder.bind(ast);
-
-        Typecheck.Typechecker.typecheck(ast);
-    }
+		} catch (AlgoError.Error e) {
+			System.out.println(e);
+		}
+	}
 }

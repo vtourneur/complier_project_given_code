@@ -5,20 +5,36 @@ import java.util.List;
 public class AST {
 
 	public static abstract class Node {
-		public abstract <T> T accept(Visitor<T> v) throws Exception;
+		public Location location;
+
+		public Node(Location location) {
+			this.location = location;
+		}
+
+		public String toString() {
+			try {
+				return Print.Printer.print(this);
+			} catch (Exception _) {
+				return "";
+			}
+		}
+
+		public abstract <T> T accept(Visitor<T> v) throws AlgoError.Error;
 	}
 
 	public static class Algo extends Node {
-		public Node declarations;
-		public Node function;
+		public VariableDeclarationList declarations;
+		public FunctionDeclaration function;
 
-		public Algo(Node declarations, Node function) {
+		public Algo(Location location, VariableDeclarationList declarations, FunctionDeclaration function) {
+			super(location);
+
 			this.declarations = declarations;
 			this.function = function;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
@@ -26,63 +42,58 @@ public class AST {
 	public static class VariableDeclarationList extends Node {
 		public List<VariableDeclaration> declarations;
 
-		public VariableDeclarationList(List<VariableDeclaration> declarations) {
+		public VariableDeclarationList(Location location, List<VariableDeclaration> declarations) {
+			super(location);
+
 			this.declarations = declarations;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
-			return v.visit(this);
-		}
-	}
-
-	public static class VariableDeclaration extends Node {
-		public String id;
-		public Node type;
-
-		public VariableDeclaration(String id, Node type) {
-			this.id = id;
-			this.type = type;
-		}
-
-		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
 	public static class FunctionDeclaration extends Node {
 		public String id;
-		public VariableDeclarationList declarations;
-		public Node return_type;
-		public Node code;
+		public VariableDeclarationList arguments;
+		public TypeNode return_type;
+		public Code code;
 
-		public FunctionDeclaration(String id, VariableDeclarationList declarations, Node return_type, Node code) {
+		public FunctionDeclaration(Location location, String id, VariableDeclarationList arguments, TypeNode return_type, Code code) {
+			super(location);
+
 			this.id = id;
-			this.declarations = declarations;
+			this.arguments = arguments;
 			this.return_type = return_type;
 			this.code = code;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
-	public static abstract class TypeNode extends Node { }
+	public static abstract class TypeNode extends Node {
+		public TypeNode(Location location) {
+			super(location);
+		}
+	}
 
 	public static class VoidType extends TypeNode {
 		private static final VoidType instance = new VoidType();
 
-		private VoidType() { }
+		private VoidType() {
+			super(null);
+		}
 
 		public static VoidType get() {
 			return instance;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
@@ -90,14 +101,16 @@ public class AST {
 	public static class BooleanType extends TypeNode {
 		private static final BooleanType instance = new BooleanType();
 
-		private BooleanType() { }
+		private BooleanType() {
+			super(null);
+		}
 
 		public static BooleanType get() {
 			return instance;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
@@ -105,14 +118,16 @@ public class AST {
 	public static class IntegerType extends TypeNode {
 		private static final IntegerType instance = new IntegerType();
 
-		private IntegerType() { }
+		private IntegerType() {
+			super(null);
+		}
 
 		public static IntegerType get() {
 			return instance;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
@@ -120,85 +135,118 @@ public class AST {
 	public static class StringType extends TypeNode {
 		private static final StringType instance = new StringType();
 
-		private StringType() { }
+		private StringType() {
+			super(null);
+		}
 
 		public static StringType get() {
 			return instance;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
 	public static class Code extends Node {
-		public List<Node> statements;
+		public List<StatementNode> statements;
 
-		public Code(List<Node> statements) {
+		public Code(Location location, List<StatementNode> statements) {
+			super(location);
+
 			this.statements = statements;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
-	public static abstract class StatementNode extends Node { }
+	public static abstract class StatementNode extends Node {
+		public StatementNode(Location location) {
+			super(location);
+		}
+	}
 
 	public static class ExpressionStatement extends StatementNode {
-		public Node expr;
+		public ExpressionNode expr;
 
-		public ExpressionStatement(Node expr) {
+		public ExpressionStatement(Location location, ExpressionNode expr) {
+			super(location);
+
 			this.expr = expr;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+			return v.visit(this);
+		}
+	}
+
+	public static class VariableDeclaration extends StatementNode {
+		public String id;
+		public TypeNode type;
+
+		public VariableDeclaration(Location location, String id, TypeNode type) {
+			super(location);
+
+			this.id = id;
+			this.type = type;
+		}
+
+		@Override
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
 	public static class IfThenElse extends StatementNode {
-		public Node cond;
-		public Node if_code;
-		public Node else_code;
+		public ExpressionNode cond;
+		public Code if_code;
+		public Code else_code;
 
-		public IfThenElse(Node cond, Node if_code, Node else_code) {
+		public IfThenElse(Location location, ExpressionNode cond, Code if_code, Code else_code) {
+			super(location);
+
 			this.cond = cond;
 			this.if_code = if_code;
 			this.else_code = else_code;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
 	public static class While extends StatementNode {
-		public Node cond;
-		public Node code;
+		public ExpressionNode cond;
+		public Code code;
 
-		public While(Node cond, Node code) {
+		public While(Location location, ExpressionNode cond, Code code) {
+			super(location);
+
 			this.cond = cond;
 			this.code = code;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
 	public static class For extends StatementNode {
 		public VariableDeclaration declaration;
-		public Node first;
-		public Node last;
-		public Node code;
+		public ExpressionNode first;
+		public ExpressionNode last;
+		public Code code;
 
-		public For(VariableDeclaration declaration, Node first, Node last, Node code) {
+		public For(Location location, VariableDeclaration declaration, ExpressionNode first, ExpressionNode last, Code code) {
+			super(location);
+
 			this.declaration = declaration;
 			this.first = first;
 			this.last = last;
@@ -206,258 +254,296 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
-	public static class Assign extends StatementNode {
-		public Node lvalue;
-		public Node value;
+	public static class VariableAssignation extends StatementNode {
+		public Variable variable;
+		public ExpressionNode value;
 
-		public Assign(Node lvalue, Node value) {
-			this.lvalue = lvalue;
+		public VariableAssignation(Location location, Variable variable, ExpressionNode value) {
+			super(location);
+
+			this.variable = variable;
 			this.value = value;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
 	public static class Return extends StatementNode {
-		public Node value;
+		public ExpressionNode value;
 
-		public Return(Node value) {
+		public Return(Location location, ExpressionNode value) {
+			super(location);
+
 			this.value = value;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
 	public static abstract class ExpressionNode extends Node {
+		public ExpressionNode(Location location) {
+			super(location);
+		}
+
 		public TypeNode type;
 	}
 
 	public static class UPlus extends ExpressionNode {
-		public Node opd;
+		public ExpressionNode opd;
 
-		public UPlus(Node opd) {
+		public UPlus(Location location, ExpressionNode opd) {
+			super(location);
+
 			this.opd = opd;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
 	public static class UMinus extends ExpressionNode {
-		public Node opd;
+		public ExpressionNode opd;
 
-		public UMinus(Node opd) {
+		public UMinus(Location location, ExpressionNode opd) {
+			super(location);
+
 			this.opd = opd;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
 	public static class Add extends ExpressionNode {
-		public Node left;
-		public Node right;
+		public ExpressionNode left;
+		public ExpressionNode right;
 
-		public Add(Node left, Node right) {
+		public Add(Location location, ExpressionNode left, ExpressionNode right) {
+			super(location);
+
 			this.left = left;
 			this.right = right;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
 	public static class Sub extends ExpressionNode {
-		public Node left;
-		public Node right;
+		public ExpressionNode left;
+		public ExpressionNode right;
 
-		public Sub(Node left, Node right) {
+		public Sub(Location location, ExpressionNode left, ExpressionNode right) {
+			super(location);
+
 			this.left = left;
 			this.right = right;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	 }
 
 	public static class Mult extends ExpressionNode {
-		public Node left;
-		public Node right;
+		public ExpressionNode left;
+		public ExpressionNode right;
 
-		public Mult(Node left, Node right) {
+		public Mult(Location location, ExpressionNode left, ExpressionNode right) {
+			super(location);
+
 			this.left = left;
 			this.right = right;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
 	public static class Div extends ExpressionNode {
-		public Node left;
-		public Node right;
+		public ExpressionNode left;
+		public ExpressionNode right;
 
-		public Div(Node left, Node right) {
+		public Div(Location location, ExpressionNode left, ExpressionNode right) {
+			super(location);
+
 			this.left = left;
 			this.right = right;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
 	public static class Sup extends ExpressionNode {
-		public Node left;
-		public Node right;
+		public ExpressionNode left;
+		public ExpressionNode right;
 
-		public Sup(Node left, Node right) {
+		public Sup(Location location, ExpressionNode left, ExpressionNode right) {
+			super(location);
+
 			this.left = left;
 			this.right = right;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
 	public static class SupEq extends ExpressionNode {
-		public Node left;
-		public Node right;
+		public ExpressionNode left;
+		public ExpressionNode right;
 
-		public SupEq(Node left, Node right) {
+		public SupEq(Location location, ExpressionNode left, ExpressionNode right) {
+			super(location);
+
 			this.left = left;
 			this.right = right;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
 	public static class Inf extends ExpressionNode {
-		public Node left;
-		public Node right;
+		public ExpressionNode left;
+		public ExpressionNode right;
 
-		public Inf(Node left, Node right) {
+		public Inf(Location location, ExpressionNode left, ExpressionNode right) {
+			super(location);
+
 			this.left = left;
 			this.right = right;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
 	public static class InfEq extends ExpressionNode {
-		public Node left;
-		public Node right;
+		public ExpressionNode left;
+		public ExpressionNode right;
 
-		public InfEq(Node left, Node right) {
+		public InfEq(Location location, ExpressionNode left, ExpressionNode right) {
+			super(location);
+
 			this.left = left;
 			this.right = right;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
 	public static class Equal extends ExpressionNode {
-		public Node left;
-		public Node right;
+		public ExpressionNode left;
+		public ExpressionNode right;
 
-		public Equal(Node left, Node right) {
+		public Equal(Location location, ExpressionNode left, ExpressionNode right) {
+			super(location);
+
 			this.left = left;
 			this.right = right;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
 	public static class NotEqual extends ExpressionNode {
-		public Node left;
-		public Node right;
+		public ExpressionNode left;
+		public ExpressionNode right;
 
-		public NotEqual(Node left, Node right) {
+		public NotEqual(Location location, ExpressionNode left, ExpressionNode right) {
+			super(location);
+
 			this.left = left;
 			this.right = right;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
 	public static class And extends ExpressionNode {
-		public Node left;
-		public Node right;
+		public ExpressionNode left;
+		public ExpressionNode right;
 
-		public And(Node left, Node right) {
+		public And(Location location, ExpressionNode left, ExpressionNode right) {
+			super(location);
+
 			this.left = left;
 			this.right = right;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
 	public static class Or extends ExpressionNode {
-		public Node left;
-		public Node right;
+		public ExpressionNode left;
+		public ExpressionNode right;
 
-		public Or(Node left, Node right) {
+		public Or(Location location, ExpressionNode left, ExpressionNode right) {
+			super(location);
+
 			this.left = left;
 			this.right = right;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
 	public static class Not extends ExpressionNode {
-		public Node opd;
+		public ExpressionNode opd;
 
-		public Not(Node opd) {
+		public Not(Location location, ExpressionNode opd) {
+			super(location);
+
 			this.opd = opd;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
@@ -466,28 +552,32 @@ public class AST {
 		public String id;
 		public VariableDeclaration declaration;
 
-		public Variable(String id) {
+		public Variable(Location location, String id) {
+			super(location);
+
 			this.id = id;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
 
 	public static class FunctionCall extends ExpressionNode {
 		public String id;
-		public List<Node> args;
+		public List<ExpressionNode> args;
 		public FunctionDeclaration declaration;
 
-		public FunctionCall(String id, List<Node> args) {
+		public FunctionCall(Location location, String id, List<ExpressionNode> args) {
+			super(location);
+
 			this.id = id;
 			this.args = args;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
@@ -495,12 +585,14 @@ public class AST {
 	public static class BooleanLiteral extends ExpressionNode {
 		public boolean value;
 
-		public BooleanLiteral(boolean value) {
+		public BooleanLiteral(Location location, boolean value) {
+			super(location);
+
 			this.value = value;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
@@ -508,12 +600,14 @@ public class AST {
 	public static class IntegerLiteral extends ExpressionNode {
 		public Integer value;
 
-		public IntegerLiteral(Integer value) {
+		public IntegerLiteral(Location location, Integer value) {
+			super(location);
+
 			this.value = value;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}
@@ -521,12 +615,14 @@ public class AST {
 	public static class StringLiteral extends ExpressionNode {
 		public String value;
 
-		public StringLiteral(String value) {
+		public StringLiteral(Location location, String value) {
+			super(location);
+
 			this.value = value;
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws Exception {
+		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
 			return v.visit(this);
 		}
 	}

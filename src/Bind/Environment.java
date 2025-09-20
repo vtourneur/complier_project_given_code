@@ -18,18 +18,20 @@ public class Environment {
 		env.function_declarations.put(
 			"lire",
 			new AST.FunctionDeclaration(
+				null,
 				"lire",
-				new AST.VariableDeclarationList(new ArrayList<AST.VariableDeclaration>()),
+				new AST.VariableDeclarationList(null, new ArrayList<AST.VariableDeclaration>()),
 				AST.StringType.get(),
 				null));
 
 		List<AST.VariableDeclaration> read_args = new ArrayList<AST.VariableDeclaration>();
-		read_args.add(new AST.VariableDeclaration("s", AST.StringType.get()));
+		read_args.add(new AST.VariableDeclaration(null, "s", AST.StringType.get()));
 		env.function_declarations.put(
 			"écrire",
 			new AST.FunctionDeclaration(
+				null,
 				"écrire",
-				new AST.VariableDeclarationList(read_args),
+				new AST.VariableDeclarationList(null, read_args),
 				AST.VoidType.get(),
 				null));
 

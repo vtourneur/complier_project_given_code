@@ -8,12 +8,12 @@ public class Printer extends Visitor<String> {
 
 	private static final int step = 2;
 
-	public static String print(AST.Node node) throws Exception {
+	public static String print(AST.Node node) throws AlgoError.Error {
 		Printer printer = new Printer(0);
 		return printer.visit(node);
 	}
 
-	private String indent(AST.Node node) throws Exception {
+	private String indent(AST.Node node) throws AlgoError.Error {
 		Printer printer = new Printer(indent + 1);
 		return printer.visit(node);
 	}
@@ -31,17 +31,20 @@ public class Printer extends Visitor<String> {
 	}
 
 	@Override
-	protected String visit(AST.Algo n) throws Exception {
-		return spaces() + "lexique\n" + step() + spaces() + indent(n.declarations) + "\n" +
-			visit(n.function);
+	protected String visit(AST.Algo n) throws AlgoError.Error {
+		if (n.declarations.declarations.size() == 0) {
+			return visit(n.function);
+		} else {
+			return spaces() + "lexique\n" + step() + spaces() + indent(n.declarations) + "\n" + visit(n.function);
+		}
 	}
 
 	@Override
-	protected String visit(AST.VariableDeclarationList n) throws Exception {
+	protected String visit(AST.VariableDeclarationList n) throws AlgoError.Error {
 		String text = "";
 
 		boolean first = true;
-		for (AST.Node declaration : n.declarations) {
+		for (AST.VariableDeclaration declaration : n.declarations) {
 			if (!first) {
 				text += ", ";
 			}
@@ -54,13 +57,13 @@ public class Printer extends Visitor<String> {
 	}
 
 	@Override
-	protected String visit(AST.VariableDeclaration n) throws Exception {
+	protected String visit(AST.VariableDeclaration n) throws AlgoError.Error {
 		return n.id + " : " + visit(n.type);
 	}
 
 	@Override
-	protected String visit(AST.FunctionDeclaration n) throws Exception {
-		String s1 = spaces() + "fonction " + n.id + "(" + visit(n.declarations) + ")";
+	protected String visit(AST.FunctionDeclaration n) throws AlgoError.Error {
+		String s1 = spaces() + "fonction " + n.id + "(" + visit(n.arguments) + ")";
 
 		String s2 = "";
 		if (n.return_type != AST.VoidType.get()) {
@@ -91,21 +94,21 @@ public class Printer extends Visitor<String> {
 	}
 
 	@Override
-	protected String visit(AST.Code n) throws Exception {
+	protected String visit(AST.Code n) throws AlgoError.Error {
 		String text = "";
-		for (AST.Node stat : n.statements) {
+		for (AST.StatementNode stat : n.statements) {
 			text += spaces() + visit(stat) + "\n";
 		}
 		return text;
 	}
 
 	@Override
-	protected String visit(AST.ExpressionStatement n) throws Exception {
+	protected String visit(AST.ExpressionStatement n) throws AlgoError.Error {
 		return visit(n.expr);
 	}
 
 	@Override
-	protected String visit(AST.IfThenElse n) throws Exception {
+	protected String visit(AST.IfThenElse n) throws AlgoError.Error {
 		return "si " + visit(n.cond) + " alors\n" +
 			indent(n.if_code) +
 			spaces() + "sinon\n" +
@@ -114,115 +117,115 @@ public class Printer extends Visitor<String> {
 	}
 
 	@Override
-	protected String visit(AST.While n) throws Exception {
+	protected String visit(AST.While n) throws AlgoError.Error {
 		return "tant que " + visit(n.cond) + " faire\n" +
 			indent(n.code) +
 			spaces() + "ftq";
 	}
 
 	@Override
-	protected String visit(AST.For n) throws Exception {
+	protected String visit(AST.For n) throws AlgoError.Error {
 		return "pour " + n.declaration.id + " de " + visit(n.first) + " à " + visit(n.last) + " faire\n" +
 			indent(n.code) +
 			spaces() + "fpour";
 	}
 
 	@Override
-	protected String visit(AST.Assign n) throws Exception {
-		return visit(n.lvalue) + " ← " + visit(n.value);
+	protected String visit(AST.VariableAssignation n) throws AlgoError.Error {
+		return visit(n.variable) + " ← " + visit(n.value);
 	}
 
 	@Override
-	protected String visit(AST.Return n) throws Exception {
+	protected String visit(AST.Return n) throws AlgoError.Error {
 		return "retourne " + visit(n.value);
 	}
 
 	@Override
-	protected String visit(AST.UPlus n) throws Exception {
+	protected String visit(AST.UPlus n) throws AlgoError.Error {
 		return "+(" + visit(n.opd) + ")";
 	}
 
 	@Override
-	protected String visit(AST.UMinus n) throws Exception {
+	protected String visit(AST.UMinus n) throws AlgoError.Error {
 		return "-(" + visit(n.opd) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Add n) throws Exception {
+	protected String visit(AST.Add n) throws AlgoError.Error {
 		return "(" + visit(n.left) + " + " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Sub n) throws Exception {
+	protected String visit(AST.Sub n) throws AlgoError.Error {
 		return "(" + visit(n.left) + " - " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Mult n) throws Exception {
+	protected String visit(AST.Mult n) throws AlgoError.Error {
 		return "(" + visit(n.left) + " * " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Div n) throws Exception {
-		return "(" + visit(n.left) + " / " + visit(n.right) + ")";
+	protected String visit(AST.Div n) throws AlgoError.Error {
+		return "(" + visit(n.left) + " ÷ " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Equal n) throws Exception {
+	protected String visit(AST.Equal n) throws AlgoError.Error {
 		return "(" + visit(n.left) + " = " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.NotEqual n) throws Exception {
+	protected String visit(AST.NotEqual n) throws AlgoError.Error {
 		return "(" + visit(n.left) + " ≠ " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Inf n) throws Exception {
+	protected String visit(AST.Inf n) throws AlgoError.Error {
 		return "(" + visit(n.left) + " < " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.InfEq n) throws Exception {
+	protected String visit(AST.InfEq n) throws AlgoError.Error {
 		return "(" + visit(n.left) + " ≤ " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Sup n) throws Exception {
+	protected String visit(AST.Sup n) throws AlgoError.Error {
 		return "(" + visit(n.left) + " > " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.SupEq n) throws Exception {
+	protected String visit(AST.SupEq n) throws AlgoError.Error {
 		return "(" + visit(n.left) + " ≥ " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.And n) throws Exception {
+	protected String visit(AST.And n) throws AlgoError.Error {
 		return "(" + visit(n.left) + " et " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Or n) throws Exception {
+	protected String visit(AST.Or n) throws AlgoError.Error {
 		return "(" + visit(n.left) + " ou " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Not n) throws Exception {
+	protected String visit(AST.Not n) throws AlgoError.Error {
 		return "non (" + visit(n.opd) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Variable n) throws Exception {
+	protected String visit(AST.Variable n) throws AlgoError.Error {
 		return n.id;
 	}
 
 	@Override
-	protected String visit(AST.FunctionCall n) throws Exception {
+	protected String visit(AST.FunctionCall n) throws AlgoError.Error {
 		String text = n.id + "(";
 
 		boolean first = true;
-		for (AST.Node arg : n.args) {
+		for (AST.ExpressionNode arg : n.args) {
 			if (!first) {
 				text += ", ";
 			}
@@ -235,7 +238,7 @@ public class Printer extends Visitor<String> {
 	}
 
 	@Override
-	protected String visit(AST.BooleanLiteral n) throws Exception {
+	protected String visit(AST.BooleanLiteral n) throws AlgoError.Error {
 		if (n.value) {
 			return "vrai";
 		} else {
@@ -244,12 +247,12 @@ public class Printer extends Visitor<String> {
 	}
 
 	@Override
-	protected String visit(AST.IntegerLiteral n) throws Exception {
+	protected String visit(AST.IntegerLiteral n) throws AlgoError.Error {
 		return n.value.toString();
 	}
 
 	@Override
-	protected String visit(AST.StringLiteral n) throws Exception {
+	protected String visit(AST.StringLiteral n) throws AlgoError.Error {
 		return "\"" + n.value + "\"";
 	}
 }
