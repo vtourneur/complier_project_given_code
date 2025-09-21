@@ -34,7 +34,7 @@ public class Printer extends Visitor<String> {
 	protected String visit(AST.Algo n) throws AlgoError.Error {
 		String text = "";
 		for (AST.FunctionDeclaration function : n.functions) {
-			text += spaces() + visit(function);
+			text += visit(function);
 		}
 
 		return text;
