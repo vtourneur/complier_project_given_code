@@ -2,10 +2,8 @@ package Bind;
 
 import java.util.Map;
 import java.util.HashMap;
-import java.util.List;
-import java.util.ArrayList;
 
-import AST.*;
+import AST.AST;
 
 public class FunctionEnvironment {
 
@@ -14,27 +12,9 @@ public class FunctionEnvironment {
 	public static FunctionEnvironment base() {
 		FunctionEnvironment environment = new FunctionEnvironment();
 
-		environment.declarations.put(
-			"lire",
-			new AST.FunctionDeclaration(
-				null,
-				"lire",
-				new AST.VariableDeclarationList(null, new ArrayList<AST.VariableDeclaration>()),
-				new AST.VariableDeclarationList(null, new ArrayList<AST.VariableDeclaration>()),
-				AST.StringType.get(),
-				null));
-
-		List<AST.VariableDeclaration> read_args = new ArrayList<AST.VariableDeclaration>();
-		read_args.add(new AST.VariableDeclaration(null, "s", AST.StringType.get()));
-		environment.declarations.put(
-			"écrire",
-			new AST.FunctionDeclaration(
-				null,
-				"écrire",
-				new AST.VariableDeclarationList(null, new ArrayList<AST.VariableDeclaration>()),
-				new AST.VariableDeclarationList(null, read_args),
-				AST.VoidType.get(),
-				null));
+		for (AST.FunctionDeclaration function : Library.JavaPrimitive.functions) {
+			environment.put(function);
+		}
 
 		return environment;
 	}

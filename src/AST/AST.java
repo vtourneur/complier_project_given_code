@@ -12,8 +12,10 @@ public class AST {
 		}
 
 		public String toString() {
+			Print.Printer printer = new Print.AlgoPrinter();
+
 			try {
-				return Print.Printer.print(this);
+				return printer.print(this);
 			} catch (Exception _) {
 				return "";
 			}
@@ -283,6 +285,21 @@ public class AST {
 			super(location);
 
 			this.value = value;
+		}
+
+		@Override
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
+			return v.visit(this);
+		}
+	}
+
+	public static class JavaPrimitive extends StatementNode {
+		public String java_code;
+
+		public JavaPrimitive(Location location, String java_code) {
+			super(location);
+
+			this.java_code = java_code;
 		}
 
 		@Override

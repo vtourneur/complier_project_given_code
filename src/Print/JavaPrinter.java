@@ -1,29 +1,20 @@
 package Print;
 
-import AST.*;
+import AST.AST;
 
-public class JavaPrinter extends Visitor<String> {
+public class JavaPrinter extends Printer {
 
-	private int indent;
-
-	private static final int step = 2;
-
-	public static String print(AST.Node node) throws AlgoError.LocationError {
-		JavaPrinter printer = new JavaPrinter(0);
-		return printer.visit(node);
-	}
-
-	private String indent(AST.Node node) throws AlgoError.LocationError {
+	protected String indent(AST.Node node) throws AlgoError.LocationError {
 		JavaPrinter printer = new JavaPrinter(indent + 1);
 		return printer.visit(node);
 	}
 
-	private JavaPrinter(int indent) {
-		this.indent = indent;
+	public JavaPrinter() {
+		super(0);
 	}
 
-	private String spaces() {
-		return " ".repeat(indent * step);
+	private JavaPrinter(int indent) {
+		super(indent);
 	}
 
 	@Override
@@ -135,6 +126,12 @@ public class JavaPrinter extends Visitor<String> {
 	protected String visit(AST.Return n) throws AlgoError.LocationError {
 		return "return " + visit(n.value);
 	}
+
+	@Override
+	protected String visit(AST.JavaPrimitive n) throws AlgoError.LocationError {
+		return n.java_code;
+	}
+
 
 	@Override
 	protected String visit(AST.UPlus n) throws AlgoError.LocationError {

@@ -3,7 +3,8 @@ package Typecheck;
 import java.util.ArrayList;
 import java.util.List;
 
-import AST.*;
+import AST.AST;
+import AST.Visitor;
 
 public class Typechecker extends Visitor<AST.TypeNode> {
 

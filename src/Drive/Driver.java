@@ -1,10 +1,14 @@
 package Drive;
 
+import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.OutputStreamWriter;
 
 import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.*;
+
+import AST.AST;
 
 public class Driver {
 
@@ -12,6 +16,9 @@ public class Driver {
 		try {
 			String input_file = null;
 			String output_file = null;
+
+			boolean algo = false;
+			boolean library = false;
 
 			for (int i = 0 ; i < args.length ; i++) {
 				String arg = args[i];
@@ -29,6 +36,10 @@ public class Driver {
 					else {
 						throw new Errors.OptionMissingArgument("-o");
 					}
+				} else if (arg.equals("-algo")) {
+					algo = true;
+				} else if (arg.equals("-library")) {
+					library = true;
 				} else if (arg.startsWith("-")) {
 					throw new Errors.InvalidOption(arg);
 				} else {
@@ -54,21 +65,40 @@ public class Driver {
 			Parse.AlgoParser parser = new Parse.AlgoParser(tokens);
 
 			ParseTree tree = parser.algo();
-			AST.AST.Node ast = Parse.ASTBuilder.build(tree);
+
+			AST.Algo ast = Parse.ASTBuilder.build(tree);
+
 			Bind.Binder.bind(ast);
+
 			Typecheck.Typechecker.typecheck(ast);
 
+			BufferedWriter writer;
+
 			if (output_file == null) {
-				System.out.print(Print.JavaPrinter.print(ast));
+				writer = new BufferedWriter(new OutputStreamWriter(System.out));
 			} else {
 				try {
-					FileWriter myWriter = new FileWriter(output_file);
-					myWriter.write(Print.JavaPrinter.print(ast));
-					myWriter.close();
+					writer = new BufferedWriter(new FileWriter(output_file));
 				} catch (IOException e) {
 					throw new Errors.CantOpenFile(output_file);
 				}
+			} 
+
+			Print.Printer printer;
+			if (algo) {
+				printer = new Print.AlgoPrinter();
+			} else {
+				printer = new Print.JavaPrinter();
 			}
+
+			if (library) {
+				ast.functions.addAll(Library.JavaPrimitive.functions);
+			}
+
+			writer.write(printer.print(ast));
+
+			writer.close();
+
 		} catch (AlgoError.Error e) {
 			System.err.println(e);
 			System.exit(1);

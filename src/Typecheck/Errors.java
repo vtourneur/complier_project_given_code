@@ -1,6 +1,6 @@
 package Typecheck;
 
-import AST.*;
+import AST.AST;
 
 public class Errors {
 

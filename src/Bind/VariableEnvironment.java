@@ -3,7 +3,7 @@ package Bind;
 import java.util.Map;
 import java.util.HashMap;
 
-import AST.*;
+import AST.AST;
 
 public class VariableEnvironment {
 
