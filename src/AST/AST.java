@@ -19,7 +19,7 @@ public class AST {
 			}
 		}
 
-		public abstract <T> T accept(Visitor<T> v) throws AlgoError.Error;
+		public abstract <T> T accept(Visitor<T> v) throws AlgoError.LocationError;
 	}
 
 	public static class Algo extends Node {
@@ -32,7 +32,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -47,7 +47,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -70,7 +70,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -93,7 +93,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -110,7 +110,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -127,7 +127,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -144,7 +144,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -159,7 +159,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -180,7 +180,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -197,7 +197,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -216,7 +216,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -233,7 +233,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -254,7 +254,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -271,7 +271,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -286,7 +286,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -309,7 +309,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -324,7 +324,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -341,7 +341,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -358,7 +358,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	 }
@@ -375,7 +375,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -392,7 +392,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -409,7 +409,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -426,7 +426,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -443,7 +443,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -460,7 +460,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -477,7 +477,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -494,7 +494,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -511,7 +511,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -528,7 +528,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -543,7 +543,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -559,7 +559,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -577,7 +577,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -592,7 +592,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -607,7 +607,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}
@@ -622,7 +622,7 @@ public class AST {
 		}
 
 		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.Error {
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
 			return v.visit(this);
 		}
 	}

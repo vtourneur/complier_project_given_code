@@ -4,7 +4,7 @@ import AST.*;
 
 public class Errors {
 
-	public static class TooManyArgumentsFunction extends AlgoError.Error {
+	public static class TooManyArgumentsFunction extends AlgoError.LocationError {
 		private AST.FunctionCall function_call;
 
 		public TooManyArgumentsFunction(AST.FunctionCall function_call) {
@@ -13,12 +13,12 @@ public class Errors {
 			this.function_call = function_call;
 		}
 
-		protected String message() {
+		public String getMessage() {
 			return "Too many arguments for function \"" + function_call.id + "\"";
 		}
 	}
 
-	public static class NotEnoughArgumentsFunction extends AlgoError.Error {
+	public static class NotEnoughArgumentsFunction extends AlgoError.LocationError {
 		private AST.FunctionCall function_call;
 
 		public NotEnoughArgumentsFunction(AST.FunctionCall function_call) {
@@ -27,12 +27,12 @@ public class Errors {
 			this.function_call = function_call;
 		}
 
-		protected String message() {
+		public String getMessage() {
 			return "Not enough arguments for function \"" + function_call.id + "\"";
 		}
 	}
 
-	public static class InvalidTypeFunctionArgument extends AlgoError.Error {
+	public static class InvalidTypeFunctionArgument extends AlgoError.LocationError {
 		private AST.FunctionCall function_call;
 		private AST.ExpressionNode argument;
 		private int argument_number;
@@ -45,12 +45,12 @@ public class Errors {
 			this.argument_number = argument_number;
 		}
 
-		protected String message() {
+		public String getMessage() {
 			return "Invalid type for argument " + (argument_number + 1) + " of function \"" + function_call.id + "\": " + argument.type + " (expecting " + function_call.declaration.arguments.declarations.get(argument_number).type + ")";
 		}
 	}
 
-	public static class InvalidTypeUOp extends AlgoError.Error {
+	public static class InvalidTypeUOp extends AlgoError.LocationError {
 		private AST.TypeNode opd_type;
 		private String op;
 
@@ -61,12 +61,12 @@ public class Errors {
 			this.op = op;
 		}
 
-		protected String message() {
+		public String getMessage() {
 			return "Incompatible type for operator '" + op + "': " + opd_type;
 		}
 	}
 
-	public static class InvalidTypeOp extends AlgoError.Error {
+	public static class InvalidTypeOp extends AlgoError.LocationError {
 		private AST.TypeNode left_type;
 		private AST.TypeNode right_type;
 		private String op;
@@ -79,12 +79,12 @@ public class Errors {
 			this.op = op;
 		}
 
-		protected String message() {
+		public String getMessage() {
 			return "Incompatibles types for operator '" + op + "': " + left_type + " and " + right_type;
 		}
 	}
 
-	public static class InvalidTypeVariableAssignation extends AlgoError.Error {
+	public static class InvalidTypeVariableAssignation extends AlgoError.LocationError {
 		private AST.VariableAssignation assignation;
 
 		public InvalidTypeVariableAssignation(AST.VariableAssignation assignation) {
@@ -93,7 +93,7 @@ public class Errors {
 			this.assignation = assignation;
 		}
 
-		protected String message() {
+		public String getMessage() {
 			return "Invalid type for assignation of variable \"" + assignation.variable +"\": " + assignation.value.type + " (expecting " + assignation.variable.declaration.type + ")";
 		}
 	}

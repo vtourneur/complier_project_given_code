@@ -7,7 +7,7 @@ import AST.*;
 
 public class Typechecker extends Visitor<AST.TypeNode> {
 
-	public static void typecheck(AST.Node n) throws AlgoError.Error {
+	public static void typecheck(AST.Node n) throws AlgoError.LocationError {
 		Typechecker typechecker = new Typechecker();
 		typechecker.visit(n);
 	}
@@ -15,14 +15,14 @@ public class Typechecker extends Visitor<AST.TypeNode> {
 	private Typechecker() { }
 
 	@Override
-	protected AST.TypeNode visit(AST.Variable n) throws AlgoError.Error {
+	protected AST.TypeNode visit(AST.Variable n) throws AlgoError.LocationError {
 		n.type = n.declaration.type;
 
 		return n.type;
 	}
 
 	@Override
-	protected AST.TypeNode visit(AST.FunctionCall n) throws AlgoError.Error {
+	protected AST.TypeNode visit(AST.FunctionCall n) throws AlgoError.LocationError {
 		AST.VariableDeclarationList arguments = n.declaration.arguments;
 
 		List<AST.TypeNode> expected_types = new ArrayList<AST.TypeNode>();
@@ -52,7 +52,7 @@ public class Typechecker extends Visitor<AST.TypeNode> {
 	}
 
 	@Override
-	protected AST.TypeNode visit(AST.VariableAssignation n) throws AlgoError.Error {
+	protected AST.TypeNode visit(AST.VariableAssignation n) throws AlgoError.LocationError {
 		AST.TypeNode expected_type = visit(n.variable);
 		AST.TypeNode type = visit(n.value);
 
@@ -63,7 +63,7 @@ public class Typechecker extends Visitor<AST.TypeNode> {
 		return null;
 	}
 
-	private static AST.TypeNode visitArithUOp(AST.ExpressionNode n, AST.TypeNode opd_type, String op) throws AlgoError.Error {
+	private static AST.TypeNode visitArithUOp(AST.ExpressionNode n, AST.TypeNode opd_type, String op) throws AlgoError.LocationError {
 		AST.TypeNode type;
 
 		if (AST.IntegerType.get() == opd_type) {
@@ -76,20 +76,20 @@ public class Typechecker extends Visitor<AST.TypeNode> {
 	}
 
 	@Override
-	protected AST.TypeNode visit(AST.UPlus n) throws AlgoError.Error {
+	protected AST.TypeNode visit(AST.UPlus n) throws AlgoError.LocationError {
 		n.type = visitArithUOp(n, visit(n.opd), "+");
 
 		return n.type;
 	}
 
 	@Override
-	protected AST.TypeNode visit(AST.UMinus n) throws AlgoError.Error {
+	protected AST.TypeNode visit(AST.UMinus n) throws AlgoError.LocationError {
 		n.type = visitArithUOp(n, visit(n.opd), "-");
 
 		return n.type;
 	}
 
-	private static AST.TypeNode visitArithOp(AST.ExpressionNode n, AST.TypeNode left_type, AST.TypeNode right_type, String op) throws AlgoError.Error {
+	private static AST.TypeNode visitArithOp(AST.ExpressionNode n, AST.TypeNode left_type, AST.TypeNode right_type, String op) throws AlgoError.LocationError {
 		AST.TypeNode type;
 
 		if (AST.IntegerType.get() == left_type && AST.IntegerType.get() == right_type) {
@@ -102,7 +102,7 @@ public class Typechecker extends Visitor<AST.TypeNode> {
 	}
 
 	@Override
-	protected AST.TypeNode visit(AST.Add n) throws AlgoError.Error {
+	protected AST.TypeNode visit(AST.Add n) throws AlgoError.LocationError {
 		AST.TypeNode left_type = visit(n.left);
 		AST.TypeNode right_type = visit(n.right);
 
@@ -118,27 +118,27 @@ public class Typechecker extends Visitor<AST.TypeNode> {
 	}
 
 	@Override
-	protected AST.TypeNode visit(AST.Sub n) throws AlgoError.Error {
+	protected AST.TypeNode visit(AST.Sub n) throws AlgoError.LocationError {
 		n.type = visitArithOp(n, visit(n.left), visit(n.right), "-");
 
 		return n.type;
 	}
 
 	@Override
-	protected AST.TypeNode visit(AST.Mult n) throws AlgoError.Error {
+	protected AST.TypeNode visit(AST.Mult n) throws AlgoError.LocationError {
 		n.type = visitArithOp(n, visit(n.left), visit(n.right), "*");
 
 		return n.type;
 	}
 
 	@Override
-	protected AST.TypeNode visit(AST.Div n) throws AlgoError.Error {
+	protected AST.TypeNode visit(AST.Div n) throws AlgoError.LocationError {
 		n.type = visitArithOp(n, visit(n.left), visit(n.right), "÷");
 
 		return n.type;
 	}
 
-	private static AST.TypeNode visitCompOp(AST.ExpressionNode n, AST.TypeNode left_type, AST.TypeNode right_type, String op) throws AlgoError.Error {
+	private static AST.TypeNode visitCompOp(AST.ExpressionNode n, AST.TypeNode left_type, AST.TypeNode right_type, String op) throws AlgoError.LocationError {
 		AST.TypeNode type;
 
 		if (right_type == left_type) {
@@ -151,20 +151,20 @@ public class Typechecker extends Visitor<AST.TypeNode> {
 	}
 
 	@Override
-	protected AST.TypeNode visit(AST.Equal n) throws AlgoError.Error {
+	protected AST.TypeNode visit(AST.Equal n) throws AlgoError.LocationError {
 		n.type = visitCompOp(n, visit(n.left), visit(n.right), "=");
 
 		return n.type;
 	}
 
 	@Override
-	protected AST.TypeNode visit(AST.NotEqual n) throws AlgoError.Error {
+	protected AST.TypeNode visit(AST.NotEqual n) throws AlgoError.LocationError {
 		n.type = visitCompOp(n, visit(n.left), visit(n.right), "≠");
 
 		return n.type;
 	}
 
-	private static AST.TypeNode visitArithCompOp(AST.ExpressionNode n, AST.TypeNode left_type, AST.TypeNode right_type, String op) throws AlgoError.Error {
+	private static AST.TypeNode visitArithCompOp(AST.ExpressionNode n, AST.TypeNode left_type, AST.TypeNode right_type, String op) throws AlgoError.LocationError {
 		AST.TypeNode type;
 
 		if (AST.IntegerType.get() == left_type && AST.IntegerType.get() == right_type) {
@@ -177,35 +177,35 @@ public class Typechecker extends Visitor<AST.TypeNode> {
 	}
 
 	@Override
-	protected AST.TypeNode visit(AST.Inf n) throws AlgoError.Error {
+	protected AST.TypeNode visit(AST.Inf n) throws AlgoError.LocationError {
 		n.type = visitArithCompOp(n, visit(n.left), visit(n.right), "<");
 
 		return n.type;
 	}
 
 	@Override
-	protected AST.TypeNode visit(AST.InfEq n) throws AlgoError.Error {
+	protected AST.TypeNode visit(AST.InfEq n) throws AlgoError.LocationError {
 		n.type = visitArithCompOp(n, visit(n.left), visit(n.right), "≤");
 
 		return n.type;
 	}
 
 	@Override
-	protected AST.TypeNode visit(AST.Sup n) throws AlgoError.Error {
+	protected AST.TypeNode visit(AST.Sup n) throws AlgoError.LocationError {
 		n.type = visitArithCompOp(n, visit(n.left), visit(n.right), ">");
 
 		return n.type;
 	}
 
 	@Override
-	protected AST.TypeNode visit(AST.SupEq n) throws AlgoError.Error {
+	protected AST.TypeNode visit(AST.SupEq n) throws AlgoError.LocationError {
 		n.type = visitArithCompOp(n, visit(n.left), visit(n.right), "≥");
 
 		return n.type;
 	}
 
 	@Override
-	protected AST.TypeNode visit(AST.Not n) throws AlgoError.Error {
+	protected AST.TypeNode visit(AST.Not n) throws AlgoError.LocationError {
 		AST.TypeNode opd_type = visit(n.opd);
 
 		if (AST.BooleanType.get() == opd_type) {
@@ -217,7 +217,7 @@ public class Typechecker extends Visitor<AST.TypeNode> {
 		return n.type;
 	}
 
-	private static AST.TypeNode visitLogicOp(AST.ExpressionNode n, AST.TypeNode left_type, AST.TypeNode right_type, String op) throws AlgoError.Error {
+	private static AST.TypeNode visitLogicOp(AST.ExpressionNode n, AST.TypeNode left_type, AST.TypeNode right_type, String op) throws AlgoError.LocationError {
 		AST.TypeNode type;
 
 		if (AST.BooleanType.get() == left_type && AST.BooleanType.get() == right_type) {
@@ -230,35 +230,35 @@ public class Typechecker extends Visitor<AST.TypeNode> {
 	}
 
 	@Override
-	protected AST.TypeNode visit(AST.And n) throws AlgoError.Error {
+	protected AST.TypeNode visit(AST.And n) throws AlgoError.LocationError {
 		n.type = visitLogicOp(n, visit(n.left), visit(n.right), "et");
 
 		return n.type;
 	}
 
 	@Override
-	protected AST.TypeNode visit(AST.Or n) throws AlgoError.Error {
+	protected AST.TypeNode visit(AST.Or n) throws AlgoError.LocationError {
 		n.type = visitLogicOp(n, visit(n.left), visit(n.right), "ou");
 
 		return n.type;
 	}
 
 	@Override
-	protected AST.TypeNode visit(AST.BooleanLiteral n) throws AlgoError.Error {
+	protected AST.TypeNode visit(AST.BooleanLiteral n) throws AlgoError.LocationError {
 		n.type = AST.BooleanType.get();
 
 		return n.type;
 	}
 
 	@Override
-	protected AST.TypeNode visit(AST.IntegerLiteral n) throws AlgoError.Error {
+	protected AST.TypeNode visit(AST.IntegerLiteral n) throws AlgoError.LocationError {
 		n.type = AST.IntegerType.get();
 
 		return n.type;
 	}
 
 	@Override
-	protected AST.TypeNode visit(AST.StringLiteral n) throws AlgoError.Error {
+	protected AST.TypeNode visit(AST.StringLiteral n) throws AlgoError.LocationError {
 		n.type = AST.StringType.get();
 
 		return n.type;

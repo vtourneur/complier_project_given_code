@@ -4,7 +4,7 @@ import AST.*;
 
 public class Errors {
 
-	public static class UndeclaredFunction extends AlgoError.Error {
+	public static class UndeclaredFunction extends AlgoError.LocationError {
 		private AST.FunctionCall function_call;
 
 		public UndeclaredFunction(AST.FunctionCall function_call) {
@@ -13,12 +13,12 @@ public class Errors {
 			this.function_call = function_call;
 		}
 
-		protected String message() {
+		public String getMessage() {
 			return "Function \"" + function_call.id + "\" undeclared.";
 		}
 	}
 
-	public static class UndeclaredVariable extends AlgoError.Error {
+	public static class UndeclaredVariable extends AlgoError.LocationError {
 		private AST.Variable variable;
 
 		public UndeclaredVariable(AST.Variable variable) {
@@ -27,12 +27,12 @@ public class Errors {
 			this.variable = variable;
 		}
 
-		protected String message() {
+		public String getMessage() {
 			return "Variable \"" + variable + "\" undeclared.";
 		}
 	}
 
-	public static class FunctionRedeclaration extends AlgoError.Error {
+	public static class FunctionRedeclaration extends AlgoError.LocationError {
 		private AST.FunctionDeclaration declaration;
 
 		public FunctionRedeclaration(AST.FunctionDeclaration declaration) {
@@ -41,12 +41,12 @@ public class Errors {
 			this.declaration = declaration;
 		}
 
-		protected String message() {
+		public String getMessage() {
 			return "Redeclaration of function \"" + declaration.id + "\".";
 		}
 	}
 
-	public static class VariableRedeclarationInSameScope extends AlgoError.Error {
+	public static class VariableRedeclarationInSameScope extends AlgoError.LocationError {
 		private AST.VariableDeclaration declaration;
 
 		public VariableRedeclarationInSameScope(AST.VariableDeclaration declaration) {
@@ -55,7 +55,7 @@ public class Errors {
 			this.declaration = declaration;
 		}
 
-		protected String message() {
+		public String getMessage() {
 			return "Redeclaration of variable \"" + declaration.id + "\" in the same scope.";
 		}
 	}
