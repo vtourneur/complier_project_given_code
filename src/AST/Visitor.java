@@ -7,8 +7,9 @@ public abstract class Visitor<T> {
 	}
 
 	protected T visit(AST.Algo n) throws AlgoError.Error {
-		visit(n.declarations);
-		visit(n.function);
+		for (AST.FunctionDeclaration function : n.functions) {
+			visit(function);
+		}
 
 		return null;
 	}

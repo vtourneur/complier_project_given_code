@@ -5,7 +5,7 @@ public class Main {
 	public static void main(String[] args) throws Exception {
 
 		try {
-			Parse.AlgoLexer lexer = new Parse.AlgoLexer(CharStreams.fromFileName("tests/base.algo"));
+			Parse.AlgoLexer lexer = new Parse.AlgoLexer(CharStreams.fromFileName("tests/rec.algo"));
 			CommonTokenStream tokens = new CommonTokenStream(lexer);
 			Parse.AlgoParser parser = new Parse.AlgoParser(tokens);
 
@@ -14,7 +14,7 @@ public class Main {
 			Bind.Binder.bind(ast);
 			Typecheck.Typechecker.typecheck(ast);
 
-			System.out.println(ast);
+			System.out.print(ast);
 
 		} catch (AlgoError.Error e) {
 			System.out.println(e);

@@ -1,18 +1,10 @@
 grammar Algo;
 
-algo: LF? lexicon? function ;
+algo: LF? (function LF)+ ;
 
 lexicon: LEXIQUE LF (declaration (',' | LF))* ;
 
-declaration: ID ':' type ;
-
-type
-	: ENTIER  # TypeInteger
-	| BOOLÉEN # TypeBoolean
-	| CHAÎNE  # TypeString
-	;
-
-function: FONCTION ID '(' argListDef ')' (':' type)? LF DÉBUT LF code FIN ;
+function: lexicon? FONCTION ID '(' argListDef ')' (':' type)? LF DÉBUT LF code FIN ;
 
 argListDef: (declaration (',' declaration)*)? ;
 
@@ -29,6 +21,14 @@ statement
 	;
 
 assign: ID FLÈCHE_GAUCHE expression ;
+
+declaration: ID ':' type ;
+
+type
+	: ENTIER  # TypeInteger
+	| BOOLÉEN # TypeBoolean
+	| CHAÎNE  # TypeString
+	;
 
 if: SI expression ALORS LF code (SINON LF code)? FSI ;
 

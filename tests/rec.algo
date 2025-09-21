@@ -1,0 +1,4 @@
+fonction rec(i : entier) : entier
+début
+	retourne rec(i + 1)
+fin

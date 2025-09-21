@@ -32,11 +32,12 @@ public class Printer extends Visitor<String> {
 
 	@Override
 	protected String visit(AST.Algo n) throws AlgoError.Error {
-		if (n.declarations.declarations.size() == 0) {
-			return visit(n.function);
-		} else {
-			return spaces() + "lexique\n" + step() + spaces() + indent(n.declarations) + "\n" + visit(n.function);
+		String text = "";
+		for (AST.FunctionDeclaration function : n.functions) {
+			text += spaces() + visit(function);
 		}
+
+		return text;
 	}
 
 	@Override
@@ -63,14 +64,19 @@ public class Printer extends Visitor<String> {
 
 	@Override
 	protected String visit(AST.FunctionDeclaration n) throws AlgoError.Error {
-		String s1 = spaces() + "fonction " + n.id + "(" + visit(n.arguments) + ")";
-
-		String s2 = "";
-		if (n.return_type != AST.VoidType.get()) {
-			s2 = " : " + visit(n.return_type);
+		String s1 = "";
+		if (n.lexicon.declarations.size() != 0) {
+			s1 = spaces() + "lexique\n" + spaces() + step() + indent(n.lexicon) + "\n";
 		}
 
-		return s1 + s2 + "\n" + spaces() + "début\n" + indent(n.code) + spaces() + "fin";
+		String s2 = spaces() + "fonction " + n.id + "(" + visit(n.arguments) + ")";
+
+		String s3 = "";
+		if (n.return_type != AST.VoidType.get()) {
+			s3 = " : " + visit(n.return_type);
+		}
+
+		return s1 + s2 + s3 + "\n" + spaces() + "début\n" + indent(n.code) + spaces() + "fin\n";
 	}
 
 	@Override

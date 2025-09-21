@@ -1,9 +1,23 @@
-lexique
+fonction afficher_chaine(s1 : chaîne)
+début
+	s2 : chaîne
+
+	s2 <- "La chaîne lue est : " + s1
+	écrire(s2)
+fin
+
+fonction lire_chaîne()
+début
 	s1 : chaîne
 	s2 : chaîne
-fonction afficher_chaine()
-début
+
 	s1 ← lire()
 	s2 <- "La chaîne lue est : " + s1
 	écrire(s2)
+fin
+
+fonction main()
+début
+	afficher_chaine("salut")
+	lire_chaîne()
 fin

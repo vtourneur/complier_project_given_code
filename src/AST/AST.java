@@ -23,14 +23,12 @@ public class AST {
 	}
 
 	public static class Algo extends Node {
-		public VariableDeclarationList declarations;
-		public FunctionDeclaration function;
+		public List<FunctionDeclaration> functions;
 
-		public Algo(Location location, VariableDeclarationList declarations, FunctionDeclaration function) {
+		public Algo(Location location, List<FunctionDeclaration> functions) {
 			super(location);
 
-			this.declarations = declarations;
-			this.function = function;
+			this.functions = functions;
 		}
 
 		@Override
@@ -56,14 +54,16 @@ public class AST {
 
 	public static class FunctionDeclaration extends Node {
 		public String id;
+		public VariableDeclarationList lexicon;
 		public VariableDeclarationList arguments;
 		public TypeNode return_type;
 		public Code code;
 
-		public FunctionDeclaration(Location location, String id, VariableDeclarationList arguments, TypeNode return_type, Code code) {
+		public FunctionDeclaration(Location location, String id, VariableDeclarationList lexicon, VariableDeclarationList arguments, TypeNode return_type, Code code) {
 			super(location);
 
 			this.id = id;
+			this.lexicon = lexicon;
 			this.arguments = arguments;
 			this.return_type = return_type;
 			this.code = code;

@@ -4,6 +4,20 @@ import AST.*;
 
 public class Errors {
 
+	public static class UndeclaredFunction extends AlgoError.Error {
+		private AST.FunctionCall function_call;
+
+		public UndeclaredFunction(AST.FunctionCall function_call) {
+			super(function_call.location);
+
+			this.function_call = function_call;
+		}
+
+		protected String message() {
+			return "Function \"" + function_call.id + "\" undeclared.";
+		}
+	}
+
 	public static class UndeclaredVariable extends AlgoError.Error {
 		private AST.Variable variable;
 
@@ -18,17 +32,17 @@ public class Errors {
 		}
 	}
 
-	public static class UndeclaredFunction extends AlgoError.Error {
-		private AST.FunctionCall function_call;
+	public static class FunctionRedeclaration extends AlgoError.Error {
+		private AST.FunctionDeclaration declaration;
 
-		public UndeclaredFunction(AST.FunctionCall function_call) {
-			super(function_call.location);
+		public FunctionRedeclaration(AST.FunctionDeclaration declaration) {
+			super(declaration.location);
 
-			this.function_call = function_call;
+			this.declaration = declaration;
 		}
 
 		protected String message() {
-			return "Function \"" + function_call.id + "\" undeclared.";
+			return "Redeclaration of function \"" + declaration.id + "\".";
 		}
 	}
 

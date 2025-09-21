@@ -23,16 +23,12 @@ public class ASTBuilder {
 
 		@Override
 		public AST.Algo visitAlgo(AlgoParser.AlgoContext ctx) {
-			AST.VariableDeclarationList lexicon;
-			if (ctx.lexicon() != null) {
-				lexicon = BuildVariableDeclarationList.build(ctx.lexicon());
-			} else {
-				lexicon = new AST.VariableDeclarationList(null, new ArrayList<AST.VariableDeclaration>());
+			List<AST.FunctionDeclaration> functions = new ArrayList<AST.FunctionDeclaration>();
+			for (AlgoParser.FunctionContext function : ctx.function()) {
+				functions.add(BuildFunctionDeclaration.build(function));
 			}
 
-			AST.FunctionDeclaration function = BuildFunctionDeclaration.build(ctx.function());
-
-			return new AST.Algo(new Location(ctx), lexicon, function);
+			return new AST.Algo(new Location(ctx), functions);
 		}
 	}
 
@@ -117,6 +113,13 @@ public class ASTBuilder {
 		public AST.FunctionDeclaration visitFunction(AlgoParser.FunctionContext ctx) {
 			String name = ctx.ID().getText();
 
+			AST.VariableDeclarationList lexicon;
+			if (ctx.lexicon() != null) {
+				lexicon = BuildVariableDeclarationList.build(ctx.lexicon());
+			} else {
+				lexicon = new AST.VariableDeclarationList(null, new ArrayList<AST.VariableDeclaration>());
+			}
+
 			AST.VariableDeclarationList arguments = BuildVariableDeclarationList.build(ctx.argListDef());
 
 			AST.TypeNode return_type;
@@ -131,6 +134,7 @@ public class ASTBuilder {
 			return new AST.FunctionDeclaration(
 				new Location(ctx),
 				name,
+				lexicon,
 				arguments,
 				return_type,
 				code);

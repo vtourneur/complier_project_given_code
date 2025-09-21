@@ -4,7 +4,9 @@ import AST.*;
 
 public class Binder extends Visitor<Void> {
 
-	private Environment environment;
+	private VariableEnvironment variables;
+	private FunctionEnvironment functions;
+
 	private Binder previous;
 
 	public static void bind(AST.Node n) throws AlgoError.Error {
@@ -12,22 +14,24 @@ public class Binder extends Visitor<Void> {
 		binder.visit(n);
 	}
 
-	private static void bind(AST.Node n, Binder previous) throws AlgoError.Error {
-		Binder binder = new Binder(previous);
+	private void new_scope(AST.Node n) throws AlgoError.Error {
+		Binder binder = new Binder(this);
 		binder.visit(n);
 	}
 
 	private Binder() {
-		this.environment = Environment.base();
+		this.variables = new VariableEnvironment();
+		this.functions = FunctionEnvironment.base();
 	}
 
 	private Binder(Binder previous) {
-		this.environment = new Environment();
+		this.variables = new VariableEnvironment();
+		this.functions = previous.functions;
 		this.previous = previous;
 	}
 
 	private AST.VariableDeclaration lookupVariable(AST.Variable variable) throws AlgoError.Error {
-		AST.VariableDeclaration declaration = environment.getVariable(variable.id);
+		AST.VariableDeclaration declaration = variables.get(variable.id);
 
 		if (declaration != null) {
 			return declaration;
@@ -39,7 +43,7 @@ public class Binder extends Visitor<Void> {
 	}
 
 	private AST.FunctionDeclaration lookupFunction(AST.FunctionCall function_call) throws AlgoError.Error {
-		AST.FunctionDeclaration declaration = environment.getFunction(function_call.id);
+		AST.FunctionDeclaration declaration = functions.get(function_call.id);
 
 		if (declaration != null) {
 			return declaration;
@@ -51,8 +55,32 @@ public class Binder extends Visitor<Void> {
 	}
 
 	@Override
+	protected Void visit(AST.Algo n) throws AlgoError.Error {
+		for (AST.FunctionDeclaration function : n.functions) {
+			new_scope(function);
+		}
+
+		return null;
+	}
+
+	@Override
+	protected Void visit(AST.FunctionDeclaration n) throws AlgoError.Error {
+		visit(n.lexicon);
+		visit(n.arguments);
+
+		if (functions.put(n) != null) {
+			throw new Errors.FunctionRedeclaration(n);
+		}
+
+		visit(n.code);
+
+		return null;
+	}
+
+
+	@Override
 	protected Void visit(AST.VariableDeclaration n) throws AlgoError.Error {
-		if (environment.putVariable(n.id, n) != null) {
+		if (variables.put(n) != null) {
 			throw new Errors.VariableRedeclarationInSameScope(n);
 		}
 
@@ -82,8 +110,8 @@ public class Binder extends Visitor<Void> {
 	@Override
 	protected Void visit(AST.IfThenElse n) throws AlgoError.Error {
 		visit(n.cond);
-		bind(n.if_code, this);
-		bind(n.else_code, this);
+		new_scope(n.if_code);
+		new_scope(n.else_code);
 
 		return null;
 	}
@@ -91,7 +119,7 @@ public class Binder extends Visitor<Void> {
 	@Override
 	protected Void visit(AST.While n) throws AlgoError.Error {
 		visit(n.cond);
-		bind(n.code, this);
+		new_scope(n.code);
 
 		return null;
 	}
@@ -101,7 +129,7 @@ public class Binder extends Visitor<Void> {
 		visit(n.first);
 		visit(n.last);
 		visit(n.declaration);
-		bind(n.code, this);
+		new_scope(n.code);
 
 		return null;
 	}
