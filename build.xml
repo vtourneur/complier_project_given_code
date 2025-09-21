@@ -27,7 +27,12 @@
 		</java>
 	</target>
 
-	<target name="compile" depends="init,antlr" description="compile the source">
+	<target name="depend" depends="init, antlr" description="remove classes that need to be recompiled">
+		<depend srcdir="${antlr_build}" destdir="${java_build}" cache="depcache" closure="yes" />
+		<depend srcdir="${src}" destdir="${java_build}" cache="depcache" closure="yes" />
+	</target>
+
+	<target name="compile" depends="init,antlr, depend" description="compile the source">
 		<javac srcdir="${antlr_build}" destdir="${java_build}" includeantruntime="true"/>
 		<javac srcdir="${src}" destdir="${java_build}" includeantruntime="true"/>
 	</target>
