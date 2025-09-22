@@ -36,11 +36,15 @@ public abstract class Visitor<T> {
 		return null;
 	}
 
+	protected T visit(AST.BooleanType n) throws AlgoError.LocationError {
+		return null;
+	}
+
 	protected T visit(AST.IntegerType n) throws AlgoError.LocationError {
 		return null;
 	}
 
-	protected T visit(AST.BooleanType n) throws AlgoError.LocationError {
+	protected T visit(AST.FloatType n) throws AlgoError.LocationError {
 		return null;
 	}
 
@@ -105,72 +109,86 @@ public abstract class Visitor<T> {
 		return null;
 	}
 
-	protected T visit(AST.JavaPrimitive n) throws AlgoError.LocationError {
+	protected T visit(AST.JavaCode n) throws AlgoError.LocationError {
 		return null;
 	}
 
-	protected T visit(AST.UPlus n) throws AlgoError.LocationError {
+	protected T visit(AST.UnaryPlus n) throws AlgoError.LocationError {
 		visit(n.opd);
 
 		return null;
 	}
 
-	protected T visit(AST.UMinus n) throws AlgoError.LocationError {
+	protected T visit(AST.UnaryMinus n) throws AlgoError.LocationError {
 		visit(n.opd);
 
 		return null;
 	}
 
-	protected T visit(AST.Add n) throws AlgoError.LocationError {
+	protected T visit(AST.Addition n) throws AlgoError.LocationError {
 		visit(n.left);
 		visit(n.right);
 
 		return null;
 	}
 
-	protected T visit(AST.Sub n) throws AlgoError.LocationError {
+	protected T visit(AST.Subtraction n) throws AlgoError.LocationError {
 		visit(n.left);
 		visit(n.right);
 
 		return null;
 	}
 
-	protected T visit(AST.Mult n) throws AlgoError.LocationError {
+	protected T visit(AST.Multiplication n) throws AlgoError.LocationError {
 		visit(n.left);
 		visit(n.right);
 
 		return null;
 	}
 
-	protected T visit(AST.Div n) throws AlgoError.LocationError {
+	protected T visit(AST.IntegerDivision n) throws AlgoError.LocationError {
 		visit(n.left);
 		visit(n.right);
 
 		return null;
 	}
 
-	protected T visit(AST.Sup n) throws AlgoError.LocationError {
+	protected T visit(AST.Modulo n) throws AlgoError.LocationError {
 		visit(n.left);
 		visit(n.right);
 
 		return null;
 	}
 
-	protected T visit(AST.SupEq n) throws AlgoError.LocationError {
+	protected T visit(AST.FloatDivision n) throws AlgoError.LocationError {
 		visit(n.left);
 		visit(n.right);
 
 		return null;
 	}
 
-	protected T visit(AST.Inf n) throws AlgoError.LocationError {
+	protected T visit(AST.GreaterThan n) throws AlgoError.LocationError {
 		visit(n.left);
 		visit(n.right);
 
 		return null;
 	}
 
-	protected T visit(AST.InfEq n) throws AlgoError.LocationError {
+	protected T visit(AST.GreaterOrEqualThan n) throws AlgoError.LocationError {
+		visit(n.left);
+		visit(n.right);
+
+		return null;
+	}
+
+	protected T visit(AST.LessThan n) throws AlgoError.LocationError {
+		visit(n.left);
+		visit(n.right);
+
+		return null;
+	}
+
+	protected T visit(AST.LessOrEqualThan n) throws AlgoError.LocationError {
 		visit(n.left);
 		visit(n.right);
 
@@ -228,6 +246,10 @@ public abstract class Visitor<T> {
 	}
 
 	protected T visit(AST.IntegerLiteral n) throws AlgoError.LocationError {
+		return null;
+	}
+
+	protected T visit(AST.FloatLiteral n) throws AlgoError.LocationError {
 		return null;
 	}
 

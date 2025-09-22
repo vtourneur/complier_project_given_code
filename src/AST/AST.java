@@ -134,6 +134,23 @@ public class AST {
 		}
 	}
 
+	public static class FloatType extends TypeNode {
+		private static final FloatType instance = new FloatType();
+
+		private FloatType() {
+			super(null);
+		}
+
+		public static FloatType get() {
+			return instance;
+		}
+
+		@Override
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
+			return v.visit(this);
+		}
+	}
+
 	public static class StringType extends TypeNode {
 		private static final StringType instance = new StringType();
 
@@ -293,10 +310,10 @@ public class AST {
 		}
 	}
 
-	public static class JavaPrimitive extends StatementNode {
+	public static class JavaCode extends StatementNode {
 		public String java_code;
 
-		public JavaPrimitive(Location location, String java_code) {
+		public JavaCode(Location location, String java_code) {
 			super(location);
 
 			this.java_code = java_code;
@@ -316,10 +333,10 @@ public class AST {
 		public TypeNode type;
 	}
 
-	public static class UPlus extends ExpressionNode {
+	public static class UnaryPlus extends ExpressionNode {
 		public ExpressionNode opd;
 
-		public UPlus(Location location, ExpressionNode opd) {
+		public UnaryPlus(Location location, ExpressionNode opd) {
 			super(location);
 
 			this.opd = opd;
@@ -331,10 +348,10 @@ public class AST {
 		}
 	}
 
-	public static class UMinus extends ExpressionNode {
+	public static class UnaryMinus extends ExpressionNode {
 		public ExpressionNode opd;
 
-		public UMinus(Location location, ExpressionNode opd) {
+		public UnaryMinus(Location location, ExpressionNode opd) {
 			super(location);
 
 			this.opd = opd;
@@ -346,11 +363,11 @@ public class AST {
 		}
 	}
 
-	public static class Add extends ExpressionNode {
+	public static class Addition extends ExpressionNode {
 		public ExpressionNode left;
 		public ExpressionNode right;
 
-		public Add(Location location, ExpressionNode left, ExpressionNode right) {
+		public Addition(Location location, ExpressionNode left, ExpressionNode right) {
 			super(location);
 
 			this.left = left;
@@ -363,11 +380,11 @@ public class AST {
 		}
 	}
 
-	public static class Sub extends ExpressionNode {
+	public static class Subtraction extends ExpressionNode {
 		public ExpressionNode left;
 		public ExpressionNode right;
 
-		public Sub(Location location, ExpressionNode left, ExpressionNode right) {
+		public Subtraction(Location location, ExpressionNode left, ExpressionNode right) {
 			super(location);
 
 			this.left = left;
@@ -380,11 +397,11 @@ public class AST {
 		}
 	 }
 
-	public static class Mult extends ExpressionNode {
+	public static class Multiplication extends ExpressionNode {
 		public ExpressionNode left;
 		public ExpressionNode right;
 
-		public Mult(Location location, ExpressionNode left, ExpressionNode right) {
+		public Multiplication(Location location, ExpressionNode left, ExpressionNode right) {
 			super(location);
 
 			this.left = left;
@@ -397,11 +414,11 @@ public class AST {
 		}
 	}
 
-	public static class Div extends ExpressionNode {
+	public static class IntegerDivision extends ExpressionNode {
 		public ExpressionNode left;
 		public ExpressionNode right;
 
-		public Div(Location location, ExpressionNode left, ExpressionNode right) {
+		public IntegerDivision(Location location, ExpressionNode left, ExpressionNode right) {
 			super(location);
 
 			this.left = left;
@@ -414,11 +431,11 @@ public class AST {
 		}
 	}
 
-	public static class Sup extends ExpressionNode {
+	public static class Modulo extends ExpressionNode {
 		public ExpressionNode left;
 		public ExpressionNode right;
 
-		public Sup(Location location, ExpressionNode left, ExpressionNode right) {
+		public Modulo(Location location, ExpressionNode left, ExpressionNode right) {
 			super(location);
 
 			this.left = left;
@@ -431,11 +448,11 @@ public class AST {
 		}
 	}
 
-	public static class SupEq extends ExpressionNode {
+	public static class FloatDivision extends ExpressionNode {
 		public ExpressionNode left;
 		public ExpressionNode right;
 
-		public SupEq(Location location, ExpressionNode left, ExpressionNode right) {
+		public FloatDivision(Location location, ExpressionNode left, ExpressionNode right) {
 			super(location);
 
 			this.left = left;
@@ -448,11 +465,11 @@ public class AST {
 		}
 	}
 
-	public static class Inf extends ExpressionNode {
+	public static class GreaterThan extends ExpressionNode {
 		public ExpressionNode left;
 		public ExpressionNode right;
 
-		public Inf(Location location, ExpressionNode left, ExpressionNode right) {
+		public GreaterThan(Location location, ExpressionNode left, ExpressionNode right) {
 			super(location);
 
 			this.left = left;
@@ -465,11 +482,45 @@ public class AST {
 		}
 	}
 
-	public static class InfEq extends ExpressionNode {
+	public static class GreaterOrEqualThan extends ExpressionNode {
 		public ExpressionNode left;
 		public ExpressionNode right;
 
-		public InfEq(Location location, ExpressionNode left, ExpressionNode right) {
+		public GreaterOrEqualThan(Location location, ExpressionNode left, ExpressionNode right) {
+			super(location);
+
+			this.left = left;
+			this.right = right;
+		}
+
+		@Override
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
+			return v.visit(this);
+		}
+	}
+
+	public static class LessThan extends ExpressionNode {
+		public ExpressionNode left;
+		public ExpressionNode right;
+
+		public LessThan(Location location, ExpressionNode left, ExpressionNode right) {
+			super(location);
+
+			this.left = left;
+			this.right = right;
+		}
+
+		@Override
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
+			return v.visit(this);
+		}
+	}
+
+	public static class LessOrEqualThan extends ExpressionNode {
+		public ExpressionNode left;
+		public ExpressionNode right;
+
+		public LessOrEqualThan(Location location, ExpressionNode left, ExpressionNode right) {
 			super(location);
 
 			this.left = left;
@@ -615,9 +666,24 @@ public class AST {
 	}
 
 	public static class IntegerLiteral extends ExpressionNode {
-		public Integer value;
+		public int value;
 
-		public IntegerLiteral(Location location, Integer value) {
+		public IntegerLiteral(Location location, int value) {
+			super(location);
+
+			this.value = value;
+		}
+
+		@Override
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
+			return v.visit(this);
+		}
+	}
+
+	public static class FloatLiteral extends ExpressionNode {
+		public float value;
+
+		public FloatLiteral(Location location, float value) {
 			super(location);
 
 			this.value = value;

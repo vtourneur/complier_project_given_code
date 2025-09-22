@@ -25,8 +25,9 @@ assign: ID FLÈCHE_GAUCHE expression ;
 declaration: ID ':' type ;
 
 type
-	: ENTIER  # TypeInteger
-	| BOOLÉEN # TypeBoolean
+	: BOOLÉEN # TypeBoolean
+	| ENTIER  # TypeInteger
+	| RÉEL    # TypeFloat
 	| CHAÎNE  # TypeString
 	;
 
@@ -39,21 +40,22 @@ for: POUR ID DE expression À expression FAIRE LF code FPOUR ;
 return: RETOURNE expression ;
 
 expression
-	: '(' expression ')'                   # ExprParen
-	| ID                                   # ExprID
-	| bool=(VRAI | FAUX)                   # ExprBoolLiteral
-	| NOMBRE                               # ExprIntLiteral
-	| CHAÎNE_LIT                           # ExprStrLiteral
-	| funCall                              # ExprFunCall
-	| sign=('+' | '-') expression          # ExprSign
-	| expression op=('*' | '÷' | '/') expression # ExprMultBinOp
-	| expression op=('+' | '-') expression # ExprAddBinOp
+	: '(' expression ')'                                 # ExprParen
+	| ID                                                 # ExprID
+	| bool=(VRAI | FAUX)                                 # ExprBooleanLiteral
+	| NOMBRE_ENTIER                                      # ExprIntegerLiteral
+	| NOMBRE_RÉEL                                        # ExprFloatLiteral
+	| CHAÎNE_LIT                                         # ExprStringLiteral
+	| funCall                                            # ExprFunctionCall
+	| sign=('+' | '-') expression                        # ExprSign
+	| expression op=('*' | '÷' | 'mod' | '/') expression # ExprMultBinOp
+	| expression op=('+' | '-') expression               # ExprAddBinOp
 	| expression op=('=' | '!=' | '≠'
 		| '<' | '<=' | '≤' | '>' | '>='
-		| '≥') expression                    # ExprComp
-	| NON expression                       # ExprLogicalNot
-	| expression ET expression             # ExprLogicalAnd
-	| expression OU expression             # ExprLogicalOr
+		| '≥') expression                                  # ExprComp
+	| NON expression                                     # ExprLogicalNot
+	| expression ET expression                           # ExprLogicalAnd
+	| expression OU expression                           # ExprLogicalOr
 	;
 
 funCall: ID '(' argList ')' ;
@@ -63,8 +65,9 @@ argList: (expression (',' expression)*)? ;
 FLÈCHE_GAUCHE: '<-' | '←' ;
 LEXIQUE: 'lexique' ;
 FONCTION: 'fonction' ;
-ENTIER: 'entier' ;
 BOOLÉEN: 'booléen' ;
+ENTIER: 'entier' ;
+RÉEL: 'réel' ;
 CHAÎNE: 'chaîne' ;
 NON: 'non' ;
 ET: 'et' ;
@@ -86,7 +89,8 @@ DE: 'de' ;
 LF: '\n'+ ;
 VRAI: 'vrai' ;
 FAUX: 'faux' ;
-NOMBRE : [0-9]+ ;
+NOMBRE_ENTIER : [0-9]+ ;
+NOMBRE_RÉEL : [0-9]+'.'[0-9]* ;
 CHAÎNE_LIT : '"' .*? '"';
 ID: [\p{Alpha}\p{General_Category=Other_Letter}_] [\p{Alnum}\p{General_Category=Other_Letter}_]* ;
 COMMENTAIRE : '/*' .*? '*/' -> skip;

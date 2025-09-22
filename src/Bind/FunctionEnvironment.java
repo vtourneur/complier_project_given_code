@@ -12,7 +12,7 @@ public class FunctionEnvironment {
 	public static FunctionEnvironment base() {
 		FunctionEnvironment environment = new FunctionEnvironment();
 
-		for (AST.FunctionDeclaration function : Library.JavaPrimitive.functions) {
+		for (AST.FunctionDeclaration function : Library.Core.functions) {
 			environment.put(function);
 		}
 

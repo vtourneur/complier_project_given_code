@@ -2,7 +2,11 @@ fonction afficher_chaine(s1 : chaîne)
 début
 	s2 : chaîne
 
-	s2 <- "La chaîne lue est : " + s1
+	r : réel
+
+	r <- 45,3
+
+	s2 <- concat("La chaîne lue est : ", s1)
 	écrire(s2)
 fin
 
@@ -12,7 +16,7 @@ début
 	s2 : chaîne
 
 	s1 ← lire()
-	s2 <- "La chaîne lue est : " + s1
+	s2 <- concat("La chaîne lue est : ", s1)
 	écrire(s2)
 fin
 

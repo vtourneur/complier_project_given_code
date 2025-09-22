@@ -87,13 +87,18 @@ public class ASTBuilder {
 		}
 
 		@Override
+		public AST.TypeNode visitTypeBoolean(AlgoParser.TypeBooleanContext ctx) {
+			return AST.BooleanType.get();
+		}
+
+		@Override
 		public AST.TypeNode visitTypeInteger(AlgoParser.TypeIntegerContext ctx) {
 			return AST.IntegerType.get();
 		}
 
 		@Override
-		public AST.TypeNode visitTypeBoolean(AlgoParser.TypeBooleanContext ctx) {
-			return AST.BooleanType.get();
+		public AST.TypeNode visitTypeFloat(AlgoParser.TypeFloatContext ctx) {
+			return AST.FloatType.get();
 		}
 
 		@Override
@@ -273,8 +278,8 @@ public class ASTBuilder {
 		}
 
 		@Override
-		public AST.ExpressionNode visitExprBoolLiteral(AlgoParser.ExprBoolLiteralContext ctx) {
-			if ("vrai".equals(ctx.bool.getText())) {
+		public AST.ExpressionNode visitExprBooleanLiteral(AlgoParser.ExprBooleanLiteralContext ctx) {
+			if (ctx.bool.getText().equals("vrai")) {
 				return new AST.BooleanLiteral(new Location(ctx), true);
 			} else {
 				return new AST.BooleanLiteral(new Location(ctx), false);
@@ -282,19 +287,24 @@ public class ASTBuilder {
 		}
 
 		@Override
-		public AST.ExpressionNode visitExprIntLiteral(AlgoParser.ExprIntLiteralContext ctx) {
-			return new AST.IntegerLiteral(new Location(ctx), Integer.valueOf(ctx.NOMBRE().getText()));
+		public AST.ExpressionNode visitExprIntegerLiteral(AlgoParser.ExprIntegerLiteralContext ctx) {
+			return new AST.IntegerLiteral(new Location(ctx), Integer.valueOf(ctx.NOMBRE_ENTIER().getText()));
 		}
 
 		@Override
-		public AST.ExpressionNode visitExprStrLiteral(AlgoParser.ExprStrLiteralContext ctx) {
+		public AST.ExpressionNode visitExprFloatLiteral(AlgoParser.ExprFloatLiteralContext ctx) {
+			return new AST.FloatLiteral(new Location(ctx), Float.valueOf(ctx.NOMBRE_RÉEL().getText()));
+		}
+
+		@Override
+		public AST.ExpressionNode visitExprStringLiteral(AlgoParser.ExprStringLiteralContext ctx) {
 			String str = ctx.CHAÎNE_LIT().getText();
 
 			return new AST.StringLiteral(new Location(ctx), str.substring(1, str.length() - 1));
 		}
 
 		@Override
-		public AST.ExpressionNode visitExprFunCall(AlgoParser.ExprFunCallContext ctx) {
+		public AST.ExpressionNode visitExprFunctionCall(AlgoParser.ExprFunctionCallContext ctx) {
 			return visit(ctx.funCall());
 		}
 
@@ -303,10 +313,10 @@ public class ASTBuilder {
 			AST.ExpressionNode expr = visit(ctx.expression());
 			String sign = ctx.sign.getText();
 
-			if (sign == "+") {
-				return new AST.UPlus(new Location(ctx), expr);
+			if (sign.equals("+")) {
+				return new AST.UnaryPlus(new Location(ctx), expr);
 			} else {
-				return new AST.UMinus(new Location(ctx), expr);
+				return new AST.UnaryMinus(new Location(ctx), expr);
 			}
 		}
 
@@ -316,10 +326,14 @@ public class ASTBuilder {
 			AST.ExpressionNode right = visit(ctx.expression(1));
 			String op = ctx.op.getText();
 
-			if ("*".equals(op)) {
-				return new AST.Mult(new Location(ctx), left, right);
+			if (op.equals("*")) {
+				return new AST.Multiplication(new Location(ctx), left, right);
+			} else if (op.equals("÷")) {
+				return new AST.IntegerDivision(new Location(ctx), left, right);
+			} else if (op.equals("mod")) {
+				return new AST.Modulo(new Location(ctx), left, right);
 			} else {
-				return new AST.Div(new Location(ctx), left, right);
+				return new AST.FloatDivision(new Location(ctx), left, right);
 			}
 		}
 
@@ -329,10 +343,10 @@ public class ASTBuilder {
 			AST.ExpressionNode right = visit(ctx.expression(1));
 			String op = ctx.op.getText();
 
-			if ("+".equals(op)) {
-				return new AST.Add(new Location(ctx), left, right);
+			if (op.equals("+")) {
+				return new AST.Addition(new Location(ctx), left, right);
 			} else {
-				return new AST.Sub(new Location(ctx), left, right);
+				return new AST.Subtraction(new Location(ctx), left, right);
 			}
 		}
 
@@ -342,18 +356,18 @@ public class ASTBuilder {
 			AST.ExpressionNode right = visit(ctx.expression(1));
 			String op = ctx.op.getText();
 
-			if ("=".equals(op)) {
+			if (op.equals("=")) {
 				return new AST.Equal(new Location(ctx), left, right);
-			} else if ("!=".equals(op) || "≠".equals(op)) {
+			} else if (op.equals("!=") || op.equals("≠")) {
 				return new AST.NotEqual(new Location(ctx), left, right);
-			} else if ("<".equals(op)) {
-				return new AST.Inf(new Location(ctx), left, right);
-			} else if ("<=".equals(op) || "≤".equals(op)) {
-				return new AST.InfEq(new Location(ctx), left, right);
-			} else if (">".equals(op)) {
-				return new AST.Sup(new Location(ctx), left, right);
+			} else if (op.equals("<")) {
+				return new AST.LessThan(new Location(ctx), left, right);
+			} else if (op.equals("<=") || op.equals("≤")) {
+				return new AST.LessOrEqualThan(new Location(ctx), left, right);
+			} else if (op.equals(">")) {
+				return new AST.GreaterThan(new Location(ctx), left, right);
 			} else {
-				return new AST.SupEq(new Location(ctx), left, right);
+				return new AST.GreaterOrEqualThan(new Location(ctx), left, right);
 			}
 		}
 

@@ -82,6 +82,11 @@ public class AlgoPrinter extends Printer {
 	}
 
 	@Override
+	protected String visit(AST.FloatType n) {
+		return "réel";
+	}
+
+	@Override
 	protected String visit(AST.StringType n) {
 		return "chaîne";
 	}
@@ -134,38 +139,48 @@ public class AlgoPrinter extends Printer {
 	}
 
 	@Override
-	protected String visit(AST.JavaPrimitive n) throws AlgoError.LocationError {
-		return "// JavaPrimitive " + n.hashCode();
+	protected String visit(AST.JavaCode n) throws AlgoError.LocationError {
+		return "// Java code @" + n.hashCode();
 	}
 
 	@Override
-	protected String visit(AST.UPlus n) throws AlgoError.LocationError {
+	protected String visit(AST.UnaryPlus n) throws AlgoError.LocationError {
 		return "+(" + visit(n.opd) + ")";
 	}
 
 	@Override
-	protected String visit(AST.UMinus n) throws AlgoError.LocationError {
+	protected String visit(AST.UnaryMinus n) throws AlgoError.LocationError {
 		return "-(" + visit(n.opd) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Add n) throws AlgoError.LocationError {
+	protected String visit(AST.Addition n) throws AlgoError.LocationError {
 		return "(" + visit(n.left) + " + " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Sub n) throws AlgoError.LocationError {
+	protected String visit(AST.Subtraction n) throws AlgoError.LocationError {
 		return "(" + visit(n.left) + " - " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Mult n) throws AlgoError.LocationError {
+	protected String visit(AST.Multiplication n) throws AlgoError.LocationError {
 		return "(" + visit(n.left) + " * " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Div n) throws AlgoError.LocationError {
+	protected String visit(AST.IntegerDivision n) throws AlgoError.LocationError {
 		return "(" + visit(n.left) + " ÷ " + visit(n.right) + ")";
+	}
+
+	@Override
+	protected String visit(AST.Modulo n) throws AlgoError.LocationError {
+		return "(" + visit(n.left) + " mod " + visit(n.right) + ")";
+	}
+
+	@Override
+	protected String visit(AST.FloatDivision n) throws AlgoError.LocationError {
+		return "(" + visit(n.left) + " / " + visit(n.right) + ")";
 	}
 
 	@Override
@@ -179,22 +194,22 @@ public class AlgoPrinter extends Printer {
 	}
 
 	@Override
-	protected String visit(AST.Inf n) throws AlgoError.LocationError {
+	protected String visit(AST.LessThan n) throws AlgoError.LocationError {
 		return "(" + visit(n.left) + " < " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.InfEq n) throws AlgoError.LocationError {
+	protected String visit(AST.LessOrEqualThan n) throws AlgoError.LocationError {
 		return "(" + visit(n.left) + " ≤ " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.Sup n) throws AlgoError.LocationError {
+	protected String visit(AST.GreaterThan n) throws AlgoError.LocationError {
 		return "(" + visit(n.left) + " > " + visit(n.right) + ")";
 	}
 
 	@Override
-	protected String visit(AST.SupEq n) throws AlgoError.LocationError {
+	protected String visit(AST.GreaterOrEqualThan n) throws AlgoError.LocationError {
 		return "(" + visit(n.left) + " ≥ " + visit(n.right) + ")";
 	}
 
@@ -246,7 +261,12 @@ public class AlgoPrinter extends Printer {
 
 	@Override
 	protected String visit(AST.IntegerLiteral n) throws AlgoError.LocationError {
-		return n.value.toString();
+		return String.valueOf(n.value);
+	}
+
+	@Override
+	protected String visit(AST.FloatLiteral n) throws AlgoError.LocationError {
+		return String.valueOf(n.value);
 	}
 
 	@Override

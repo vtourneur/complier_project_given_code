@@ -92,7 +92,7 @@ public class Driver {
 			}
 
 			if (library) {
-				ast.functions.addAll(Library.JavaPrimitive.functions);
+				ast.functions.addAll(Library.Core.functions);
 			}
 
 			writer.write(printer.print(ast));
