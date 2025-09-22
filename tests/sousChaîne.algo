@@ -1,0 +1,4 @@
+fonction main()
+début
+	écrire(sousChaîne("informatique", 6, 2))
+fin
