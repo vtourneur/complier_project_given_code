@@ -8,6 +8,8 @@ public class Binder extends Visitor<Void> {
 	private VariableEnvironment variables;
 	private FunctionEnvironment functions;
 
+	private AST.FunctionDeclaration current_function;
+
 	private Binder previous;
 
 	public static void bind(AST.Node n) throws AlgoError.LocationError {
@@ -72,6 +74,8 @@ public class Binder extends Visitor<Void> {
 
 	@Override
 	protected Void visit(AST.FunctionDeclaration n) throws AlgoError.LocationError {
+		current_function = n;
+
 		visit(n.lexicon);
 		visit(n.arguments);
 
@@ -136,6 +140,19 @@ public class Binder extends Visitor<Void> {
 		visit(n.first);
 		visit(n.last);
 		new_scope(n.declaration, n.code);
+
+		return null;
+	}
+
+	@Override
+	protected Void visit(AST.Return n) throws AlgoError.LocationError {
+		n.function = current_function;
+
+		if (current_function.return_type == AST.VoidType.get()) {
+			throw new Errors.ReturnInVoidFunction(n);
+		}
+
+		visit(n.value);
 
 		return null;
 	}

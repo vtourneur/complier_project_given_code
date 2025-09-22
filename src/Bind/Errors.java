@@ -59,4 +59,18 @@ public class Errors {
 			return "Redeclaration of variable \"" + declaration.id + "\" in the same scope.";
 		}
 	}
+
+	public static class ReturnInVoidFunction extends AlgoError.LocationError {
+		private AST.Return return_;
+
+		public ReturnInVoidFunction(AST.Return return_) {
+			super(return_.location);
+
+			this.return_ = return_;
+		}
+
+		public String getMessage() {
+			return "Invalid return in function \"" + return_.function.id + "\" of type \"vide\"";
+		}
+	}
 }

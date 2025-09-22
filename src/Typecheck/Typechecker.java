@@ -64,13 +64,24 @@ public class Typechecker extends Visitor<AST.TypeNode> {
 		return null;
 	}
 
-	private static AST.TypeNode visitArithUOp(AST.ExpressionNode n, AST.TypeNode opd_type, String op) throws AlgoError.LocationError {
+	@Override
+	protected AST.TypeNode visit(AST.Return n) throws AlgoError.LocationError {
+		AST.TypeNode type = visit(n.value);
+
+		if (type != n.function.return_type) {
+			throw new Errors.InvalidTypeReturn(n);
+		}
+
+		return null;
+	}
+
+	private static AST.TypeNode visitArithUnaryOp(AST.ExpressionNode n, AST.TypeNode opd_type, String op) throws AlgoError.LocationError {
 		AST.TypeNode type;
 
 		if (AST.IntegerType.get() == opd_type) {
 			type = opd_type;
 		} else {
-			throw new Errors.InvalidTypeUOp(n, opd_type, op);
+			throw new Errors.InvalidTypeUnaryOp(n, opd_type, op);
 		}
 
 		return type;
@@ -78,14 +89,14 @@ public class Typechecker extends Visitor<AST.TypeNode> {
 
 	@Override
 	protected AST.TypeNode visit(AST.UnaryPlus n) throws AlgoError.LocationError {
-		n.type = visitArithUOp(n, visit(n.opd), "+");
+		n.type = visitArithUnaryOp(n, visit(n.opd), "+");
 
 		return n.type;
 	}
 
 	@Override
 	protected AST.TypeNode visit(AST.UnaryMinus n) throws AlgoError.LocationError {
-		n.type = visitArithUOp(n, visit(n.opd), "-");
+		n.type = visitArithUnaryOp(n, visit(n.opd), "-");
 
 		return n.type;
 	}
@@ -220,7 +231,7 @@ public class Typechecker extends Visitor<AST.TypeNode> {
 		if (AST.BooleanType.get() == opd_type) {
 			n.type = opd_type;
 		} else {
-			throw new Errors.InvalidTypeUOp(n, opd_type, "non");
+			throw new Errors.InvalidTypeUnaryOp(n, opd_type, "non");
 		}
 
 		return n.type;

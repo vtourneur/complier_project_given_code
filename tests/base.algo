@@ -4,7 +4,7 @@ début
 
 	r : réel
 
-	r <- 45,3
+	r <- 45.3
 
 	s2 <- concat("La chaîne lue est : ", s1)
 	écrire(s2)

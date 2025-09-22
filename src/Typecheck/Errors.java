@@ -50,11 +50,11 @@ public class Errors {
 		}
 	}
 
-	public static class InvalidTypeUOp extends AlgoError.LocationError {
+	public static class InvalidTypeUnaryOp extends AlgoError.LocationError {
 		private AST.TypeNode opd_type;
 		private String op;
 
-		public InvalidTypeUOp(AST.ExpressionNode expression, AST.TypeNode opd_type, String op) {
+		public InvalidTypeUnaryOp(AST.ExpressionNode expression, AST.TypeNode opd_type, String op) {
 			super(expression.location);
 
 			this.opd_type = opd_type;
@@ -95,6 +95,20 @@ public class Errors {
 
 		public String getMessage() {
 			return "Invalid type for assignation of variable \"" + assignation.variable +"\": " + assignation.value.type + " (expecting " + assignation.variable.declaration.type + ")";
+		}
+	}
+
+	public static class InvalidTypeReturn extends AlgoError.LocationError {
+		private AST.Return return_;
+
+		public InvalidTypeReturn(AST.Return return_) {
+			super(return_.location);
+
+			this.return_ = return_;
+		}
+
+		public String getMessage() {
+			return "Invalid type for return of function \"" + return_.function.id +"\": " + return_.value.type + " (expecting " + return_.function.return_type + ")";
 		}
 	}
 }

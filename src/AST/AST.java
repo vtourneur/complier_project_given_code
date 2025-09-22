@@ -297,6 +297,7 @@ public class AST {
 
 	public static class Return extends StatementNode {
 		public ExpressionNode value;
+		public FunctionDeclaration function;
 
 		public Return(Location location, ExpressionNode value) {
 			super(location);
