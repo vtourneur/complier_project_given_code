@@ -4,9 +4,9 @@ algo: LF? (function LF)+ ;
 
 lexicon: LEXIQUE LF (declaration (',' | LF))* ;
 
-function: lexicon? FONCTION ID '(' argListDef ')' (':' type)? LF DÉBUT LF code FIN ;
+declarationList: (declaration (',' declaration)*)? ;
 
-argListDef: (declaration (',' declaration)*)? ;
+function: lexicon? FONCTION ID '(' declarationList ')' (':' type)? LF DÉBUT LF code FIN ;
 
 code: (statement LF)* ;
 
@@ -58,9 +58,7 @@ expression
 	| expression OU expression                           # ExprLogicalOr
 	;
 
-funCall: ID '(' argList ')' ;
-
-argList: (expression (',' expression)*)? ;
+funCall: ID '(' (expression (',' expression)*)? ')' ;
 
 FLÈCHE_GAUCHE: '<-' | '←' ;
 LEXIQUE: 'lexique' ;

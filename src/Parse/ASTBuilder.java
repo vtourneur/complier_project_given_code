@@ -52,7 +52,7 @@ public class ASTBuilder {
 		}
 
 		@Override
-		public AST.VariableDeclarationList visitArgListDef(AlgoParser.ArgListDefContext ctx) {
+		public AST.VariableDeclarationList visitDeclarationList(AlgoParser.DeclarationListContext ctx) {
 			List<AST.VariableDeclaration> declarations = new ArrayList<AST.VariableDeclaration>();
 			for (AlgoParser.DeclarationContext declaration : ctx.declaration()) {
 				declarations.add(BuildVariableDeclaration.build(declaration));
@@ -126,7 +126,7 @@ public class ASTBuilder {
 				lexicon = new AST.VariableDeclarationList(null, new ArrayList<AST.VariableDeclaration>());
 			}
 
-			AST.VariableDeclarationList arguments = BuildVariableDeclarationList.build(ctx.argListDef());
+			AST.VariableDeclarationList arguments = BuildVariableDeclarationList.build(ctx.declarationList());
 
 			AST.TypeNode return_type;
 			if (ctx.type() != null) {
@@ -399,7 +399,7 @@ public class ASTBuilder {
 			String id = ctx.ID().getText();
 
 			List<AST.ExpressionNode> args = new ArrayList<AST.ExpressionNode>();
-			for (AlgoParser.ExpressionContext expr : ctx.argList().expression()) {
+			for (AlgoParser.ExpressionContext expr : ctx.expression()) {
 				args.add(visit(expr));
 			}
 			
