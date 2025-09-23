@@ -4,6 +4,8 @@ import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.*;
@@ -73,10 +75,19 @@ public class Driver {
 			Typecheck.Typechecker.typecheck(ast);
 
 			BufferedWriter writer;
+			String class_name;
 
 			if (output_file == null) {
 				writer = new BufferedWriter(new OutputStreamWriter(System.out));
+				class_name = "Main";
 			} else {
+				Path path = Paths.get(output_file);
+				String file_name = path.getFileName().toString();
+				if (file_name.endsWith(".java")) {
+					class_name = file_name.substring(0, file_name.lastIndexOf('.'));
+				} else {
+					class_name = "Main";
+				}
 				try {
 					writer = new BufferedWriter(new FileWriter(output_file));
 				} catch (IOException e) {
@@ -88,7 +99,7 @@ public class Driver {
 			if (algo) {
 				printer = new Print.AlgoPrinter();
 			} else {
-				printer = new Print.JavaPrinter();
+				printer = new Print.JavaPrinter(class_name);
 			}
 
 			if (library) {

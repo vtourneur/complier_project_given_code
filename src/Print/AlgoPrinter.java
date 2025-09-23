@@ -4,17 +4,17 @@ import AST.AST;
 
 public class AlgoPrinter extends Printer {
 
-	protected String indent(AST.Node node) throws AlgoError.LocationError {
-		AlgoPrinter printer = new AlgoPrinter(indent + 1);
-		return printer.visit(node);
-	}
-
 	public AlgoPrinter() {
-		super(0);
+		super();
 	}
 
 	private AlgoPrinter(int indent) {
 		super(indent);
+	}
+
+	@Override
+	protected Printer create(int indent) {
+		return new AlgoPrinter(indent);
 	}
 
 	@Override
@@ -53,7 +53,7 @@ public class AlgoPrinter extends Printer {
 	protected String visit(AST.FunctionDeclaration n) throws AlgoError.LocationError {
 		String s1 = "";
 		if (n.lexicon.declarations.size() != 0) {
-			s1 = spaces() + "lexique\n" + spaces() + step() + indent(n.lexicon) + "\n";
+			s1 = spaces() + "lexique\n" + spaces() + step() + visit(n.lexicon) + "\n";
 		}
 
 		String s2 = spaces() + "fonction " + n.id + "(" + visit(n.arguments) + ")";

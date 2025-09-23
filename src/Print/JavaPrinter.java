@@ -4,13 +4,17 @@ import AST.AST;
 
 public class JavaPrinter extends Printer {
 
-	protected String indent(AST.Node node) throws AlgoError.LocationError {
-		JavaPrinter printer = new JavaPrinter(indent + 1);
-		return printer.visit(node);
+	private String class_name;
+
+	@Override
+	protected Printer create(int indent) {
+		return new JavaPrinter(indent);
 	}
 
-	public JavaPrinter() {
+	public JavaPrinter(String class_name) {
 		super(0);
+
+		this.class_name = class_name;
 	}
 
 	private JavaPrinter(int indent) {
@@ -19,7 +23,7 @@ public class JavaPrinter extends Printer {
 
 	@Override
 	protected String visit(AST.Algo n) throws AlgoError.LocationError {
-		String text = spaces() + "public class Main {\n";
+		String text = spaces() + "public class " + class_name + " {\n";
 
 		for (AST.FunctionDeclaration function : n.functions) {
 			text += indent(function);

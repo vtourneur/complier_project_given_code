@@ -9,14 +9,23 @@ public abstract class Printer extends Visitor<String> {
 
 	private static final int step = 2;
 
-	protected abstract String indent(AST.Node node) throws AlgoError.LocationError;
+	protected Printer(int indent) {
+		this.indent = indent;
+	}
+
+	protected Printer() {
+		this.indent = 0;
+	}
+
+	protected abstract Printer create(int indent);
+
+	protected String indent(AST.Node node) throws AlgoError.LocationError {
+		Printer printer = create(indent + 1);
+		return printer.visit(node);
+	}
 
 	public String print(AST.Node node) throws AlgoError.LocationError {
 		return visit(node);
-	}
-
-	protected Printer(int indent) {
-		this.indent = indent;
 	}
 
 	protected String spaces() {
