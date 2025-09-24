@@ -283,11 +283,4 @@ public class Typechecker extends Visitor<AST.TypeNode> {
 
 		return n.type;
 	}
-
-	@Override
-	protected AST.TypeNode visit(AST.StringLiteral n) throws AlgoError.LocationError {
-		n.type = AST.StringType.get();
-
-		return n.type;
-	}
 }

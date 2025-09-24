@@ -100,11 +100,6 @@ public class ASTBuilder {
 		public AST.TypeNode visitTypeFloat(AlgoParser.TypeFloatContext ctx) {
 			return AST.FloatType.get();
 		}
-
-		@Override
-		public AST.TypeNode visitTypeString(AlgoParser.TypeStringContext ctx) {
-			return AST.StringType.get();
-		}
 	}
 
 	private static class BuildFunctionDeclaration extends AlgoBaseVisitor<AST.FunctionDeclaration> {
@@ -294,13 +289,6 @@ public class ASTBuilder {
 		@Override
 		public AST.ExpressionNode visitExprFloatLiteral(AlgoParser.ExprFloatLiteralContext ctx) {
 			return new AST.FloatLiteral(new Location(ctx), Float.valueOf(ctx.NOMBRE_RÉEL().getText()));
-		}
-
-		@Override
-		public AST.ExpressionNode visitExprStringLiteral(AlgoParser.ExprStringLiteralContext ctx) {
-			String str = ctx.CHAÎNE_LIT().getText();
-
-			return new AST.StringLiteral(new Location(ctx), str.substring(1, str.length() - 1));
 		}
 
 		@Override

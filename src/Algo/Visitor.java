@@ -46,10 +46,6 @@ public abstract class Visitor<T> {
 		return null;
 	}
 
-	protected T visit(AST.StringType n) throws AlgoError.LocationError {
-		return null;
-	}
-
 	protected T visit(AST.Code n) throws AlgoError.LocationError {
 		for (AST.Node stat : n.statements) {
 			visit(stat);
@@ -248,10 +244,6 @@ public abstract class Visitor<T> {
 	}
 
 	protected T visit(AST.FloatLiteral n) throws AlgoError.LocationError {
-		return null;
-	}
-
-	protected T visit(AST.StringLiteral n) throws AlgoError.LocationError {
 		return null;
 	}
 }

@@ -87,11 +87,6 @@ public class AlgoPrinter extends Printer {
 	}
 
 	@Override
-	protected String visit(AST.StringType n) {
-		return "chaîne";
-	}
-
-	@Override
 	protected String visit(AST.Code n) throws AlgoError.LocationError {
 		String text = "";
 		for (AST.StatementNode stat : n.statements) {
@@ -267,10 +262,5 @@ public class AlgoPrinter extends Printer {
 	@Override
 	protected String visit(AST.FloatLiteral n) throws AlgoError.LocationError {
 		return String.valueOf(n.value);
-	}
-
-	@Override
-	protected String visit(AST.StringLiteral n) throws AlgoError.LocationError {
-		return "\"" + n.value + "\"";
 	}
 }

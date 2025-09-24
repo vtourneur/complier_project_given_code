@@ -157,23 +157,6 @@ public class AST {
 		}
 	}
 
-	public static class StringType extends TypeNode {
-		private static final StringType instance = new StringType();
-
-		private StringType() {
-			super(null);
-		}
-
-		public static StringType get() {
-			return instance;
-		}
-
-		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
-			return v.visit(this);
-		}
-	}
-
 	public static class Code extends Node {
 		public List<StatementNode> statements;
 
@@ -692,21 +675,6 @@ public class AST {
 		public float value;
 
 		public FloatLiteral(Location location, float value) {
-			super(location);
-
-			this.value = value;
-		}
-
-		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
-			return v.visit(this);
-		}
-	}
-
-	public static class StringLiteral extends ExpressionNode {
-		public String value;
-
-		public StringLiteral(Location location, String value) {
 			super(location);
 
 			this.value = value;

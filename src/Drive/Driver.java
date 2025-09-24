@@ -20,7 +20,6 @@ public class Driver {
 			String output_file = null;
 
 			boolean algo = false;
-			boolean library = false;
 
 			for (int i = 0 ; i < args.length ; i++) {
 				String arg = args[i];
@@ -40,8 +39,6 @@ public class Driver {
 					}
 				} else if (arg.equals("-algo")) {
 					algo = true;
-				} else if (arg.equals("-library")) {
-					library = true;
 				} else if (arg.startsWith("-")) {
 					throw new Errors.InvalidOption(arg);
 				} else {
@@ -100,10 +97,6 @@ public class Driver {
 				printer = new Print.AlgoPrinter();
 			} else {
 				printer = new Print.JavaPrinter(class_name);
-			}
-
-			if (library) {
-				ast.functions.addAll(Library.Core.functions);
 			}
 
 			writer.write(printer.print(ast));

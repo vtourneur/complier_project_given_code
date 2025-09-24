@@ -5,8 +5,8 @@ import Algo.Visitor;
 
 public class Binder extends Visitor<Void> {
 
-	private VariableEnvironment variables;
-	private FunctionEnvironment functions;
+	private Environment<AST.VariableDeclaration> variables;
+	private Environment<AST.FunctionDeclaration> functions;
 
 	private AST.FunctionDeclaration current_function;
 
@@ -29,12 +29,12 @@ public class Binder extends Visitor<Void> {
 	}
 
 	private Binder() {
-		this.variables = new VariableEnvironment();
-		this.functions = FunctionEnvironment.base();
+		this.variables = new Environment<AST.VariableDeclaration>();
+		this.functions = new Environment<AST.FunctionDeclaration>();
 	}
 
 	private Binder(Binder previous) {
-		this.variables = new VariableEnvironment();
+		this.variables = new Environment<AST.VariableDeclaration>();
 		this.functions = previous.functions;
 		this.previous = previous;
 	}
@@ -77,7 +77,7 @@ public class Binder extends Visitor<Void> {
 		visit(n.arguments);
 		visit(n.lexicon);
 
-		if (functions.put(n) != null) {
+		if (functions.put(n.id, n) != null) {
 			throw new Errors.FunctionRedeclaration(n);
 		}
 
@@ -90,7 +90,7 @@ public class Binder extends Visitor<Void> {
 
 	@Override
 	protected Void visit(AST.VariableDeclaration n) throws AlgoError.LocationError {
-		if (variables.put(n) != null) {
+		if (variables.put(n.id, n) != null) {
 			throw new Errors.VariableRedeclarationInSameScope(n);
 		}
 

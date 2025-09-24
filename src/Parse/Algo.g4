@@ -28,7 +28,6 @@ type
 	: BOOLÉEN # TypeBoolean
 	| ENTIER  # TypeInteger
 	| RÉEL    # TypeFloat
-	| CHAÎNE  # TypeString
 	;
 
 if: SI expression ALORS LF code (SINON LF code)? FSI ;
@@ -45,7 +44,6 @@ expression
 	| bool=(VRAI | FAUX)                                 # ExprBooleanLiteral
 	| NOMBRE_ENTIER                                      # ExprIntegerLiteral
 	| NOMBRE_RÉEL                                        # ExprFloatLiteral
-	| CHAÎNE_LIT                                         # ExprStringLiteral
 	| funCall                                            # ExprFunctionCall
 	| sign=('+' | '-') expression                        # ExprSign
 	| expression op=('*' | '÷' | 'mod' | '/') expression # ExprMultBinOp
@@ -66,7 +64,6 @@ FONCTION: 'fonction' ;
 BOOLÉEN: 'booléen' ;
 ENTIER: 'entier' ;
 RÉEL: 'réel' ;
-CHAÎNE: 'chaîne' ;
 NON: 'non' ;
 ET: 'et' ;
 OU: 'ou' ;
@@ -89,7 +86,6 @@ VRAI: 'vrai' ;
 FAUX: 'faux' ;
 NOMBRE_ENTIER : [0-9]+ ;
 NOMBRE_RÉEL : [0-9]+'.'[0-9]* ;
-CHAÎNE_LIT : '"' .*? '"';
 ID: [\p{Alpha}\p{General_Category=Other_Letter}_] [\p{Alnum}\p{General_Category=Other_Letter}_]* ;
 COMMENTAIRE : '/*' .*? '*/' -> skip;
 WS : [ \t\r]+ -> skip ;
