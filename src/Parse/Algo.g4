@@ -16,7 +16,6 @@ statement
 	| expression  # StatExpression
 	| if          # StatIf
 	| while       # StatWhile
-	| for         # StatFor
 	| return      # StatReturn
 	;
 
@@ -33,8 +32,6 @@ type
 if: SI expression ALORS LF code (SINON LF code)? FSI ;
 
 while: TANT_QUE expression FAIRE LF code FTQ ;
-
-for: POUR ID DE expression À expression FAIRE LF code FPOUR ;
 
 return: RETOURNE expression ;
 
@@ -71,13 +68,11 @@ DÉBUT: 'début' ;
 FIN: 'fin' ;
 FSI: 'fsi' ;
 FTQ: 'ftq' ;
-FPOUR: 'fpour' ;
 RETOURNE: 'retourne' ;
 SI: 'si' ;
 ALORS: 'alors' ;
 SINON: 'sinon' ;
 TANT_QUE: 'tant que' ;
-POUR: 'pour' ;
 FAIRE: 'faire' ;
 DE: 'de' ;
 À: 'à' ;

@@ -22,12 +22,6 @@ public class Binder extends Visitor<Void> {
 		binder.visit(n);
 	}
 
-	private void new_scope(AST.Node n1, AST.Node n2) throws AlgoError.LocationError {
-		Binder binder = new Binder(this);
-		binder.visit(n1);
-		binder.visit(n2);
-	}
-
 	private Binder() {
 		this.variables = new Environment<AST.VariableDeclaration>();
 		this.functions = new Environment<AST.FunctionDeclaration>();
@@ -132,15 +126,6 @@ public class Binder extends Visitor<Void> {
 	protected Void visit(AST.While n) throws AlgoError.LocationError {
 		visit(n.cond);
 		new_scope(n.code);
-
-		return null;
-	}
-
-	@Override
-	protected Void visit(AST.For n) throws AlgoError.LocationError {
-		visit(n.first);
-		visit(n.last);
-		new_scope(n.declaration, n.code);
 
 		return null;
 	}

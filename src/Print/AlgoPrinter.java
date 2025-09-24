@@ -117,13 +117,6 @@ public class AlgoPrinter extends Printer {
 	}
 
 	@Override
-	protected String visit(AST.For n) throws AlgoError.LocationError {
-		return "pour " + n.declaration.id + " de " + visit(n.first) + " à " + visit(n.last) + " faire\n" +
-			indent(n.code) +
-			spaces() + "fpour";
-	}
-
-	@Override
 	protected String visit(AST.VariableAssignation n) throws AlgoError.LocationError {
 		return visit(n.variable) + " ← " + visit(n.value);
 	}

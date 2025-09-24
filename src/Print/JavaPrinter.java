@@ -115,13 +115,6 @@ public class JavaPrinter extends Printer {
 	}
 
 	@Override
-	protected String visit(AST.For n) throws AlgoError.LocationError {
-		return "for (" + n.declaration.id + " = " + visit(n.first) + " ; " + n.declaration.id + " <= " + visit(n.last) + " ; " + n.declaration.id + "++) {\n" +
-			indent(n.code) +
-			spaces() + "}";
-	}
-
-	@Override
 	protected String visit(AST.VariableAssignation n) throws AlgoError.LocationError {
 		return visit(n.variable) + " = " + visit(n.value);
 	}

@@ -195,11 +195,6 @@ public class ASTBuilder {
 		}
 
 		@Override
-		public AST.StatementNode visitStatFor(AlgoParser.StatForContext ctx) {
-			return visit(ctx.for_());
-		}
-
-		@Override
 		public AST.StatementNode visitStatReturn(AlgoParser.StatReturnContext ctx) {
 			return visit(ctx.return_());
 		}
@@ -233,17 +228,6 @@ public class ASTBuilder {
 			AST.Code code = BuildCode.build(ctx.code());
 
 			return new AST.While(new Location(ctx), cond, code);
-		}
-
-		@Override
-		public AST.StatementNode visitFor(AlgoParser.ForContext ctx) {
-			String id = ctx.ID().getText();
-			AST.VariableDeclaration declaration = new AST.VariableDeclaration(new Location(ctx), id, AST.IntegerType.get());
-			AST.ExpressionNode first = BuildExpression.build(ctx.expression(0));
-			AST.ExpressionNode last = BuildExpression.build(ctx.expression(1));
-			AST.Code code = BuildCode.build(ctx.code());
-
-			return new AST.For(new Location(ctx), declaration, first, last, code);
 		}
 
 		@Override

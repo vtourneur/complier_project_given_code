@@ -82,14 +82,6 @@ public abstract class Visitor<T> {
 		return null;
 	}
 
-	protected T visit(AST.For n) throws AlgoError.LocationError {
-		visit(n.first);
-		visit(n.last);
-		visit(n.code);
-
-		return null;
-	}
-
 	protected T visit(AST.VariableAssignation n) throws AlgoError.LocationError {
 		visit(n.variable);
 		visit(n.value);

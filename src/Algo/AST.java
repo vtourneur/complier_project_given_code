@@ -247,27 +247,6 @@ public class AST {
 		}
 	}
 
-	public static class For extends StatementNode {
-		public VariableDeclaration declaration;
-		public ExpressionNode first;
-		public ExpressionNode last;
-		public Code code;
-
-		public For(Location location, VariableDeclaration declaration, ExpressionNode first, ExpressionNode last, Code code) {
-			super(location);
-
-			this.declaration = declaration;
-			this.first = first;
-			this.last = last;
-			this.code = code;
-		}
-
-		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
-			return v.visit(this);
-		}
-	}
-
 	public static class VariableAssignation extends StatementNode {
 		public Variable variable;
 		public ExpressionNode value;
