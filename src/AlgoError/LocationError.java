@@ -1,7 +1,5 @@
 package AlgoError;
 
-import Algo.Location;
-
 public abstract class LocationError extends Error {
 	private Location location;
 

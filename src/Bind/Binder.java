@@ -74,8 +74,8 @@ public class Binder extends Visitor<Void> {
 
 	@Override
 	protected Void visit(AST.FunctionDeclaration n) throws AlgoError.LocationError {
-		visit(n.lexicon);
 		visit(n.arguments);
+		visit(n.lexicon);
 
 		if (functions.put(n) != null) {
 			throw new Errors.FunctionRedeclaration(n);
@@ -93,6 +93,8 @@ public class Binder extends Visitor<Void> {
 		if (variables.put(n) != null) {
 			throw new Errors.VariableRedeclarationInSameScope(n);
 		}
+
+		n.temp = current_function.tempVarBuilder.next();
 
 		return null;
 	}

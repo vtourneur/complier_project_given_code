@@ -2,6 +2,8 @@ package Algo;
 
 import java.util.List;
 
+import AlgoError.Location;
+
 public class AST {
 
 	public static abstract class Node {
@@ -60,6 +62,8 @@ public class AST {
 		public VariableDeclarationList arguments;
 		public TypeNode return_type;
 		public Code code;
+		public SAlgo.AST.TempVarBuilder tempVarBuilder;
+		public SAlgo.AST.LabelBuilder labelBuilder;
 
 		public FunctionDeclaration(Location location, String id, VariableDeclarationList lexicon, VariableDeclarationList arguments, TypeNode return_type, Code code) {
 			super(location);
@@ -69,6 +73,8 @@ public class AST {
 			this.arguments = arguments;
 			this.return_type = return_type;
 			this.code = code;
+			this.tempVarBuilder = new SAlgo.AST.TempVarBuilder();
+			this.labelBuilder = new SAlgo.AST.LabelBuilder();
 		}
 
 		@Override
@@ -190,12 +196,12 @@ public class AST {
 	}
 
 	public static class ExpressionStatement extends StatementNode {
-		public ExpressionNode expr;
+		public ExpressionNode expression;
 
-		public ExpressionStatement(Location location, ExpressionNode expr) {
+		public ExpressionStatement(Location location, ExpressionNode expression) {
 			super(location);
 
-			this.expr = expr;
+			this.expression = expression;
 		}
 
 		@Override
@@ -207,6 +213,7 @@ public class AST {
 	public static class VariableDeclaration extends StatementNode {
 		public String id;
 		public TypeNode type;
+		public SAlgo.AST.TempVar temp;
 
 		public VariableDeclaration(Location location, String id, TypeNode type) {
 			super(location);

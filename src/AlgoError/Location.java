@@ -1,4 +1,4 @@
-package Algo;
+package AlgoError;
 
 import org.antlr.v4.runtime.ParserRuleContext;
 

@@ -59,7 +59,7 @@ public abstract class Visitor<T> {
 	}
 
 	protected T visit(AST.ExpressionStatement n) throws AlgoError.LocationError {
-		visit(n.expr);
+		visit(n.expression);
 
 		return null;
 	}

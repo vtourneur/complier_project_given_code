@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import org.antlr.v4.runtime.tree.ParseTree;
 
 import Algo.AST;
-import Algo.Location;
+import AlgoError.Location;
 
 public class ASTBuilder {
 

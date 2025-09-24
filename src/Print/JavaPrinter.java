@@ -100,7 +100,7 @@ public class JavaPrinter extends Printer {
 
 	@Override
 	protected String visit(AST.ExpressionStatement n) throws AlgoError.LocationError {
-		return visit(n.expr);
+		return visit(n.expression);
 	}
 
 	@Override
