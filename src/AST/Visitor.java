@@ -24,9 +24,7 @@ public abstract class Visitor<T> {
 
 	protected T visit(AST.FunctionDeclaration n) throws AlgoError.LocationError {
 		visit(n.arguments);
-		if (n.return_type != null) {
-			visit(n.return_type);
-		}
+		visit(n.return_type);
 		visit(n.code);
 
 		return null;

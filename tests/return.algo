@@ -1,0 +1,4 @@
+fonction ret()
+début
+	retourne 3.0
+fin

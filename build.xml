@@ -40,7 +40,7 @@
 	<target name="dist" depends="compile" description="generate the distribution">
 		<mkdir dir="${dist}"/>
 
-		<jar destfile="${dist}/algo.jar">
+		<jar destfile="${dist}/algocc.jar">
 			<fileset dir="${java_build}"/>
 			<zipfileset includes="**/*.class" src="lib/antlr-4.13.2-complete.jar"/>
 			<manifest>
