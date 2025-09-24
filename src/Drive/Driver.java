@@ -10,7 +10,7 @@ import java.nio.file.Paths;
 import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.*;
 
-import AST.AST;
+import Algo.AST;
 
 public class Driver {
 

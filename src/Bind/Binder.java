@@ -1,7 +1,7 @@
 package Bind;
 
-import AST.AST;
-import AST.Visitor;
+import Algo.AST;
+import Algo.Visitor;
 
 public class Binder extends Visitor<Void> {
 

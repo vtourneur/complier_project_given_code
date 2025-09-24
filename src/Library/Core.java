@@ -3,7 +3,7 @@ package Library;
 import java.util.ArrayList;
 import java.util.List;
 
-import AST.AST;
+import Algo.AST;
 
 public class Core {
 

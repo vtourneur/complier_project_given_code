@@ -1,4 +1,4 @@
-package AST;
+package Algo;
 
 import java.util.List;
 

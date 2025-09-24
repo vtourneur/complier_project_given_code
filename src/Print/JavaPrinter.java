@@ -1,6 +1,6 @@
 package Print;
 
-import AST.AST;
+import Algo.AST;
 
 public class JavaPrinter extends Printer {
 

@@ -1,4 +1,4 @@
-package AST;
+package Algo;
 
 public abstract class Visitor<T> {
 

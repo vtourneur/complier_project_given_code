@@ -1,6 +1,6 @@
 package AlgoError;
 
-import AST.Location;
+import Algo.Location;
 
 public abstract class LocationError extends Error {
 	private Location location;

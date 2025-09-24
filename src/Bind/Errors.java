@@ -1,6 +1,6 @@
 package Bind;
 
-import AST.AST;
+import Algo.AST;
 
 public class Errors {
 

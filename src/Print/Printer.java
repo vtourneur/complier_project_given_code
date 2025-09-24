@@ -1,7 +1,7 @@
 package Print;
 
-import AST.AST;
-import AST.Visitor;
+import Algo.AST;
+import Algo.Visitor;
 
 public abstract class Printer extends Visitor<String> {
 
