@@ -68,6 +68,8 @@ public class Binder extends Visitor<Void> {
 
 	@Override
 	protected Void visit(AST.FunctionDeclaration n) throws AlgoError.LocationError {
+		current_function = n;
+
 		visit(n.arguments);
 		visit(n.lexicon);
 
@@ -75,7 +77,6 @@ public class Binder extends Visitor<Void> {
 			throw new Errors.FunctionRedeclaration(n);
 		}
 
-		current_function = n;
 		visit(n.code);
 
 		return null;

@@ -14,7 +14,7 @@ public class AST {
 		}
 
 		public String toString() {
-			Print.Printer printer = new Print.AlgoPrinter();
+			Print.AlgoPrinter printer = new Print.AlgoPrinter();
 
 			try {
 				return printer.print(this);

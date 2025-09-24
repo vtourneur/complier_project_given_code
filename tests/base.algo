@@ -1,27 +1,23 @@
-fonction afficher_chaine(s1 : chaîne)
+fonction f1(x : entier) : entier
 début
-	s2 : chaîne
+	r : entier
+	r <- 5
 
-	r : réel
-
-	r <- 45.3
-
-	s2 <- concat("La chaîne lue est : ", s1)
-	écrire(s2)
+	retourne x + r
 fin
 
-fonction lire_chaîne()
+fonction f2(x : entier, y : entier) : entier
 début
-	s1 : chaîne
-	s2 : chaîne
-
-	s1 ← lire()
-	s2 <- concat("La chaîne lue est : ", s1)
-	écrire(s2)
+	max : entier
+	si x > y alors
+		max <- x
+	sinon
+		max <- y
+	fsi
+	retourne max
 fin
 
-fonction main()
+fonction main() : entier
 début
-	afficher_chaine("salut")
-	lire_chaîne()
+	retourne f1(6) + f2(f1(34), 64)
 fin

@@ -1,20 +1,37 @@
 package Print;
 
 import Algo.AST;
+import Algo.Visitor;
 
-public class AlgoPrinter extends Printer {
+public class AlgoPrinter extends Visitor<String> {
+
+	protected int indent;
+
+	private static final int step = 2;
 
 	public AlgoPrinter() {
-		super();
+		this.indent = 0;
 	}
 
 	private AlgoPrinter(int indent) {
-		super(indent);
+		this.indent = indent;
 	}
 
-	@Override
-	protected Printer create(int indent) {
-		return new AlgoPrinter(indent);
+	protected String indent(AST.Node node) throws AlgoError.LocationError {
+		AlgoPrinter printer = new AlgoPrinter(indent + step);
+		return printer.visit(node);
+	}
+
+	public String print(AST.Node node) throws AlgoError.LocationError {
+		return visit(node);
+	}
+
+	protected String spaces() {
+		return " ".repeat(indent * step);
+	}
+
+	protected String step() {
+		return " ".repeat(step);
 	}
 
 	@Override
