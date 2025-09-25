@@ -60,27 +60,27 @@ public class AST {
 	public static class Label extends Node {
 		public int number;
 
-		public Label(int number) {
+		private Label(int number) {
 			this.number = number;
+		}
+
+		public static class Builder {
+			int next;
+
+			public Builder() {
+				this.next = 0;
+			}
+
+			public Label next() {
+				next++;
+
+				return new Label(next);
+			}
 		}
 
 		@Override
 		public <T> T accept(Visitor<T> v) {
 			return v.visit(this);
-		}
-	}
-
-	public static class LabelBuilder {
-		int next;
-
-		public LabelBuilder() {
-			this.next = 0;
-		}
-
-		public Label next() {
-			next++;
-
-			return new Label(next);
 		}
 	}
 
@@ -477,27 +477,27 @@ public class AST {
 	public static class TempVar extends Argument {
 		public int number;
 
-		public TempVar(int number) {
+		private TempVar(int number) {
 			this.number = number;
+		}
+
+		public static class Builder {
+			int next;
+
+			public Builder() {
+				this.next = 0;
+			}
+
+			public TempVar next() {
+				next++;
+
+				return new TempVar(next);
+			}
 		}
 
 		@Override
 		public <T> T accept(Visitor<T> v) {
 			return v.visit(this);
-		}
-	}
-
-	public static class TempVarBuilder {
-		int next;
-
-		public TempVarBuilder() {
-			this.next = 0;
-		}
-
-		public TempVar next() {
-			next++;
-
-			return new TempVar(next);
 		}
 	}
 

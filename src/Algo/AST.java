@@ -62,8 +62,8 @@ public class AST {
 		public VariableDeclarationList arguments;
 		public TypeNode return_type;
 		public Code code;
-		public SAlgo.AST.TempVarBuilder tempVarBuilder;
-		public SAlgo.AST.LabelBuilder labelBuilder;
+		public SAlgo.AST.TempVar.Builder tempVarBuilder;
+		public SAlgo.AST.Label.Builder labelBuilder;
 
 		public FunctionDeclaration(Location location, String id, VariableDeclarationList lexicon, VariableDeclarationList arguments, TypeNode return_type, Code code) {
 			super(location);
@@ -73,8 +73,8 @@ public class AST {
 			this.arguments = arguments;
 			this.return_type = return_type;
 			this.code = code;
-			this.tempVarBuilder = new SAlgo.AST.TempVarBuilder();
-			this.labelBuilder = new SAlgo.AST.LabelBuilder();
+			this.tempVarBuilder = new SAlgo.AST.TempVar.Builder();
+			this.labelBuilder = new SAlgo.AST.Label.Builder();
 		}
 
 		@Override
