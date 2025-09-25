@@ -89,23 +89,6 @@ public abstract class AST {
 		}
 	}
 
-	public static class VoidType extends TypeNode {
-		private static final VoidType instance = new VoidType();
-
-		private VoidType() {
-			super(null);
-		}
-
-		public static VoidType get() {
-			return instance;
-		}
-
-		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
-			return v.visit(this);
-		}
-	}
-
 	public static class BooleanType extends TypeNode {
 		private static final BooleanType instance = new BooleanType();
 

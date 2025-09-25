@@ -6,7 +6,7 @@ lexicon: LEXIQUE LF (declaration (',' | LF))* ;
 
 declarationList: (declaration (',' declaration)*)? ;
 
-function: lexicon? FONCTION ID '(' declarationList ')' (':' type)? LF DÉBUT LF code FIN ;
+function: lexicon? FONCTION ID '(' declarationList ')' ':' type LF DÉBUT LF code return LF FIN ;
 
 code: (statement LF)* ;
 
@@ -16,7 +16,6 @@ statement
 	| expression  # StatExpression
 	| if          # StatIf
 	| while       # StatWhile
-	| return      # StatReturn
 	;
 
 assign: ID FLÈCHE_GAUCHE expression ;
@@ -74,8 +73,6 @@ ALORS: 'alors' ;
 SINON: 'sinon' ;
 TANT_QUE: 'tant que' ;
 FAIRE: 'faire' ;
-DE: 'de' ;
-À: 'à' ;
 LF: '\n'+ ;
 VRAI: 'vrai' ;
 FAUX: 'faux' ;

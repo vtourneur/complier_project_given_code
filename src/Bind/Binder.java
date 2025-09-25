@@ -135,10 +135,6 @@ public class Binder extends Visitor<Void> {
 	protected Void visit(AST.Return n) throws AlgoError.LocationError {
 		n.function = current_function;
 
-		if (current_function.return_type == AST.VoidType.get()) {
-			throw new Errors.ReturnInVoidFunction(n);
-		}
-
 		visit(n.value);
 
 		return null;

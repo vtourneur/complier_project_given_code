@@ -123,14 +123,12 @@ public class ASTBuilder {
 
 			AST.VariableDeclarationList arguments = BuildVariableDeclarationList.build(ctx.declarationList());
 
-			AST.TypeNode return_type;
-			if (ctx.type() != null) {
-				return_type = BuildType.build(ctx.type());
-			} else {
-				return_type = AST.VoidType.get();
-			}
+			AST.TypeNode return_type = BuildType.build(ctx.type());
 
 			AST.Code code = BuildCode.build(ctx.code());
+
+			AST.Return ret = new AST.Return(new Location(ctx.return_()), BuildExpression.build(ctx.return_().expression()));
+			code.statements.add(ret);
 
 			return new AST.FunctionDeclaration(
 				new Location(ctx),
@@ -192,11 +190,6 @@ public class ASTBuilder {
 		@Override
 		public AST.StatementNode visitStatWhile(AlgoParser.StatWhileContext ctx) {
 			return visit(ctx.while_());
-		}
-
-		@Override
-		public AST.StatementNode visitStatReturn(AlgoParser.StatReturnContext ctx) {
-			return visit(ctx.return_());
 		}
 
 		@Override

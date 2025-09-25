@@ -30,10 +30,6 @@ public abstract class Visitor<T> {
 		return null;
 	}
 
-	protected T visit(AST.VoidType n) throws AlgoError.LocationError {
-		return null;
-	}
-
 	protected T visit(AST.BooleanType n) throws AlgoError.LocationError {
 		return null;
 	}

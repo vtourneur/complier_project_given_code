@@ -75,17 +75,9 @@ public class AlgoPrinter extends Visitor<String> {
 
 		String s2 = spaces() + "fonction " + n.id + "(" + visit(n.arguments) + ")";
 
-		String s3 = "";
-		if (n.return_type != AST.VoidType.get()) {
-			s3 = " : " + visit(n.return_type);
-		}
+		String s3 = " : " + visit(n.return_type);
 
 		return s1 + s2 + s3 + "\n" + spaces() + "début\n" + indent(n.code) + spaces() + "fin\n";
-	}
-
-	@Override
-	protected String visit(AST.VoidType n) {
-		return "vide";
 	}
 
 	@Override
