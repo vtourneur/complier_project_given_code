@@ -4,7 +4,7 @@ import java.util.List;
 
 import AlgoError.Location;
 
-public class AST {
+public abstract class AST {
 
 	public static abstract class Node {
 		public Location location;

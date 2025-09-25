@@ -2,7 +2,7 @@ package SAlgo;
 
 import java.util.List;
 
-public class AST {
+public abstract class AST {
 
 	public static abstract class Node {
 		public String toString() {
