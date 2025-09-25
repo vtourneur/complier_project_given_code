@@ -1,0 +1,18 @@
+fonction max3(x : entier, y : entier, z : entier) : entier
+début
+	res : entier
+	si x > y alors
+		si x > z alors
+			res <- x
+		sinon
+			res <- z
+		fsi
+	sinon
+		si y > z alors
+			res <- y
+		sinon
+			res <- z
+		fsi
+	fsi
+	retourne res
+fin
