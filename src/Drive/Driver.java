@@ -8,8 +8,6 @@ import java.io.OutputStreamWriter;
 import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.*;
 
-import Algo.AST;
-
 public class Driver {
 
 	public static void drive(String[] args) throws Exception {
@@ -59,11 +57,13 @@ public class Driver {
 
 			ParseTree tree = parser.algo();
 
-			AST.Algo ast = Parse.ASTBuilder.build(tree);
+			Algo.AST.Algo ast = Parse.ASTBuilder.build(tree);
 
 			Bind.Binder.bind(ast);
 
 			Typecheck.Typechecker.typecheck(ast);
+
+			SAlgo.AST.Program ir = Translate.Translator.translate(ast);
 
 			BufferedWriter writer;
 
@@ -77,9 +77,7 @@ public class Driver {
 				}
 			} 
 
-			Print.AlgoPrinter printer = new Print.AlgoPrinter();
-
-			writer.write(printer.print(ast));
+			writer.write(ir.toString());
 
 			writer.close();
 

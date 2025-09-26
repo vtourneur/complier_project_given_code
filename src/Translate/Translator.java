@@ -5,7 +5,7 @@ import java.util.List;
 
 import org.antlr.v4.runtime.misc.Pair;
 
-import SAlgo.AST.Instruction;
+import SAlgo.AST.TempVar.Builder;
 
 public abstract class Translator {
 
@@ -44,16 +44,16 @@ public abstract class Translator {
 		@Override
 		protected SAlgo.AST.Function visit(Algo.AST.FunctionDeclaration n) throws AlgoError.LocationError {
 			
-			List<Instruction> instructions = translateCode(n.code, n.tempVarBuilder);
+			List<SAlgo.AST.Instruction> instructions = translateCode(n.code, n.tempVarBuilder, n.labelBuilder);
 			return new SAlgo.AST.Function(n.id, instructions);
 		}
 	}
 
-	private static List<SAlgo.AST.Instruction> translateCode(Algo.AST.Code n, SAlgo.AST.TempVar.Builder tempVarBuilder) throws AlgoError.LocationError {
+	private static List<SAlgo.AST.Instruction> translateCode(Algo.AST.Code n, SAlgo.AST.TempVar.Builder tempVarBuilder, SAlgo.AST.Label.Builder labelBuilder) throws AlgoError.LocationError {
 		List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 		for (Algo.AST.StatementNode statement : n.statements) {
-			instructions.addAll(TranslateStatement.translate(statement, tempVarBuilder));
+			instructions.addAll(TranslateStatement.translate(statement, tempVarBuilder, labelBuilder));
 		}
 
 		return instructions;
@@ -62,13 +62,15 @@ public abstract class Translator {
 	private static class TranslateStatement extends Algo.Visitor<List<SAlgo.AST.Instruction>> {
 
 		private SAlgo.AST.TempVar.Builder tempVarBuilder;
+		private SAlgo.AST.Label.Builder labelBuilder;
 
-		private TranslateStatement(SAlgo.AST.TempVar.Builder tempVarBuilder) {
+		public TranslateStatement(Builder tempVarBuilder, SAlgo.AST.Label.Builder labelBuilder) {
 			this.tempVarBuilder = tempVarBuilder;
+			this.labelBuilder = labelBuilder;
 		}
 
-		private static List<SAlgo.AST.Instruction> translate(Algo.AST.StatementNode n, SAlgo.AST.TempVar.Builder tempVarBuilder) throws AlgoError.LocationError {
-			TranslateStatement translator = new TranslateStatement(tempVarBuilder);
+		private static List<SAlgo.AST.Instruction> translate(Algo.AST.StatementNode n, SAlgo.AST.TempVar.Builder tempVarBuilder, SAlgo.AST.Label.Builder labelBuilder) throws AlgoError.LocationError {
+			TranslateStatement translator = new TranslateStatement(tempVarBuilder, labelBuilder);
 
 			return translator.visit(n);
 		}
@@ -96,16 +98,46 @@ public abstract class Translator {
 
 		@Override
 		protected List<SAlgo.AST.Instruction> visit(Algo.AST.IfThenElse n) throws AlgoError.LocationError {
-			// TODO
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> cond_instructions = TranslateExpression.translate(n.cond, tempVarBuilder);
 
-			return new ArrayList<SAlgo.AST.Instruction>();
+			List<SAlgo.AST.Instruction> if_instructions = translateCode(n.if_code, tempVarBuilder, labelBuilder);
+			List<SAlgo.AST.Instruction> else_instructions = translateCode(n.else_code, tempVarBuilder, labelBuilder);
+
+			SAlgo.AST.Label if_label = labelBuilder.next();
+			SAlgo.AST.Label else_label = labelBuilder.next();
+			SAlgo.AST.Label end_label = labelBuilder.next();
+
+			cond_instructions.a.add(new SAlgo.AST.ConditionalJump(cond_instructions.b, if_label, else_label));
+			cond_instructions.a.add(new SAlgo.AST.LabelDefinition(if_label));
+			cond_instructions.a.addAll(if_instructions);
+			cond_instructions.a.add(new SAlgo.AST.Jump(end_label));
+			cond_instructions.a.add(new SAlgo.AST.LabelDefinition(else_label));
+			cond_instructions.a.addAll(else_instructions);
+			cond_instructions.a.add(new SAlgo.AST.LabelDefinition(end_label));
+
+			return cond_instructions.a;
 		}
 
 		@Override
 		protected List<SAlgo.AST.Instruction> visit(Algo.AST.While n) throws AlgoError.LocationError {
-			// TODO
+			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> cond_instructions = TranslateExpression.translate(n.cond, tempVarBuilder);
 
-			return new ArrayList<SAlgo.AST.Instruction>();
+			List<SAlgo.AST.Instruction> while_instructions = translateCode(n.code, tempVarBuilder, labelBuilder);
+
+			SAlgo.AST.Label cond_label = labelBuilder.next();
+			SAlgo.AST.Label loop_label = labelBuilder.next();
+			SAlgo.AST.Label end_label = labelBuilder.next();
+
+			instructions.add(new SAlgo.AST.LabelDefinition(cond_label));
+			instructions.addAll(cond_instructions.a);
+			instructions.add(new SAlgo.AST.ConditionalJump(cond_instructions.b, loop_label, end_label));
+			instructions.add(new SAlgo.AST.LabelDefinition(loop_label));
+			instructions.addAll(while_instructions);
+			instructions.add(new SAlgo.AST.Jump(cond_label));
+			instructions.add(new SAlgo.AST.LabelDefinition(end_label));
+
+			return instructions;
 		}
 
 		@Override
@@ -137,7 +169,6 @@ public abstract class Translator {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			SAlgo.AST.TempVar temp = tempVarBuilder.next();
-
 			instructions.add(new SAlgo.AST.Assignation(temp, new SAlgo.AST.IntegerLiteral(n.value)));
 
 			return new Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar>(instructions, temp);
@@ -148,7 +179,6 @@ public abstract class Translator {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			SAlgo.AST.TempVar temp = tempVarBuilder.next();
-
 			instructions.add(new SAlgo.AST.Assignation(temp, new SAlgo.AST.BooleanLiteral(n.value)));
 
 			return new Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar>(instructions, temp);
@@ -159,10 +189,258 @@ public abstract class Translator {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			SAlgo.AST.TempVar temp = tempVarBuilder.next();
-
 			instructions.add(new SAlgo.AST.Assignation(temp, new SAlgo.AST.FloatLiteral(n.value)));
 
 			return new Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar>(instructions, temp);
+		}
+
+		@Override
+		protected Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> visit(Algo.AST.Variable n) throws AlgoError.LocationError {
+			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
+
+			SAlgo.AST.TempVar temp = tempVarBuilder.next();
+			instructions.add(new SAlgo.AST.Assignation(temp, n.declaration.temp));
+
+			return new Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar>(instructions, temp);
+		}
+
+		@Override
+		protected Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> visit(Algo.AST.FunctionCall n) throws AlgoError.LocationError {
+			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
+
+			List<SAlgo.AST.Argument> arguments = new ArrayList<SAlgo.AST.Argument>();
+
+			for (Algo.AST.ExpressionNode argument : n.args) {
+				Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> argument_instructions = visit(argument);
+				instructions.addAll(argument_instructions.a);
+				arguments.add(argument_instructions.b);
+			}
+
+			SAlgo.AST.TempVar temp = tempVarBuilder.next();
+			instructions.add(new SAlgo.AST.Assignation(temp, new SAlgo.AST.FunctionCall(n.declaration.id, arguments)));
+
+			return new Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar>(instructions, temp);
+		}
+
+		@Override
+		protected Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> visit(Algo.AST.UnaryPlus n) throws AlgoError.LocationError {
+			return visit(n.opd);
+		}
+
+		@Override
+		protected Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> visit(Algo.AST.UnaryMinus n) throws AlgoError.LocationError {
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions = visit(n.opd);
+
+			if (n.type == Algo.AST.IntegerType.get()) {
+				instructions.a.add(new SAlgo.AST.Assignation(instructions.b, new SAlgo.AST.UMinusInt(instructions.b)));
+			} else if (n.type == Algo.AST.FloatType.get()) {
+				instructions.a.add(new SAlgo.AST.Assignation(instructions.b, new SAlgo.AST.UMinusFloat(instructions.b)));
+			}
+
+			return instructions;
+		}
+
+		@Override
+		protected Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> visit(Algo.AST.Addition n) throws AlgoError.LocationError {
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_left = visit(n.left);
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_right = visit(n.right);
+
+			instructions_left.a.addAll(instructions_right.a);
+			if (n.type == Algo.AST.IntegerType.get()) {
+				instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.AddInt(instructions_left.b, instructions_right.b)));
+			} else if (n.type == Algo.AST.FloatType.get()) {
+				instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.AddFloat(instructions_left.b, instructions_right.b)));
+			}
+
+			return instructions_left;
+		}
+
+		@Override
+		protected Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> visit(Algo.AST.Subtraction n) throws AlgoError.LocationError {
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_left = visit(n.left);
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_right = visit(n.right);
+
+			instructions_left.a.addAll(instructions_right.a);
+			if (n.type == Algo.AST.IntegerType.get()) {
+				instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.SubInt(instructions_left.b, instructions_right.b)));
+			} else if (n.type == Algo.AST.FloatType.get()) {
+				instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.SubFloat(instructions_left.b, instructions_right.b)));
+			}
+
+			return instructions_left;
+		}
+
+		@Override
+		protected Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> visit(Algo.AST.Multiplication n) throws AlgoError.LocationError {
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_left = visit(n.left);
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_right = visit(n.right);
+
+			instructions_left.a.addAll(instructions_right.a);
+			if (n.type == Algo.AST.IntegerType.get()) {
+				instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.MultInt(instructions_left.b, instructions_right.b)));
+			} else if (n.type == Algo.AST.FloatType.get()) {
+				instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.MultFloat(instructions_left.b, instructions_right.b)));
+			}
+
+			return instructions_left;
+		}
+
+		@Override
+		protected Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> visit(Algo.AST.IntegerDivision n) throws AlgoError.LocationError {
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_left = visit(n.left);
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_right = visit(n.right);
+
+			instructions_left.a.addAll(instructions_right.a);
+			instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.DivInt(instructions_left.b, instructions_right.b)));
+
+			return instructions_left;
+		}
+
+		@Override
+		protected Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> visit(Algo.AST.Modulo n) throws AlgoError.LocationError {
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_left = visit(n.left);
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_right = visit(n.right);
+
+			instructions_left.a.addAll(instructions_right.a);
+			instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.ModInt(instructions_left.b, instructions_right.b)));
+
+			return instructions_left;
+		}
+
+		@Override
+		protected Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> visit(Algo.AST.FloatDivision n) throws AlgoError.LocationError {
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_left = visit(n.left);
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_right = visit(n.right);
+
+			instructions_left.a.addAll(instructions_right.a);
+			instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.DivFloat(instructions_left.b, instructions_right.b)));
+
+			return instructions_left;
+		}
+
+		@Override
+		protected Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> visit(Algo.AST.GreaterThan n) throws AlgoError.LocationError {
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_left = visit(n.left);
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_right = visit(n.right);
+
+			instructions_left.a.addAll(instructions_right.a);
+			if (n.left.type == Algo.AST.IntegerType.get()) {
+				instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.GtInt(instructions_left.b, instructions_right.b)));
+			} else if (n.left.type == Algo.AST.FloatType.get()) {
+				instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.GtFloat(instructions_left.b, instructions_right.b)));
+			}
+
+			return instructions_left;
+		}
+
+		@Override
+		protected Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> visit(Algo.AST.GreaterOrEqualThan n) throws AlgoError.LocationError {
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_left = visit(n.left);
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_right = visit(n.right);
+
+			instructions_left.a.addAll(instructions_right.a);
+			if (n.left.type == Algo.AST.IntegerType.get()) {
+				instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.GeInt(instructions_left.b, instructions_right.b)));
+			} else if (n.left.type == Algo.AST.FloatType.get()) {
+				instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.GeFloat(instructions_left.b, instructions_right.b)));
+			}
+
+			return instructions_left;
+		}
+
+		@Override
+		protected Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> visit(Algo.AST.LessThan n) throws AlgoError.LocationError {
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_left = visit(n.left);
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_right = visit(n.right);
+
+			instructions_left.a.addAll(instructions_right.a);
+			if (n.left.type == Algo.AST.IntegerType.get()) {
+				instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.LtInt(instructions_left.b, instructions_right.b)));
+			} else if (n.left.type == Algo.AST.FloatType.get()) {
+				instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.LtFloat(instructions_left.b, instructions_right.b)));
+			}
+
+			return instructions_left;
+		}
+
+		@Override
+		protected Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> visit(Algo.AST.LessOrEqualThan n) throws AlgoError.LocationError {
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_left = visit(n.left);
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_right = visit(n.right);
+
+			instructions_left.a.addAll(instructions_right.a);
+			if (n.left.type == Algo.AST.IntegerType.get()) {
+				instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.LeInt(instructions_left.b, instructions_right.b)));
+			} else if (n.left.type == Algo.AST.FloatType.get()) {
+				instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.LeFloat(instructions_left.b, instructions_right.b)));
+			}
+
+			return instructions_left;
+		}
+
+		@Override
+		protected Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> visit(Algo.AST.Equal n) throws AlgoError.LocationError {
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_left = visit(n.left);
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_right = visit(n.right);
+
+			instructions_left.a.addAll(instructions_right.a);
+			if (n.left.type == Algo.AST.IntegerType.get()) {
+				instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.EqInt(instructions_left.b, instructions_right.b)));
+			} else if (n.left.type == Algo.AST.FloatType.get()) {
+				instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.EqFloat(instructions_left.b, instructions_right.b)));
+			} else if (n.left.type == Algo.AST.BooleanType.get()) {
+				instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.EqBool(instructions_left.b, instructions_right.b)));
+			}
+
+			return instructions_left;
+		}
+
+		@Override
+		protected Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> visit(Algo.AST.NotEqual n) throws AlgoError.LocationError {
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_left = visit(n.left);
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_right = visit(n.right);
+
+			instructions_left.a.addAll(instructions_right.a);
+			if (n.left.type == Algo.AST.IntegerType.get()) {
+				instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.NeqInt(instructions_left.b, instructions_right.b)));
+			} else if (n.left.type == Algo.AST.FloatType.get()) {
+				instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.NeqFloat(instructions_left.b, instructions_right.b)));
+			} else if (n.left.type == Algo.AST.BooleanType.get()) {
+				instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.NeqBool(instructions_left.b, instructions_right.b)));
+			}
+
+			return instructions_left;
+		}
+
+		@Override
+		protected Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> visit(Algo.AST.And n) throws AlgoError.LocationError {
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_left = visit(n.left);
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_right = visit(n.right);
+
+			instructions_left.a.addAll(instructions_right.a);
+			instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.And(instructions_left.b, instructions_right.b)));
+
+			return instructions_left;
+		}
+
+		@Override
+		protected Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> visit(Algo.AST.Or n) throws AlgoError.LocationError {
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_left = visit(n.left);
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions_right = visit(n.right);
+
+			instructions_left.a.addAll(instructions_right.a);
+			instructions_left.a.add(new SAlgo.AST.Assignation(instructions_left.b, new SAlgo.AST.Or(instructions_left.b, instructions_right.b)));
+
+			return instructions_left;
+		}
+
+		@Override
+		protected Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> visit(Algo.AST.Not n) throws AlgoError.LocationError {
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions = visit(n.opd);
+
+			instructions.a.add(new SAlgo.AST.Assignation(instructions.b, new SAlgo.AST.Not(instructions.b)));
+
+			return instructions;
 		}
 	}
 }

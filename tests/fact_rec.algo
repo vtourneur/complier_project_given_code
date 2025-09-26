@@ -1,0 +1,17 @@
+fonction fact(x : entier) : entier
+début
+	res : entier
+
+	si x <= 1 alors
+		res <- 1
+	sinon
+		res <- fact(x - 1) * x
+	fsi
+
+	retourne res
+fin
+
+fonction main() : entier
+début
+	retourne fact(12)
+fin

@@ -206,6 +206,20 @@ public abstract class Visitor<T> {
 		return null;
 	}
 
+	protected T visit(AST.EqBool n) {
+		visit(n.left);
+		visit(n.right);
+
+		return null;
+	}
+
+	protected T visit(AST.NeqBool n) {
+		visit(n.left);
+		visit(n.right);
+
+		return null;
+	}
+
 	protected T visit(AST.Or n) {
 		visit(n.left);
 		visit(n.right);
@@ -234,6 +248,14 @@ public abstract class Visitor<T> {
 
 	protected T visit(AST.Not n) {
 		visit(n.opd);
+
+		return null;
+	}
+
+	protected T visit(AST.FunctionCall n) {
+		for (AST.Argument argument : n.arguments) {
+			visit(argument);
+		}
 
 		return null;
 	}

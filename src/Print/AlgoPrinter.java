@@ -136,11 +136,6 @@ public class AlgoPrinter extends Visitor<String> {
 	}
 
 	@Override
-	protected String visit(AST.JavaCode n) throws AlgoError.LocationError {
-		return "// Java code @" + n.hashCode();
-	}
-
-	@Override
 	protected String visit(AST.UnaryPlus n) throws AlgoError.LocationError {
 		return "+(" + visit(n.opd) + ")";
 	}

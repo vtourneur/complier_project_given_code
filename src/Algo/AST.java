@@ -263,21 +263,6 @@ public abstract class AST {
 		}
 	}
 
-	public static class JavaCode extends StatementNode {
-		public String java_code;
-
-		public JavaCode(Location location, String java_code) {
-			super(location);
-
-			this.java_code = java_code;
-		}
-
-		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
-			return v.visit(this);
-		}
-	}
-
 	public static abstract class ExpressionNode extends Node {
 		public ExpressionNode(Location location) {
 			super(location);

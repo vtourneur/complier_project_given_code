@@ -91,10 +91,6 @@ public abstract class Visitor<T> {
 		return null;
 	}
 
-	protected T visit(AST.JavaCode n) throws AlgoError.LocationError {
-		return null;
-	}
-
 	protected T visit(AST.UnaryPlus n) throws AlgoError.LocationError {
 		visit(n.opd);
 

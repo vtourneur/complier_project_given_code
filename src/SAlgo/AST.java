@@ -73,8 +73,7 @@ public abstract class AST {
 
 			public Label next() {
 				next++;
-
-				return new Label(next);
+				return new Label(next - 1);
 			}
 		}
 
@@ -404,6 +403,30 @@ public abstract class AST {
 		}
 	}
 
+	public static class EqBool extends BinaryOperation {
+
+		public EqBool(Argument left, Argument right) {
+			super(left, right);
+		}
+
+		@Override
+		public <T> T accept(Visitor<T> v) {
+			return v.visit(this);
+		}
+	}
+
+	public static class NeqBool extends BinaryOperation {
+
+		public NeqBool(Argument left, Argument right) {
+			super(left, right);
+		}
+
+		@Override
+		public <T> T accept(Visitor<T> v) {
+			return v.visit(this);
+		}
+	}
+
 	public static class Or extends BinaryOperation {
 
 		public Or(Argument left, Argument right) {
@@ -472,6 +495,21 @@ public abstract class AST {
 		}
 	}
 
+	public static class FunctionCall extends Expression {
+		public String function;
+		public List<Argument> arguments;
+
+		public FunctionCall(String function, List<Argument> arguments) {
+			this.function = function;
+			this.arguments = arguments;
+		}
+
+		@Override
+		public <T> T accept(Visitor<T> v) {
+			return v.visit(this);
+		}
+	}
+
 	public static abstract class Argument extends Expression { }
 
 	public static class TempVar extends Argument {
@@ -490,8 +528,7 @@ public abstract class AST {
 
 			public TempVar next() {
 				next++;
-
-				return new TempVar(next);
+				return new TempVar(next - 1);
 			}
 		}
 
