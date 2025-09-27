@@ -206,6 +206,16 @@ public class SAlgoPrinter extends Visitor<String> {
 	}
 
 	@Override
+	protected String visit(AST.IntegerCast n) {
+		return "int " + visit(n.opd);
+	}
+
+	@Override
+	protected String visit(AST.FloatCast n) {
+		return "float " + visit(n.opd);
+	}
+
+	@Override
 	protected String visit(AST.FunctionCall n) {
 		String res = "call " + n.function;
 

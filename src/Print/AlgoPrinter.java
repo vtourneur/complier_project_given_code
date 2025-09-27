@@ -221,6 +221,16 @@ public class AlgoPrinter extends Visitor<String> {
 	}
 
 	@Override
+	protected String visit(AST.IntegerCast n) throws AlgoError.LocationError {
+		return "(entier) (" + visit(n.opd) + ")";
+	}
+
+	@Override
+	protected String visit(AST.FloatCast n) throws AlgoError.LocationError {
+		return "(réel) (" + visit(n.opd) + ")";
+	}
+
+	@Override
 	protected String visit(AST.Variable n) throws AlgoError.LocationError {
 		return n.id;
 	}
@@ -230,7 +240,7 @@ public class AlgoPrinter extends Visitor<String> {
 		String text = n.id + "(";
 
 		boolean first = true;
-		for (AST.ExpressionNode arg : n.args) {
+		for (AST.ExpressionNode arg : n.arguments) {
 			if (!first) {
 				text += ", ";
 			}

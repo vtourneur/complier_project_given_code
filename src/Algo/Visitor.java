@@ -207,12 +207,24 @@ public abstract class Visitor<T> {
 		return null;
 	}
 
+	protected T visit(AST.IntegerCast n) throws AlgoError.LocationError {
+		visit(n.opd);
+
+		return null;
+	}
+
+	protected T visit(AST.FloatCast n) throws AlgoError.LocationError {
+		visit(n.opd);
+
+		return null;
+	}
+
 	protected T visit(AST.Variable n) throws AlgoError.LocationError {
 		return null;
 	}
 
 	protected T visit(AST.FunctionCall n) throws AlgoError.LocationError {
-		for (AST.Node expr : n.args) {
+		for (AST.Node expr : n.arguments) {
 			visit(expr);
 		}
 

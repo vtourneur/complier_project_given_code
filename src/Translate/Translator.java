@@ -210,7 +210,7 @@ public abstract class Translator {
 
 			List<SAlgo.AST.Argument> arguments = new ArrayList<SAlgo.AST.Argument>();
 
-			for (Algo.AST.ExpressionNode argument : n.args) {
+			for (Algo.AST.ExpressionNode argument : n.arguments) {
 				Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> argument_instructions = visit(argument);
 				instructions.addAll(argument_instructions.a);
 				arguments.add(argument_instructions.b);
@@ -439,6 +439,24 @@ public abstract class Translator {
 			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions = visit(n.opd);
 
 			instructions.a.add(new SAlgo.AST.Assignation(instructions.b, new SAlgo.AST.Not(instructions.b)));
+
+			return instructions;
+		}
+
+		@Override
+		protected Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> visit(Algo.AST.IntegerCast n) throws AlgoError.LocationError {
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions = visit(n.opd);
+
+			instructions.a.add(new SAlgo.AST.Assignation(instructions.b, new SAlgo.AST.IntegerCast(instructions.b)));
+
+			return instructions;
+		}
+
+		@Override
+		protected Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> visit(Algo.AST.FloatCast n) throws AlgoError.LocationError {
+			Pair<List<SAlgo.AST.Instruction>, SAlgo.AST.TempVar> instructions = visit(n.opd);
+
+			instructions.a.add(new SAlgo.AST.Assignation(instructions.b, new SAlgo.AST.FloatCast(instructions.b)));
 
 			return instructions;
 		}

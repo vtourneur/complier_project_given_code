@@ -107,7 +107,7 @@ public class Binder extends Visitor<Void> {
 		AST.FunctionDeclaration declaration = lookupFunction(n);
 		n.declaration = declaration;
 
-		for (AST.ExpressionNode arg : n.args) {
+		for (AST.ExpressionNode arg : n.arguments) {
 			visit(arg);
 		}
 

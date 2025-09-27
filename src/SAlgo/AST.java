@@ -495,6 +495,30 @@ public abstract class AST {
 		}
 	}
 
+	public static class FloatCast extends UnaryOperation {
+
+		public FloatCast(Argument opd) {
+			super(opd);
+		}
+
+		@Override
+		public <T> T accept(Visitor<T> v) {
+			return v.visit(this);
+		}
+	}
+
+	public static class IntegerCast extends UnaryOperation {
+
+		public IntegerCast(Argument opd) {
+			super(opd);
+		}
+
+		@Override
+		public <T> T accept(Visitor<T> v) {
+			return v.visit(this);
+		}
+	}
+
 	public static class FunctionCall extends Expression {
 		public String function;
 		public List<Argument> arguments;

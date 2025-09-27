@@ -14,6 +14,10 @@ public class Driver {
 		try {
 			String input_file = null;
 			String output_file = null;
+			boolean print_cst = false;
+			boolean print_ast = false;
+			boolean print_bound_ast = false;
+			boolean print_typed_ast = false;
 
 			for (int i = 0 ; i < args.length ; i++) {
 				String arg = args[i];
@@ -31,8 +35,14 @@ public class Driver {
 					else {
 						throw new Errors.OptionMissingArgument("-o");
 					}
-				} else if (arg.startsWith("-")) {
-					throw new Errors.InvalidOption(arg);
+				} else if (arg.equals("-cst")) {
+					print_cst = true;
+				} else if (arg.startsWith("-ast")) {
+					print_ast = true;
+				} else if (arg.startsWith("-bast")) {
+					print_bound_ast = true;
+				} else if (arg.startsWith("-tast")) {
+					print_typed_ast = true;
 				} else {
 					if (input_file == null) {
 						input_file = arg;
@@ -57,11 +67,27 @@ public class Driver {
 
 			ParseTree tree = parser.algo();
 
+			if (print_cst) {
+				System.out.println(tree.toStringTree(parser));
+			}
+
 			Algo.AST.Algo ast = Parse.ASTBuilder.build(tree);
+
+			if (print_ast) {
+				System.out.println(ast);
+			}
 
 			Bind.Binder.bind(ast);
 
+			if (print_bound_ast) {
+				System.out.println(ast);
+			}
+
 			Typecheck.Typechecker.typecheck(ast);
+
+			if (print_typed_ast) {
+				System.out.println(ast);
+			}
 
 			SAlgo.AST.Program ir = Translate.Translator.translate(ast);
 

@@ -554,6 +554,36 @@ public abstract class AST {
 		}
 	}
 
+	public static class IntegerCast extends ExpressionNode {
+		public ExpressionNode opd;
+
+		public IntegerCast(Location location, ExpressionNode opd) {
+			super(location);
+
+			this.opd = opd;
+		}
+
+		@Override
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
+			return v.visit(this);
+		}
+	}
+
+	public static class FloatCast extends ExpressionNode {
+		public ExpressionNode opd;
+
+		public FloatCast(Location location, ExpressionNode opd) {
+			super(location);
+
+			this.opd = opd;
+		}
+
+		@Override
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
+			return v.visit(this);
+		}
+	}
+
 	public static class Variable extends ExpressionNode {
 		public String id;
 		public VariableDeclaration declaration;
@@ -572,14 +602,14 @@ public abstract class AST {
 
 	public static class FunctionCall extends ExpressionNode {
 		public String id;
-		public List<ExpressionNode> args;
+		public List<ExpressionNode> arguments;
 		public FunctionDeclaration declaration;
 
 		public FunctionCall(Location location, String id, List<ExpressionNode> args) {
 			super(location);
 
 			this.id = id;
-			this.args = args;
+			this.arguments = args;
 		}
 
 		@Override
