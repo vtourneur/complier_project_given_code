@@ -4,5 +4,10 @@ début
 	b : réel
 	c : booléen
 
+	a <- 3
+	b <- 3422.939
+	c <- faux
+	c <- vrai
+
 	retourne 5
 fin

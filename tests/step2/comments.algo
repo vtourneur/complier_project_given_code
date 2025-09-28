@@ -8,7 +8,9 @@ début
 	   :) :) :) :) :)
 	*/
 
-	si vrai alors
+	a <- 0
+
+	si a = 1 alors
 		a <- 2
 	sinon
 		a <- 3

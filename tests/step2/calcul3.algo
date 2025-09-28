@@ -1,0 +1,4 @@
+fonction prio() : booléen
+début
+	retourne 3 * 5 + 4 * 5 = 3 + 5 - -4 + 5 * 3 * 4 ou non 3 + 5 < 4 et (5 - 3) * -5 = 300
+fin
