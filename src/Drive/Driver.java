@@ -68,25 +68,25 @@ public class Driver {
 			ParseTree tree = parser.algo();
 
 			if (print_cst) {
-				System.out.println(tree.toStringTree(parser));
+				System.out.print(tree.toStringTree(parser));
 			}
 
 			Algo.AST.Algo ast = Parse.ASTBuilder.build(tree);
 
 			if (print_ast) {
-				System.out.println(ast);
+				System.out.print(ast);
 			}
 
 			Bind.Binder.bind(ast);
 
 			if (print_bound_ast) {
-				System.out.println(ast);
+				System.out.print(ast);
 			}
 
 			Typecheck.Typechecker.typecheck(ast);
 
 			if (print_typed_ast) {
-				System.out.println(ast);
+				System.out.print(ast);
 			}
 
 			SAlgo.AST.Program ir = Translate.Translator.translate(ast);

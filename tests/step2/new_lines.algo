@@ -1,0 +1,46 @@
+
+
+
+
+
+fonction a() : entier
+
+
+
+
+début
+
+
+
+a : entier
+
+
+
+
+
+a <- 34
+
+si a = 3 alors
+
+
+
+
+a <- 9
+
+
+
+
+fsi
+
+
+
+
+retourne a
+
+
+fin
+
+
+
+
+

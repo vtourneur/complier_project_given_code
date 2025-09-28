@@ -1,0 +1,18 @@
+fonction comments() : entier
+début
+	a : entier /* an integer */
+	b : réel /* a float */
+
+	/* The next lines
+	   are a condition
+	   :) :) :) :) :)
+	*/
+
+	si vrai alors
+		a <- 2
+	sinon
+		a <- 3
+	fsi
+
+	retourne a
+fin

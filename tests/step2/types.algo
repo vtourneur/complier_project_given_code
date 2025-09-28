@@ -1,0 +1,8 @@
+fonction types(x : entier, y : réel, z : booléen) : entier
+début
+	a : entier
+	b : réel
+	c : booléen
+
+	retourne 5
+fin

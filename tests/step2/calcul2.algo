@@ -1,4 +1,4 @@
-fonction calcul2(x : entier) : entier
+fonction main(x : entier) : entier
 début
 	retourne x + 3 * 5 - x ÷ -5 mod (100 - x * 4) + --x
 fin
