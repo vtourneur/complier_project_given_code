@@ -79,5 +79,5 @@ FAUX: 'faux' ;
 NOMBRE_ENTIER : [0-9]+ ;
 NOMBRE_RÉEL : [0-9]+'.'[0-9]* ;
 ID: [\p{Alpha}\p{General_Category=Other_Letter}_] [\p{Alnum}\p{General_Category=Other_Letter}_]* ;
-COMMENTAIRE : '/*' .*? '*/' -> skip;
+COMMENTAIRE : [ \t\r\n]* '/*' .*? '*/' -> skip;
 WS : [ \t\r]+ -> skip ;
