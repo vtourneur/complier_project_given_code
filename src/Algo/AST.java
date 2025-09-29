@@ -561,6 +561,7 @@ public abstract class AST {
 			super(location);
 
 			this.opd = opd;
+			this.type = IntegerType.get();
 		}
 
 		@Override
@@ -576,6 +577,7 @@ public abstract class AST {
 			super(location);
 
 			this.opd = opd;
+			this.type = FloatType.get();
 		}
 
 		@Override

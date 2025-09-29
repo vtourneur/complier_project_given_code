@@ -5,6 +5,6 @@ public abstract class Error extends Exception {
 
 	@Override
 	public String toString() {
-		return "\033[1;91;49merror: \033[0m" + getMessage();
+		return "\033[1;91merror: \033[0m" + getMessage();
 	}
 }

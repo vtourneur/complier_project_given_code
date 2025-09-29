@@ -85,14 +85,14 @@ public class Driver {
 			Bind.Binder.bind(ast);
 
 			if (print_bound_ast) {
-				System.out.print(Print.AlgoPrinter.withBindings().print(ast));
+				System.out.print(Print.AlgoPrinter.withOptions(true, false).print(ast));
 			}
 
 			// Step 4
 			Typecheck.Typechecker.typecheck(ast);
 
 			if (print_typed_ast) {
-				System.out.print(ast);
+				System.out.print(Print.AlgoPrinter.withOptions(false, true).print(ast));
 			}
 
 			// Step 5
