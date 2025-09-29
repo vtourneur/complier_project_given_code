@@ -85,7 +85,7 @@ public class Driver {
 			Bind.Binder.bind(ast);
 
 			if (print_bound_ast) {
-				System.out.print(ast);
+				System.out.print(Print.AlgoPrinter.withBindings().print(ast));
 			}
 
 			// Step 4

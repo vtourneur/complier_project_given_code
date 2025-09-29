@@ -5,20 +5,32 @@ import Algo.Visitor;
 
 public class AlgoPrinter extends Visitor<String> {
 
-	protected int indent;
+	private int indent;
+	private boolean show_bindings;
 
 	private static final int step = 2;
 
 	public AlgoPrinter() {
 		this.indent = 0;
+		this.show_bindings = false;
 	}
 
-	private AlgoPrinter(int indent) {
+	private AlgoPrinter(boolean show_bindings) {
+		this.indent = 0;
+		this.show_bindings = show_bindings;
+	}
+
+	private AlgoPrinter(int indent, boolean show_bindings) {
 		this.indent = indent;
+		this.show_bindings = show_bindings;
+	}
+
+	public static AlgoPrinter withBindings() {
+		return new AlgoPrinter(true);
 	}
 
 	protected String indent(AST.Node node) throws AlgoError.LocationError {
-		AlgoPrinter printer = new AlgoPrinter(indent + step);
+		AlgoPrinter printer = new AlgoPrinter(indent + step, show_bindings);
 		return printer.visit(node);
 	}
 
@@ -63,21 +75,30 @@ public class AlgoPrinter extends Visitor<String> {
 
 	@Override
 	protected String visit(AST.VariableDeclaration n) throws AlgoError.LocationError {
-		return n.id + " : " + visit(n.type);
+		String text = n.id;
+		if (show_bindings) {
+			text += "@" + n.hashCode();
+		}
+		text += " : " + visit(n.type);
+
+		return text;
 	}
 
 	@Override
 	protected String visit(AST.FunctionDeclaration n) throws AlgoError.LocationError {
-		String s1 = "";
+		String text = "";
 		if (n.lexicon.declarations.size() != 0) {
-			s1 = spaces() + "lexique\n" + spaces() + step() + visit(n.lexicon) + "\n";
+			text += spaces() + "lexique\n" + spaces() + step() + visit(n.lexicon) + "\n";
 		}
 
-		String s2 = spaces() + "fonction " + n.id + "(" + visit(n.arguments) + ")";
+		text += spaces() + "fonction " + n.id;
+		if (show_bindings) {
+			text += "@" + n.hashCode();
+		}
+		text += "(" + visit(n.arguments) + ")" + " : " + visit(n.return_type)
+			+ "\n" + spaces() + "début\n" + indent(n.code) + spaces() + "fin\n";
 
-		String s3 = " : " + visit(n.return_type);
-
-		return s1 + s2 + s3 + "\n" + spaces() + "début\n" + indent(n.code) + spaces() + "fin\n";
+		return text;
 	}
 
 	@Override
@@ -132,7 +153,12 @@ public class AlgoPrinter extends Visitor<String> {
 
 	@Override
 	protected String visit(AST.Return n) throws AlgoError.LocationError {
-		return "retourne " + visit(n.value);
+		String text = "retourne";
+		if (show_bindings && n.function != null) {
+			text += "@" + n.function.hashCode();
+		}
+
+		return text + " " + visit(n.value);
 	}
 
 	@Override
@@ -232,7 +258,12 @@ public class AlgoPrinter extends Visitor<String> {
 
 	@Override
 	protected String visit(AST.Variable n) throws AlgoError.LocationError {
-		return n.id;
+		String text = n.id;
+		if (show_bindings && n.declaration != null) {
+			text += "@" + n.declaration.hashCode();
+		}
+
+		return text;
 	}
 
 	@Override
