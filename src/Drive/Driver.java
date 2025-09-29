@@ -43,6 +43,8 @@ public class Driver {
 					print_bound_ast = true;
 				} else if (arg.startsWith("-tast")) {
 					print_typed_ast = true;
+				} else if (arg.startsWith("-")) {
+					throw new Errors.InvalidOption(arg);
 				} else {
 					if (input_file == null) {
 						input_file = arg;
@@ -56,6 +58,7 @@ public class Driver {
 				throw new Errors.MissingInputFile();
 			}
 
+			// Step 1
 			Parse.AlgoLexer lexer;
 			try {
 				lexer = new Parse.AlgoLexer(CharStreams.fromFileName(input_file));
@@ -71,24 +74,28 @@ public class Driver {
 				System.out.print(tree.toStringTree(parser));
 			}
 
+			// Step 2
 			Algo.AST.Algo ast = Parse.ASTBuilder.build(tree);
 
 			if (print_ast) {
 				System.out.print(ast);
 			}
 
+			// Step 3
 			Bind.Binder.bind(ast);
 
 			if (print_bound_ast) {
 				System.out.print(ast);
 			}
 
+			// Step 4
 			Typecheck.Typechecker.typecheck(ast);
 
 			if (print_typed_ast) {
 				System.out.print(ast);
 			}
 
+			// Step 5
 			SAlgo.AST.Program ir = Translate.Translator.translate(ast);
 
 			BufferedWriter writer;
