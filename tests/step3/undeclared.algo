@@ -1,0 +1,4 @@
+fonction test(x : entier) : entier
+début
+	retourne y
+fin
