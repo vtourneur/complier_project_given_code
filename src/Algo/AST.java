@@ -607,11 +607,11 @@ public abstract class AST {
 		public List<ExpressionNode> arguments;
 		public FunctionDeclaration declaration;
 
-		public FunctionCall(Location location, String id, List<ExpressionNode> args) {
+		public FunctionCall(Location location, String id, List<ExpressionNode> arguments) {
 			super(location);
 
 			this.id = id;
-			this.arguments = args;
+			this.arguments = arguments;
 		}
 
 		@Override
