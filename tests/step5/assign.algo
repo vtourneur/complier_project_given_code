@@ -1,0 +1,7 @@
+fonction main() : entier
+début
+	var : entier
+	var <- 5 + 5 + 5 + 5 + 5 + 5
+	var <- var + var + 10 + 10 + 10 + 10 + 10 + 10
+	retourne var
+fin

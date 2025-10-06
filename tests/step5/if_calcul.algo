@@ -1,0 +1,17 @@
+fonction calcul(x : entier, y : entier) : entier
+début
+	res : entier
+
+	si x > y alors
+		res <- x + y + 5 + 9 + 2 + 5
+	sinon
+		res <- x + y + 5 + 9 + 2 + 5 + x + y
+	fsi
+
+	retourne res
+fin
+
+fonction main() : entier
+début
+	retourne calcul(3, 4)
+fin
