@@ -194,7 +194,7 @@ public class ASTBuilder {
 
 		@Override
 		public AST.StatementNode visitAssign(AlgoParser.AssignContext ctx) {
-			AST.Variable variable = new AST.Variable(new Location(ctx), ctx.ID().getText());
+			AST.Variable variable = new AST.Variable(new Location(ctx.ID()), ctx.ID().getText());
 			AST.ExpressionNode expr = BuildExpression.build(ctx.expression());
 
 			return new AST.VariableAssignation(new Location(ctx), variable, expr);
