@@ -81,7 +81,7 @@ public class AlgoPrinter extends Visitor<String> {
 	protected String visit(AST.VariableDeclaration n) throws AlgoError.LocationError {
 		String text = n.id;
 		if (show_bindings) {
-			text += "@" + n.hashCode();
+			text += "\033[48;5;26m@" + n.hashCode() + "\033[0m";
 		}
 		text += " : " + visit(n.type);
 
@@ -97,7 +97,7 @@ public class AlgoPrinter extends Visitor<String> {
 
 		text += spaces() + "fonction " + n.id;
 		if (show_bindings) {
-			text += "@" + n.hashCode();
+			text += "\033[48;5;26m@" + n.hashCode() + "\033[0m";
 		}
 		text += "(" + visit(n.arguments) + ")" + " : " + visit(n.return_type)
 			+ "\n" + spaces() + "début\n" + indent(n.code) + spaces() + "fin\n";
@@ -117,7 +117,13 @@ public class AlgoPrinter extends Visitor<String> {
 		}
 		return "";
 	}
-	private final String stop_color = "\033[0m"; 
+	private String stop_color() {
+		if (show_types) {
+			return "\033[0m";
+		} else {
+			return "";
+		}
+	}
 
 	@Override
 	protected String visit(AST.BooleanType n) {
@@ -185,7 +191,7 @@ public class AlgoPrinter extends Visitor<String> {
 	protected String visit(AST.Return n) throws AlgoError.LocationError {
 		String text = "retourne";
 		if (show_bindings && n.function != null) {
-			text += "@" + n.function.hashCode();
+			text += "\033[48;5;26m@" + n.function.hashCode() + "\033[0m";
 		}
 
 		return text + " " + visit(n.value);
@@ -193,113 +199,118 @@ public class AlgoPrinter extends Visitor<String> {
 
 	@Override
 	protected String visit(AST.UnaryPlus n) throws AlgoError.LocationError {
-		return color_type(n) + "+(" + visit(n.opd) + color_type(n) + ")" + stop_color;
+		return color_type(n) + "+(" + visit(n.opd) + color_type(n) + ")" + stop_color();
 	}
 
 	@Override
 	protected String visit(AST.UnaryMinus n) throws AlgoError.LocationError {
-		return color_type(n) + "-(" + visit(n.opd) + color_type(n) + ")" + stop_color;
+		return color_type(n) + "-(" + visit(n.opd) + color_type(n) + ")" + stop_color();
 	}
 
 	@Override
 	protected String visit(AST.Addition n) throws AlgoError.LocationError {
-		return color_type(n) + "(" + visit(n.left) + color_type(n) + " + " + visit(n.right) + color_type(n) + ")" + stop_color;
+		return color_type(n) + "(" + visit(n.left) + color_type(n) + " + " + visit(n.right) + color_type(n) + ")" + stop_color();
 	}
 
 	@Override
 	protected String visit(AST.Subtraction n) throws AlgoError.LocationError {
-		return color_type(n) + "(" + visit(n.left) + color_type(n) + " - " + visit(n.right) + color_type(n) + ")" + stop_color;
+		return color_type(n) + "(" + visit(n.left) + color_type(n) + " - " + visit(n.right) + color_type(n) + ")" + stop_color();
 	}
 
 	@Override
 	protected String visit(AST.Multiplication n) throws AlgoError.LocationError {
-		return color_type(n) + "(" + visit(n.left) + color_type(n) + " * " + visit(n.right) + color_type(n) + ")" + stop_color;
+		return color_type(n) + "(" + visit(n.left) + color_type(n) + " * " + visit(n.right) + color_type(n) + ")" + stop_color();
 	}
 
 	@Override
 	protected String visit(AST.IntegerDivision n) throws AlgoError.LocationError {
-		return color_type(n) + "(" + visit(n.left) + color_type(n) + " ÷ " + visit(n.right) + color_type(n) + ")" + stop_color;
+		return color_type(n) + "(" + visit(n.left) + color_type(n) + " ÷ " + visit(n.right) + color_type(n) + ")" + stop_color();
 	}
 
 	@Override
 	protected String visit(AST.Modulo n) throws AlgoError.LocationError {
-		return color_type(n) + "(" + visit(n.left) + color_type(n) + " mod " + visit(n.right) + color_type(n) + ")" + stop_color;
+		return color_type(n) + "(" + visit(n.left) + color_type(n) + " mod " + visit(n.right) + color_type(n) + ")" + stop_color();
 	}
 
 	@Override
 	protected String visit(AST.FloatDivision n) throws AlgoError.LocationError {
-		return color_type(n) + "(" + visit(n.left) + color_type(n) + " / " + visit(n.right) + color_type(n) + ")" + stop_color;
+		return color_type(n) + "(" + visit(n.left) + color_type(n) + " / " + visit(n.right) + color_type(n) + ")" + stop_color();
 	}
 
 	@Override
 	protected String visit(AST.Equal n) throws AlgoError.LocationError {
-		return color_type(n) + "(" + visit(n.left) + color_type(n) + " = " + visit(n.right) + color_type(n) + ")" + stop_color;
+		return color_type(n) + "(" + visit(n.left) + color_type(n) + " = " + visit(n.right) + color_type(n) + ")" + stop_color();
 	}
 
 	@Override
 	protected String visit(AST.NotEqual n) throws AlgoError.LocationError {
-		return color_type(n) + "(" + visit(n.left) + color_type(n) + " ≠ " + visit(n.right) + color_type(n) + ")" + stop_color;
+		return color_type(n) + "(" + visit(n.left) + color_type(n) + " ≠ " + visit(n.right) + color_type(n) + ")" + stop_color();
 	}
 
 	@Override
 	protected String visit(AST.LessThan n) throws AlgoError.LocationError {
-		return color_type(n) + "(" + visit(n.left) + color_type(n) + " < " + visit(n.right) + color_type(n) + ")" + stop_color;
+		return color_type(n) + "(" + visit(n.left) + color_type(n) + " < " + visit(n.right) + color_type(n) + ")" + stop_color();
 	}
 
 	@Override
 	protected String visit(AST.LessOrEqualThan n) throws AlgoError.LocationError {
-		return color_type(n) + "(" + visit(n.left) + color_type(n) + " ≤ " + visit(n.right) + color_type(n) + ")" + stop_color;
+		return color_type(n) + "(" + visit(n.left) + color_type(n) + " ≤ " + visit(n.right) + color_type(n) + ")" + stop_color();
 	}
 
 	@Override
 	protected String visit(AST.GreaterThan n) throws AlgoError.LocationError {
-		return color_type(n) + "(" + visit(n.left) + color_type(n) + " > " + visit(n.right) + color_type(n) + ")" + stop_color;
+		return color_type(n) + "(" + visit(n.left) + color_type(n) + " > " + visit(n.right) + color_type(n) + ")" + stop_color();
 	}
 
 	@Override
 	protected String visit(AST.GreaterOrEqualThan n) throws AlgoError.LocationError {
-		return color_type(n) + "(" + visit(n.left) + color_type(n) + " ≥ " + visit(n.right) + color_type(n) + ")" + stop_color;
+		return color_type(n) + "(" + visit(n.left) + color_type(n) + " ≥ " + visit(n.right) + color_type(n) + ")" + stop_color();
 	}
 
 	@Override
 	protected String visit(AST.And n) throws AlgoError.LocationError {
-		return color_type(n) + "(" + visit(n.left) + color_type(n) + " et " + visit(n.right) + color_type(n) + ")" + stop_color;
+		return color_type(n) + "(" + visit(n.left) + color_type(n) + " et " + visit(n.right) + color_type(n) + ")" + stop_color();
 	}
 
 	@Override
 	protected String visit(AST.Or n) throws AlgoError.LocationError {
-		return color_type(n) + "(" + visit(n.left) + color_type(n) + " ou " + visit(n.right) + color_type(n) + ")" + stop_color;
+		return color_type(n) + "(" + visit(n.left) + color_type(n) + " ou " + visit(n.right) + color_type(n) + ")" + stop_color();
 	}
 
 	@Override
 	protected String visit(AST.Not n) throws AlgoError.LocationError {
-		return color_type(n) + "non (" + visit(n.opd) + color_type(n) + ")" + stop_color;
+		return color_type(n) + "non (" + visit(n.opd) + color_type(n) + ")" + stop_color();
 	}
 
 	@Override
 	protected String visit(AST.IntegerCast n) throws AlgoError.LocationError {
-		return color_type(n) + "(entier) (" + visit(n.opd) + color_type(n) + ")" + stop_color;
+		return color_type(n) + "(entier) (" + visit(n.opd) + color_type(n) + ")" + stop_color();
 	}
 
 	@Override
 	protected String visit(AST.FloatCast n) throws AlgoError.LocationError {
-		return color_type(n) + "(réel) (" + visit(n.opd) + color_type(n) + ")" + stop_color;
+		return color_type(n) + "(réel) (" + visit(n.opd) + color_type(n) + ")" + stop_color();
 	}
 
 	@Override
 	protected String visit(AST.Variable n) throws AlgoError.LocationError {
 		String text = color_type(n) + n.id;
 		if (show_bindings && n.declaration != null) {
-			text += "@" + n.declaration.hashCode();
+			text += "\033[48;5;26m@" + n.declaration.hashCode() + "\033[0m";
 		}
 
-		return text + stop_color;
+		return text + stop_color();
 	}
 
 	@Override
 	protected String visit(AST.FunctionCall n) throws AlgoError.LocationError {
-		String text = color_type(n) + n.id + "(";
+		String text = color_type(n) + n.id;
 
+		if (show_bindings && n.declaration != null) {
+			text += "\033[48;5;26m@" + n.declaration.hashCode() + "\033[0m";
+		}
+
+		text += "(";
 		boolean first = true;
 		for (AST.ExpressionNode arg : n.arguments) {
 			if (!first) {
@@ -310,25 +321,25 @@ public class AlgoPrinter extends Visitor<String> {
 			first = false;
 		}
 		
-		return text + ")" + stop_color;
+		return text + ")" + stop_color();
 	}
 
 	@Override
 	protected String visit(AST.BooleanLiteral n) throws AlgoError.LocationError {
 		if (n.value) {
-			return color_type(n) + "vrai" + stop_color;
+			return color_type(n) + "vrai" + stop_color();
 		} else {
-			return color_type(n) + "faux" + stop_color;
+			return color_type(n) + "faux" + stop_color();
 		}
 	}
 
 	@Override
 	protected String visit(AST.IntegerLiteral n) throws AlgoError.LocationError {
-		return color_type(n) + String.valueOf(n.value) + stop_color;
+		return color_type(n) + String.valueOf(n.value) + stop_color();
 	}
 
 	@Override
 	protected String visit(AST.FloatLiteral n) throws AlgoError.LocationError {
-		return color_type(n) + String.valueOf(n.value) + stop_color;
+		return color_type(n) + String.valueOf(n.value) + stop_color();
 	}
 }
