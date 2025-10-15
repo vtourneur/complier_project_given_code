@@ -23,6 +23,7 @@ public abstract class Visitor<T> {
 	}
 
 	protected T visit(AST.FunctionDeclaration n) throws AlgoError.LocationError {
+		visit(n.lexicon);
 		visit(n.arguments);
 		visit(n.return_type);
 		visit(n.code);
