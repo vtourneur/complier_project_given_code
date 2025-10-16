@@ -31,6 +31,7 @@ public class Binder extends Visitor<Void> {
 		this.variables = new Environment<AST.VariableDeclaration>();
 		this.functions = previous.functions;
 		this.previous = previous;
+		this.current_function = previous.current_function;
 	}
 
 	private AST.VariableDeclaration lookupVariable(AST.Variable variable) throws AlgoError.LocationError {
