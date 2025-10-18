@@ -1,7 +1,7 @@
 fonction fun(x : entier, y : réel, z : booléen) : entier
 début
 	res : entier
-	si x ou x + y > 5.3 alors
+	si z ou x + y > 5.3 alors
 		res <- x + y
 	sinon
 		res <- x / y
