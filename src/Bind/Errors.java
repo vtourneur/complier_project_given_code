@@ -32,17 +32,17 @@ public class Errors {
 		}
 	}
 
-	public static class FunctionRedeclaration extends AlgoError.LocationError {
-		private AST.FunctionDeclaration declaration;
+	public static class FunctionRedefinition extends AlgoError.LocationError {
+		private AST.FunctionDefinition definition;
 
-		public FunctionRedeclaration(AST.FunctionDeclaration declaration) {
-			super(declaration.location);
+		public FunctionRedefinition(AST.FunctionDefinition definition) {
+			super(definition.location);
 
-			this.declaration = declaration;
+			this.definition = definition;
 		}
 
 		public String getMessage() {
-			return "Redeclaration of function \"" + declaration.id + "\".";
+			return "Redefinition of function \"" + definition.id + "\".";
 		}
 	}
 

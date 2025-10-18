@@ -27,9 +27,9 @@ public abstract class AST {
 	}
 
 	public static class Algo extends Node {
-		public List<FunctionDeclaration> functions;
+		public List<FunctionDefinition> functions;
 
-		public Algo(Location location, List<FunctionDeclaration> functions) {
+		public Algo(Location location, List<FunctionDefinition> functions) {
 			super(location);
 
 			this.functions = functions;
@@ -41,7 +41,7 @@ public abstract class AST {
 		}
 	}
 
-	public static class FunctionDeclaration extends Node {
+	public static class FunctionDefinition extends Node {
 		public String id;
 		public List<VariableDeclaration> arguments;
 		public TypeNode return_type;
@@ -49,7 +49,7 @@ public abstract class AST {
 		public SAlgo.AST.TempVar.Builder tempVarBuilder;
 		public SAlgo.AST.Label.Builder labelBuilder;
 
-		public FunctionDeclaration(Location location, String id, List<VariableDeclaration> arguments, TypeNode return_type, Code code) {
+		public FunctionDefinition(Location location, String id, List<VariableDeclaration> arguments, TypeNode return_type, Code code) {
 			super(location);
 
 			this.id = id;
@@ -232,7 +232,7 @@ public abstract class AST {
 
 	public static class Return extends StatementNode {
 		public ExpressionNode value;
-		public FunctionDeclaration function;
+		public FunctionDefinition function;
 
 		public Return(Location location, ExpressionNode value) {
 			super(location);
@@ -588,7 +588,7 @@ public abstract class AST {
 	public static class FunctionCall extends ExpressionNode {
 		public String id;
 		public List<ExpressionNode> arguments;
-		public FunctionDeclaration declaration;
+		public FunctionDefinition declaration;
 
 		public FunctionCall(Location location, String id, List<ExpressionNode> arguments) {
 			super(location);

@@ -7,14 +7,14 @@ public abstract class Visitor<T> {
 	}
 
 	protected T visit(AST.Algo n) throws AlgoError.LocationError {
-		for (AST.FunctionDeclaration function : n.functions) {
+		for (AST.FunctionDefinition function : n.functions) {
 			visit(function);
 		}
 
 		return null;
 	}
 
-	protected T visit(AST.FunctionDeclaration n) throws AlgoError.LocationError {
+	protected T visit(AST.FunctionDefinition n) throws AlgoError.LocationError {
 		for (AST.Node argument : n.arguments) {
 			visit(argument);
 		}

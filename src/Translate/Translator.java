@@ -21,7 +21,7 @@ public abstract class Translator {
 		protected SAlgo.AST.Program visit(Algo.AST.Algo n) throws AlgoError.LocationError {
 			List<SAlgo.AST.Function> functions = new ArrayList<SAlgo.AST.Function>();
 
-			for (Algo.AST.FunctionDeclaration function : n.functions) {
+			for (Algo.AST.FunctionDefinition function : n.functions) {
 				functions.add(TranslateFunction.translate(function));
 			}
 
@@ -31,14 +31,14 @@ public abstract class Translator {
 
 	private static class TranslateFunction extends Algo.Visitor<SAlgo.AST.Function> {
 
-		private static SAlgo.AST.Function translate(Algo.AST.FunctionDeclaration n) throws AlgoError.LocationError {
+		private static SAlgo.AST.Function translate(Algo.AST.FunctionDefinition n) throws AlgoError.LocationError {
 			TranslateFunction translator = new TranslateFunction();
 
 			return translator.visit(n);
 		}
 
 		@Override
-		protected SAlgo.AST.Function visit(Algo.AST.FunctionDeclaration n) throws AlgoError.LocationError {
+		protected SAlgo.AST.Function visit(Algo.AST.FunctionDefinition n) throws AlgoError.LocationError {
 			
 			List<SAlgo.AST.Instruction> instructions = translateCode(n.code, n.tempVarBuilder, n.labelBuilder);
 			return new SAlgo.AST.Function(n.id, instructions);

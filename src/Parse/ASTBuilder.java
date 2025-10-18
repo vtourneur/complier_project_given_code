@@ -24,7 +24,7 @@ public class ASTBuilder {
 
 		@Override
 		public AST.Algo visitAlgo(AlgoParser.AlgoContext ctx) {
-			List<AST.FunctionDeclaration> functions = new ArrayList<AST.FunctionDeclaration>();
+			List<AST.FunctionDefinition> functions = new ArrayList<AST.FunctionDefinition>();
 			for (AlgoParser.FunctionContext function : ctx.function()) {
 				functions.add(BuildFunctionDeclaration.build(function));
 			}
@@ -73,16 +73,16 @@ public class ASTBuilder {
 		}
 	}
 
-	private static class BuildFunctionDeclaration extends AlgoBaseVisitor<AST.FunctionDeclaration> {
+	private static class BuildFunctionDeclaration extends AlgoBaseVisitor<AST.FunctionDefinition> {
 
-		private static AST.FunctionDeclaration build(ParseTree tree) {
+		private static AST.FunctionDefinition build(ParseTree tree) {
 			BuildFunctionDeclaration builder = new BuildFunctionDeclaration();
 
 			return builder.visit(tree);
 		}
 
 		@Override
-		public AST.FunctionDeclaration visitFunction(AlgoParser.FunctionContext ctx) {
+		public AST.FunctionDefinition visitFunction(AlgoParser.FunctionContext ctx) {
 			String name = ctx.ID().getText();
 
 			List<AST.VariableDeclaration> arguments = new ArrayList<AST.VariableDeclaration>();
@@ -97,7 +97,7 @@ public class ASTBuilder {
 			AST.Return ret = new AST.Return(new Location(ctx.return_()), BuildExpression.build(ctx.return_().expression()));
 			code.statements.add(ret);
 
-			return new AST.FunctionDeclaration(
+			return new AST.FunctionDefinition(
 				new Location(ctx),
 				name,
 				arguments,

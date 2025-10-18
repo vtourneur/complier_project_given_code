@@ -53,7 +53,7 @@ public class AlgoPrinter extends Visitor<String> {
 	@Override
 	protected String visit(AST.Algo n) throws AlgoError.LocationError {
 		String text = "";
-		for (AST.FunctionDeclaration function : n.functions) {
+		for (AST.FunctionDefinition function : n.functions) {
 			text += visit(function);
 		}
 
@@ -72,7 +72,7 @@ public class AlgoPrinter extends Visitor<String> {
 	}
 
 	@Override
-	protected String visit(AST.FunctionDeclaration n) throws AlgoError.LocationError {
+	protected String visit(AST.FunctionDefinition n) throws AlgoError.LocationError {
 		String text = spaces() + "fonction " + n.id;
 		if (show_bindings) {
 			text += "\033[48;5;26m@" + n.hashCode() + "\033[0m";
