@@ -106,17 +106,22 @@ public class AlgoPrinter extends Visitor<String> {
 	}
 
 	private String color_type(AST.ExpressionNode n) {
-		if (show_types && n.type != null) {
-			if (n.type == AST.BooleanType.get()) {
-				return "\033[48;5;18m"; 
-			} else if (n.type == AST.IntegerType.get()) {
-				return "\033[48;5;52m"; 
-			} else if (n.type == AST.FloatType.get()) {
-				return "\033[48;5;22m"; 
+		if (show_types) {
+			if (n.type != null) {
+				if (n.type == AST.BooleanType.get()) {
+					return "\033[48;5;18m"; 
+				} else if (n.type == AST.IntegerType.get()) {
+					return "\033[48;5;52m"; 
+				} else if (n.type == AST.FloatType.get()) {
+					return "\033[48;5;22m"; 
+				}
+			} else {
+				return "\033[0m";
 			}
 		}
 		return "";
 	}
+
 	private String stop_color() {
 		if (show_types) {
 			return "\033[0m";
