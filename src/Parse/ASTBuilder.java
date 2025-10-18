@@ -33,35 +33,6 @@ public class ASTBuilder {
 		}
 	}
 
-	private static class BuildVariableDeclarationList extends AlgoBaseVisitor<AST.VariableDeclarationList> {
-
-		private static AST.VariableDeclarationList build(ParseTree tree) {
-			BuildVariableDeclarationList builder = new BuildVariableDeclarationList();
-
-			return builder.visit(tree);
-		}
-
-		@Override
-		public AST.VariableDeclarationList visitLexicon(AlgoParser.LexiconContext ctx) {
-			List<AST.VariableDeclaration> declarations = new ArrayList<AST.VariableDeclaration>();
-			for (AlgoParser.DeclarationContext declaration : ctx.declaration()) {
-				declarations.add(BuildVariableDeclaration.build(declaration));
-			}
-
-			return new AST.VariableDeclarationList(new Location(ctx), declarations);
-		}
-
-		@Override
-		public AST.VariableDeclarationList visitDeclarationList(AlgoParser.DeclarationListContext ctx) {
-			List<AST.VariableDeclaration> declarations = new ArrayList<AST.VariableDeclaration>();
-			for (AlgoParser.DeclarationContext declaration : ctx.declaration()) {
-				declarations.add(BuildVariableDeclaration.build(declaration));
-			}
-
-			return new AST.VariableDeclarationList(new Location(ctx), declarations);
-		}
-	}
-
 	private static class BuildVariableDeclaration extends AlgoBaseVisitor<AST.VariableDeclaration> {
 
 		private static AST.VariableDeclaration build(ParseTree tree) {
@@ -114,14 +85,10 @@ public class ASTBuilder {
 		public AST.FunctionDeclaration visitFunction(AlgoParser.FunctionContext ctx) {
 			String name = ctx.ID().getText();
 
-			AST.VariableDeclarationList lexicon;
-			if (ctx.lexicon() != null) {
-				lexicon = BuildVariableDeclarationList.build(ctx.lexicon());
-			} else {
-				lexicon = new AST.VariableDeclarationList(null, new ArrayList<AST.VariableDeclaration>());
+			List<AST.VariableDeclaration> arguments = new ArrayList<AST.VariableDeclaration>();
+			for (AlgoParser.DeclarationContext declaration : ctx.declarationList().declaration()) {
+				arguments.add(BuildVariableDeclaration.build(declaration));
 			}
-
-			AST.VariableDeclarationList arguments = BuildVariableDeclarationList.build(ctx.declarationList());
 
 			AST.TypeNode return_type = BuildType.build(ctx.type());
 
@@ -133,7 +100,6 @@ public class ASTBuilder {
 			return new AST.FunctionDeclaration(
 				new Location(ctx),
 				name,
-				lexicon,
 				arguments,
 				return_type,
 				code);

@@ -75,7 +75,7 @@ public class Typechecker extends Visitor<AST.TypeNode> {
 	@Override
 	protected AST.TypeNode visit(AST.FunctionCall n) throws AlgoError.LocationError {
 		List<AST.TypeNode> expected_types = new ArrayList<AST.TypeNode>();
-		for (AST.VariableDeclaration declaration : n.declaration.arguments.declarations) {
+		for (AST.VariableDeclaration declaration : n.declaration.arguments) {
 			expected_types.add(declaration.type);
 		}
 

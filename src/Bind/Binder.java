@@ -71,8 +71,9 @@ public class Binder extends Visitor<Void> {
 	protected Void visit(AST.FunctionDeclaration n) throws AlgoError.LocationError {
 		current_function = n;
 
-		visit(n.arguments);
-		visit(n.lexicon);
+		for (AST.Node argument : n.arguments) {
+			visit(argument);
+		}
 
 		if (functions.put(n.id, n) != null) {
 			throw new Errors.FunctionRedeclaration(n);

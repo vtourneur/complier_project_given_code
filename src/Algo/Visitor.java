@@ -14,17 +14,10 @@ public abstract class Visitor<T> {
 		return null;
 	}
 
-	protected T visit(AST.VariableDeclarationList n) throws AlgoError.LocationError {
-		for (AST.Node declaration : n.declarations) {
-			visit(declaration);
-		}
-
-		return null;
-	}
-
 	protected T visit(AST.FunctionDeclaration n) throws AlgoError.LocationError {
-		visit(n.lexicon);
-		visit(n.arguments);
+		for (AST.Node argument : n.arguments) {
+			visit(argument);
+		}
 		visit(n.return_type);
 		visit(n.code);
 

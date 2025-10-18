@@ -2,11 +2,9 @@ grammar Algo;
 
 algo: LF? (function LF)+ ;
 
-lexicon: LEXIQUE LF (declaration (',' | LF))* ;
-
 declarationList: (declaration (',' declaration)*)? ;
 
-function: lexicon? FONCTION ID '(' declarationList ')' ':' type LF DÉBUT LF code return LF FIN ;
+function: FONCTION ID '(' declarationList ')' ':' type LF DÉBUT LF code return LF FIN ;
 
 code: (statement LF)* ;
 
@@ -55,7 +53,6 @@ expression
 funCall: ID '(' (expression (',' expression)*)? ')' ;
 
 FLÈCHE_GAUCHE: '<-' | '←' ;
-LEXIQUE: 'lexique' ;
 FONCTION: 'fonction' ;
 BOOLÉEN: 'booléen' ;
 ENTIER: 'entier' ;

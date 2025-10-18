@@ -41,35 +41,18 @@ public abstract class AST {
 		}
 	}
 
-	public static class VariableDeclarationList extends Node {
-		public List<VariableDeclaration> declarations;
-
-		public VariableDeclarationList(Location location, List<VariableDeclaration> declarations) {
-			super(location);
-
-			this.declarations = declarations;
-		}
-
-		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
-			return v.visit(this);
-		}
-	}
-
 	public static class FunctionDeclaration extends Node {
 		public String id;
-		public VariableDeclarationList lexicon;
-		public VariableDeclarationList arguments;
+		public List<VariableDeclaration> arguments;
 		public TypeNode return_type;
 		public Code code;
 		public SAlgo.AST.TempVar.Builder tempVarBuilder;
 		public SAlgo.AST.Label.Builder labelBuilder;
 
-		public FunctionDeclaration(Location location, String id, VariableDeclarationList lexicon, VariableDeclarationList arguments, TypeNode return_type, Code code) {
+		public FunctionDeclaration(Location location, String id, List<VariableDeclaration> arguments, TypeNode return_type, Code code) {
 			super(location);
 
 			this.id = id;
-			this.lexicon = lexicon;
 			this.arguments = arguments;
 			this.return_type = return_type;
 			this.code = code;

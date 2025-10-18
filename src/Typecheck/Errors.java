@@ -46,7 +46,7 @@ public class Errors {
 		}
 
 		public String getMessage() {
-			return "Invalid type for argument " + (argument_number + 1) + " of function \"" + function_call.id + "\": " + argument.type + " (expecting " + function_call.declaration.arguments.declarations.get(argument_number).type + ")";
+			return "Invalid type for argument " + (argument_number + 1) + " of function \"" + function_call.id + "\": " + argument.type + " (expecting " + function_call.declaration.arguments.get(argument_number).type + ")";
 		}
 	}
 

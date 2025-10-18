@@ -61,23 +61,6 @@ public class AlgoPrinter extends Visitor<String> {
 	}
 
 	@Override
-	protected String visit(AST.VariableDeclarationList n) throws AlgoError.LocationError {
-		String text = "";
-
-		boolean first = true;
-		for (AST.VariableDeclaration declaration : n.declarations) {
-			if (!first) {
-				text += ", ";
-			}
-			text += visit(declaration);
-
-			first = false;
-		}
-		
-		return text;
-	}
-
-	@Override
 	protected String visit(AST.VariableDeclaration n) throws AlgoError.LocationError {
 		String text = n.id;
 		if (show_bindings) {
@@ -90,17 +73,22 @@ public class AlgoPrinter extends Visitor<String> {
 
 	@Override
 	protected String visit(AST.FunctionDeclaration n) throws AlgoError.LocationError {
-		String text = "";
-		if (n.lexicon.declarations.size() != 0) {
-			text += spaces() + "lexique\n" + spaces() + step() + visit(n.lexicon) + "\n";
-		}
-
-		text += spaces() + "fonction " + n.id;
+		String text = spaces() + "fonction " + n.id;
 		if (show_bindings) {
 			text += "\033[48;5;26m@" + n.hashCode() + "\033[0m";
 		}
-		text += "(" + visit(n.arguments) + ")" + " : " + visit(n.return_type)
-			+ "\n" + spaces() + "début\n" + indent(n.code) + spaces() + "fin\n";
+
+		boolean first = true;
+		text += "(";
+		for (AST.VariableDeclaration declaration : n.arguments) {
+			if (!first) {
+				text += ", ";
+			}
+			text += visit(declaration);
+
+			first = false;
+		}
+		text += " : " + visit(n.return_type) + "\n" + spaces() + "début\n" + indent(n.code) + spaces() + "fin\n";
 
 		return text;
 	}
