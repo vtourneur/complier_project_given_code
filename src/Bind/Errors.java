@@ -14,7 +14,7 @@ public class Errors {
 		}
 
 		public String getMessage() {
-			return "Function \"" + function_call.id + "\" undeclared.";
+			return "function \"" + function_call.id + "\" undeclared";
 		}
 	}
 
@@ -28,7 +28,7 @@ public class Errors {
 		}
 
 		public String getMessage() {
-			return "Variable \"" + variable + "\" undeclared.";
+			return "variable \"" + variable + "\" undeclared";
 		}
 	}
 
@@ -42,7 +42,7 @@ public class Errors {
 		}
 
 		public String getMessage() {
-			return "Redefinition of function \"" + definition.id + "\".";
+			return "redefinition of function \"" + definition.id + "\"";
 		}
 	}
 
@@ -56,7 +56,7 @@ public class Errors {
 		}
 
 		public String getMessage() {
-			return "Redeclaration of variable \"" + declaration.id + "\" in the same scope.";
+			return "redeclaration of variable \"" + declaration.id + "\" in the same scope";
 		}
 	}
 }

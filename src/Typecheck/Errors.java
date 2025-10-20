@@ -14,7 +14,7 @@ public class Errors {
 		}
 
 		public String getMessage() {
-			return "Too many arguments for function \"" + function_call.id + "\"";
+			return "too many arguments for function \"" + function_call.id + "\"";
 		}
 	}
 
@@ -28,7 +28,7 @@ public class Errors {
 		}
 
 		public String getMessage() {
-			return "Not enough arguments for function \"" + function_call.id + "\"";
+			return "not enough arguments for function \"" + function_call.id + "\"";
 		}
 	}
 
@@ -46,7 +46,7 @@ public class Errors {
 		}
 
 		public String getMessage() {
-			return "Invalid type for argument " + (argument_number + 1) + " of function \"" + function_call.id + "\": " + argument.type + " (expecting " + function_call.declaration.arguments.get(argument_number).type + ")";
+			return "invalid type for argument " + (argument_number + 1) + " of function \"" + function_call.id + "\": " + argument.type + " (expecting " + function_call.declaration.arguments.get(argument_number).type + ")";
 		}
 	}
 
@@ -62,7 +62,7 @@ public class Errors {
 		}
 
 		public String getMessage() {
-			return "Incompatible type for operator '" + op + "': " + opd_type;
+			return "incompatible type for operator '" + op + "': " + opd_type;
 		}
 	}
 
@@ -80,7 +80,7 @@ public class Errors {
 		}
 
 		public String getMessage() {
-			return "Incompatibles types for operator '" + op + "': " + left_type + " and " + right_type;
+			return "incompatibles types for operator '" + op + "': " + left_type + " and " + right_type;
 		}
 	}
 
@@ -94,7 +94,7 @@ public class Errors {
 		}
 
 		public String getMessage() {
-			return "Invalid type for assignation of variable \"" + assignation.variable +"\": " + assignation.value.type + " (expecting " + assignation.variable.declaration.type + ")";
+			return "invalid type for assignation of variable \"" + assignation.variable +"\": " + assignation.value.type + " (expecting " + assignation.variable.declaration.type + ")";
 		}
 	}
 
@@ -108,7 +108,7 @@ public class Errors {
 		}
 
 		public String getMessage() {
-			return "Invalid type for return of function \"" + return_.function.id +"\": " + return_.value.type + " (expecting " + return_.function.return_type + ")";
+			return "invalid type for return of function \"" + return_.function.id +"\": " + return_.value.type + " (expecting " + return_.function.return_type + ")";
 		}
 	}
 }
