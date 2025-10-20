@@ -51,7 +51,7 @@ public class AlgoPrinter extends Visitor<String> {
 	}
 
 	@Override
-	protected String visit(AST.Algo n) throws AlgoError.LocationError {
+	protected String visit(AST.Program n) throws AlgoError.LocationError {
 		String text = "";
 		for (AST.FunctionDefinition function : n.functions) {
 			text += visit(function);
@@ -93,7 +93,7 @@ public class AlgoPrinter extends Visitor<String> {
 		return text;
 	}
 
-	private String color_type(AST.ExpressionNode n) {
+	private String color_type(AST.Expression n) {
 		if (show_types) {
 			if (n.type != null) {
 				if (n.type == AST.BooleanType.get()) {
@@ -146,9 +146,9 @@ public class AlgoPrinter extends Visitor<String> {
 	}
 
 	@Override
-	protected String visit(AST.Code n) throws AlgoError.LocationError {
+	protected String visit(AST.StatementList n) throws AlgoError.LocationError {
 		String text = "";
-		for (AST.StatementNode stat : n.statements) {
+		for (AST.Statement stat : n.statements) {
 			text += spaces() + visit(stat) + "\n";
 		}
 		return text;
@@ -305,7 +305,7 @@ public class AlgoPrinter extends Visitor<String> {
 
 		text += "(";
 		boolean first = true;
-		for (AST.ExpressionNode arg : n.arguments) {
+		for (AST.Expression arg : n.arguments) {
 			if (!first) {
 				text += ", ";
 			}

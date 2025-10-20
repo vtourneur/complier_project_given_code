@@ -59,7 +59,7 @@ public class Binder extends Visitor<Void> {
 	}
 
 	@Override
-	protected Void visit(AST.Algo n) throws AlgoError.LocationError {
+	protected Void visit(AST.Program n) throws AlgoError.LocationError {
 		for (AST.FunctionDefinition function : n.functions) {
 			new_scope(function);
 		}
@@ -109,7 +109,7 @@ public class Binder extends Visitor<Void> {
 		AST.FunctionDefinition declaration = lookupFunction(n);
 		n.declaration = declaration;
 
-		for (AST.ExpressionNode arg : n.arguments) {
+		for (AST.Expression arg : n.arguments) {
 			visit(arg);
 		}
 

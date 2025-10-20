@@ -34,10 +34,10 @@ public class Errors {
 
 	public static class InvalidTypeFunctionArgument extends AlgoError.LocationError {
 		private AST.FunctionCall function_call;
-		private AST.ExpressionNode argument;
+		private AST.Expression argument;
 		private int argument_number;
 
-		public InvalidTypeFunctionArgument(AST.FunctionCall function_call, AST.ExpressionNode argument, int argument_number) {
+		public InvalidTypeFunctionArgument(AST.FunctionCall function_call, AST.Expression argument, int argument_number) {
 			super(argument.location);
 
 			this.function_call = function_call;
@@ -51,10 +51,10 @@ public class Errors {
 	}
 
 	public static class InvalidTypeUnaryOp extends AlgoError.LocationError {
-		private AST.TypeNode opd_type;
+		private AST.Type opd_type;
 		private String op;
 
-		public InvalidTypeUnaryOp(AST.ExpressionNode expression, AST.TypeNode opd_type, String op) {
+		public InvalidTypeUnaryOp(AST.Expression expression, AST.Type opd_type, String op) {
 			super(expression.location);
 
 			this.opd_type = opd_type;
@@ -67,11 +67,11 @@ public class Errors {
 	}
 
 	public static class InvalidTypeOp extends AlgoError.LocationError {
-		private AST.TypeNode left_type;
-		private AST.TypeNode right_type;
+		private AST.Type left_type;
+		private AST.Type right_type;
 		private String op;
 
-		public InvalidTypeOp(AST.ExpressionNode expression, AST.TypeNode left_type, AST.TypeNode right_type, String op) {
+		public InvalidTypeOp(AST.Expression expression, AST.Type left_type, AST.Type right_type, String op) {
 			super(expression.location);
 
 			this.left_type = left_type;

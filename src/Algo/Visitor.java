@@ -6,7 +6,7 @@ public abstract class Visitor<T> {
 		return n.accept(this);
 	}
 
-	protected T visit(AST.Algo n) throws AlgoError.LocationError {
+	protected T visit(AST.Program n) throws AlgoError.LocationError {
 		for (AST.FunctionDefinition function : n.functions) {
 			visit(function);
 		}
@@ -36,7 +36,7 @@ public abstract class Visitor<T> {
 		return null;
 	}
 
-	protected T visit(AST.Code n) throws AlgoError.LocationError {
+	protected T visit(AST.StatementList n) throws AlgoError.LocationError {
 		for (AST.Node stat : n.statements) {
 			visit(stat);
 		}

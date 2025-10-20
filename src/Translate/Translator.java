@@ -5,20 +5,20 @@ import java.util.List;
 
 public abstract class Translator {
 
-	public static SAlgo.AST.Program translate(Algo.AST.Algo n) throws AlgoError.LocationError {
+	public static SAlgo.AST.Program translate(Algo.AST.Program n) throws AlgoError.LocationError {
 		return TranslateAlgo.translate(n);
 	}
 
 	private static class TranslateAlgo extends Algo.Visitor<SAlgo.AST.Program> {
 
-		private static SAlgo.AST.Program translate(Algo.AST.Algo n) throws AlgoError.LocationError {
+		private static SAlgo.AST.Program translate(Algo.AST.Program n) throws AlgoError.LocationError {
 			TranslateAlgo translator = new TranslateAlgo();
 
 			return translator.visit(n);
 		}
 
 		@Override
-		protected SAlgo.AST.Program visit(Algo.AST.Algo n) throws AlgoError.LocationError {
+		protected SAlgo.AST.Program visit(Algo.AST.Program n) throws AlgoError.LocationError {
 			List<SAlgo.AST.Function> functions = new ArrayList<SAlgo.AST.Function>();
 
 			for (Algo.AST.FunctionDefinition function : n.functions) {
@@ -45,10 +45,10 @@ public abstract class Translator {
 		}
 	}
 
-	private static List<SAlgo.AST.Instruction> translateCode(Algo.AST.Code n, SAlgo.AST.TempVar.Builder tempVarBuilder, SAlgo.AST.Label.Builder labelBuilder) throws AlgoError.LocationError {
+	private static List<SAlgo.AST.Instruction> translateCode(Algo.AST.StatementList n, SAlgo.AST.TempVar.Builder tempVarBuilder, SAlgo.AST.Label.Builder labelBuilder) throws AlgoError.LocationError {
 		List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
-		for (Algo.AST.StatementNode statement : n.statements) {
+		for (Algo.AST.Statement statement : n.statements) {
 			instructions.addAll(TranslateStatement.translate(statement, tempVarBuilder, labelBuilder));
 		}
 
@@ -65,7 +65,7 @@ public abstract class Translator {
 			this.labelBuilder = labelBuilder;
 		}
 
-		private static List<SAlgo.AST.Instruction> translate(Algo.AST.StatementNode n, SAlgo.AST.TempVar.Builder tempVarBuilder, SAlgo.AST.Label.Builder labelBuilder) throws AlgoError.LocationError {
+		private static List<SAlgo.AST.Instruction> translate(Algo.AST.Statement n, SAlgo.AST.TempVar.Builder tempVarBuilder, SAlgo.AST.Label.Builder labelBuilder) throws AlgoError.LocationError {
 			TranslateStatement translator = new TranslateStatement(tempVarBuilder, labelBuilder);
 
 			return translator.visit(n);
@@ -156,7 +156,7 @@ public abstract class Translator {
 			this.tempVarBuilder = tempVarBuilder;
 		}
 
-		private static TranslatedExpression translate(Algo.AST.ExpressionNode n, SAlgo.AST.TempVar.Builder tempVarBuilder) throws AlgoError.LocationError {
+		private static TranslatedExpression translate(Algo.AST.Expression n, SAlgo.AST.TempVar.Builder tempVarBuilder) throws AlgoError.LocationError {
 			TranslateExpression translator = new TranslateExpression(tempVarBuilder);
 
 			return translator.visit(n);
@@ -196,7 +196,7 @@ public abstract class Translator {
 
 			List<SAlgo.AST.Argument> arguments = new ArrayList<SAlgo.AST.Argument>();
 
-			for (Algo.AST.ExpressionNode argument : n.arguments) {
+			for (Algo.AST.Expression argument : n.arguments) {
 				TranslatedExpression.GetResult expression = visit(argument).get(tempVarBuilder);
 
 				instructions.addAll(expression.instructions);

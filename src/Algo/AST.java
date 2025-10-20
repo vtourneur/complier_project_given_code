@@ -26,10 +26,10 @@ public abstract class AST {
 		public abstract <T> T accept(Visitor<T> v) throws AlgoError.LocationError;
 	}
 
-	public static class Algo extends Node {
+	public static class Program extends Node {
 		public List<FunctionDefinition> functions;
 
-		public Algo(Location location, List<FunctionDefinition> functions) {
+		public Program(Location location, List<FunctionDefinition> functions) {
 			super(location);
 
 			this.functions = functions;
@@ -44,12 +44,12 @@ public abstract class AST {
 	public static class FunctionDefinition extends Node {
 		public String id;
 		public List<VariableDeclaration> arguments;
-		public TypeNode return_type;
-		public Code code;
+		public Type return_type;
+		public StatementList code;
 		public SAlgo.AST.TempVar.Builder tempVarBuilder;
 		public SAlgo.AST.Label.Builder labelBuilder;
 
-		public FunctionDefinition(Location location, String id, List<VariableDeclaration> arguments, TypeNode return_type, Code code) {
+		public FunctionDefinition(Location location, String id, List<VariableDeclaration> arguments, Type return_type, StatementList code) {
 			super(location);
 
 			this.id = id;
@@ -66,13 +66,13 @@ public abstract class AST {
 		}
 	}
 
-	public static abstract class TypeNode extends Node {
-		public TypeNode(Location location) {
+	public static abstract class Type extends Node {
+		public Type(Location location) {
 			super(location);
 		}
 	}
 
-	public static class BooleanType extends TypeNode {
+	public static class BooleanType extends Type {
 		private static final BooleanType instance = new BooleanType();
 
 		private BooleanType() {
@@ -89,7 +89,7 @@ public abstract class AST {
 		}
 	}
 
-	public static class IntegerType extends TypeNode {
+	public static class IntegerType extends Type {
 		private static final IntegerType instance = new IntegerType();
 
 		private IntegerType() {
@@ -106,7 +106,7 @@ public abstract class AST {
 		}
 	}
 
-	public static class FloatType extends TypeNode {
+	public static class FloatType extends Type {
 		private static final FloatType instance = new FloatType();
 
 		private FloatType() {
@@ -123,10 +123,10 @@ public abstract class AST {
 		}
 	}
 
-	public static class Code extends Node {
-		public List<StatementNode> statements;
+	public static class StatementList extends Node {
+		public List<Statement> statements;
 
-		public Code(Location location, List<StatementNode> statements) {
+		public StatementList(Location location, List<Statement> statements) {
 			super(location);
 
 			this.statements = statements;
@@ -138,16 +138,16 @@ public abstract class AST {
 		}
 	}
 
-	public static abstract class StatementNode extends Node {
-		public StatementNode(Location location) {
+	public static abstract class Statement extends Node {
+		public Statement(Location location) {
 			super(location);
 		}
 	}
 
-	public static class ExpressionStatement extends StatementNode {
-		public ExpressionNode expression;
+	public static class ExpressionStatement extends Statement {
+		public Expression expression;
 
-		public ExpressionStatement(Location location, ExpressionNode expression) {
+		public ExpressionStatement(Location location, Expression expression) {
 			super(location);
 
 			this.expression = expression;
@@ -159,12 +159,12 @@ public abstract class AST {
 		}
 	}
 
-	public static class VariableDeclaration extends StatementNode {
+	public static class VariableDeclaration extends Statement {
 		public String id;
-		public TypeNode type;
+		public Type type;
 		public SAlgo.AST.TempVar temp;
 
-		public VariableDeclaration(Location location, String id, TypeNode type) {
+		public VariableDeclaration(Location location, String id, Type type) {
 			super(location);
 
 			this.id = id;
@@ -177,12 +177,12 @@ public abstract class AST {
 		}
 	}
 
-	public static class IfThenElse extends StatementNode {
-		public ExpressionNode cond;
-		public Code if_code;
-		public Code else_code;
+	public static class IfThenElse extends Statement {
+		public Expression cond;
+		public StatementList if_code;
+		public StatementList else_code;
 
-		public IfThenElse(Location location, ExpressionNode cond, Code if_code, Code else_code) {
+		public IfThenElse(Location location, Expression cond, StatementList if_code, StatementList else_code) {
 			super(location);
 
 			this.cond = cond;
@@ -196,11 +196,11 @@ public abstract class AST {
 		}
 	}
 
-	public static class While extends StatementNode {
-		public ExpressionNode cond;
-		public Code code;
+	public static class While extends Statement {
+		public Expression cond;
+		public StatementList code;
 
-		public While(Location location, ExpressionNode cond, Code code) {
+		public While(Location location, Expression cond, StatementList code) {
 			super(location);
 
 			this.cond = cond;
@@ -213,11 +213,11 @@ public abstract class AST {
 		}
 	}
 
-	public static class VariableAssignation extends StatementNode {
+	public static class VariableAssignation extends Statement {
 		public Variable variable;
-		public ExpressionNode value;
+		public Expression value;
 
-		public VariableAssignation(Location location, Variable variable, ExpressionNode value) {
+		public VariableAssignation(Location location, Variable variable, Expression value) {
 			super(location);
 
 			this.variable = variable;
@@ -230,11 +230,11 @@ public abstract class AST {
 		}
 	}
 
-	public static class Return extends StatementNode {
-		public ExpressionNode value;
+	public static class Return extends Statement {
+		public Expression value;
 		public FunctionDefinition function;
 
-		public Return(Location location, ExpressionNode value) {
+		public Return(Location location, Expression value) {
 			super(location);
 
 			this.value = value;
@@ -246,33 +246,18 @@ public abstract class AST {
 		}
 	}
 
-	public static abstract class ExpressionNode extends Node {
-		public ExpressionNode(Location location) {
+	public static abstract class Expression extends Node {
+		public Expression(Location location) {
 			super(location);
 		}
 
-		public TypeNode type;
+		public Type type;
 	}
 
-	public static class UnaryPlus extends ExpressionNode {
-		public ExpressionNode opd;
+	public static class UnaryPlus extends Expression {
+		public Expression opd;
 
-		public UnaryPlus(Location location, ExpressionNode opd) {
-			super(location);
-
-			this.opd = opd;
-		}
-
-		@Override
-		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
-			return v.visit(this);
-		}
-	}
-
-	public static class UnaryMinus extends ExpressionNode {
-		public ExpressionNode opd;
-
-		public UnaryMinus(Location location, ExpressionNode opd) {
+		public UnaryPlus(Location location, Expression opd) {
 			super(location);
 
 			this.opd = opd;
@@ -284,11 +269,26 @@ public abstract class AST {
 		}
 	}
 
-	public static class Addition extends ExpressionNode {
-		public ExpressionNode left;
-		public ExpressionNode right;
+	public static class UnaryMinus extends Expression {
+		public Expression opd;
 
-		public Addition(Location location, ExpressionNode left, ExpressionNode right) {
+		public UnaryMinus(Location location, Expression opd) {
+			super(location);
+
+			this.opd = opd;
+		}
+
+		@Override
+		public <T> T accept(Visitor<T> v) throws AlgoError.LocationError {
+			return v.visit(this);
+		}
+	}
+
+	public static class Addition extends Expression {
+		public Expression left;
+		public Expression right;
+
+		public Addition(Location location, Expression left, Expression right) {
 			super(location);
 
 			this.left = left;
@@ -301,11 +301,11 @@ public abstract class AST {
 		}
 	}
 
-	public static class Subtraction extends ExpressionNode {
-		public ExpressionNode left;
-		public ExpressionNode right;
+	public static class Subtraction extends Expression {
+		public Expression left;
+		public Expression right;
 
-		public Subtraction(Location location, ExpressionNode left, ExpressionNode right) {
+		public Subtraction(Location location, Expression left, Expression right) {
 			super(location);
 
 			this.left = left;
@@ -318,11 +318,11 @@ public abstract class AST {
 		}
 	 }
 
-	public static class Multiplication extends ExpressionNode {
-		public ExpressionNode left;
-		public ExpressionNode right;
+	public static class Multiplication extends Expression {
+		public Expression left;
+		public Expression right;
 
-		public Multiplication(Location location, ExpressionNode left, ExpressionNode right) {
+		public Multiplication(Location location, Expression left, Expression right) {
 			super(location);
 
 			this.left = left;
@@ -335,11 +335,11 @@ public abstract class AST {
 		}
 	}
 
-	public static class IntegerDivision extends ExpressionNode {
-		public ExpressionNode left;
-		public ExpressionNode right;
+	public static class IntegerDivision extends Expression {
+		public Expression left;
+		public Expression right;
 
-		public IntegerDivision(Location location, ExpressionNode left, ExpressionNode right) {
+		public IntegerDivision(Location location, Expression left, Expression right) {
 			super(location);
 
 			this.left = left;
@@ -352,11 +352,11 @@ public abstract class AST {
 		}
 	}
 
-	public static class Modulo extends ExpressionNode {
-		public ExpressionNode left;
-		public ExpressionNode right;
+	public static class Modulo extends Expression {
+		public Expression left;
+		public Expression right;
 
-		public Modulo(Location location, ExpressionNode left, ExpressionNode right) {
+		public Modulo(Location location, Expression left, Expression right) {
 			super(location);
 
 			this.left = left;
@@ -369,11 +369,11 @@ public abstract class AST {
 		}
 	}
 
-	public static class FloatDivision extends ExpressionNode {
-		public ExpressionNode left;
-		public ExpressionNode right;
+	public static class FloatDivision extends Expression {
+		public Expression left;
+		public Expression right;
 
-		public FloatDivision(Location location, ExpressionNode left, ExpressionNode right) {
+		public FloatDivision(Location location, Expression left, Expression right) {
 			super(location);
 
 			this.left = left;
@@ -386,11 +386,11 @@ public abstract class AST {
 		}
 	}
 
-	public static class GreaterThan extends ExpressionNode {
-		public ExpressionNode left;
-		public ExpressionNode right;
+	public static class GreaterThan extends Expression {
+		public Expression left;
+		public Expression right;
 
-		public GreaterThan(Location location, ExpressionNode left, ExpressionNode right) {
+		public GreaterThan(Location location, Expression left, Expression right) {
 			super(location);
 
 			this.left = left;
@@ -403,11 +403,11 @@ public abstract class AST {
 		}
 	}
 
-	public static class GreaterOrEqualThan extends ExpressionNode {
-		public ExpressionNode left;
-		public ExpressionNode right;
+	public static class GreaterOrEqualThan extends Expression {
+		public Expression left;
+		public Expression right;
 
-		public GreaterOrEqualThan(Location location, ExpressionNode left, ExpressionNode right) {
+		public GreaterOrEqualThan(Location location, Expression left, Expression right) {
 			super(location);
 
 			this.left = left;
@@ -420,11 +420,11 @@ public abstract class AST {
 		}
 	}
 
-	public static class LessThan extends ExpressionNode {
-		public ExpressionNode left;
-		public ExpressionNode right;
+	public static class LessThan extends Expression {
+		public Expression left;
+		public Expression right;
 
-		public LessThan(Location location, ExpressionNode left, ExpressionNode right) {
+		public LessThan(Location location, Expression left, Expression right) {
 			super(location);
 
 			this.left = left;
@@ -437,11 +437,11 @@ public abstract class AST {
 		}
 	}
 
-	public static class LessOrEqualThan extends ExpressionNode {
-		public ExpressionNode left;
-		public ExpressionNode right;
+	public static class LessOrEqualThan extends Expression {
+		public Expression left;
+		public Expression right;
 
-		public LessOrEqualThan(Location location, ExpressionNode left, ExpressionNode right) {
+		public LessOrEqualThan(Location location, Expression left, Expression right) {
 			super(location);
 
 			this.left = left;
@@ -454,11 +454,11 @@ public abstract class AST {
 		}
 	}
 
-	public static class Equal extends ExpressionNode {
-		public ExpressionNode left;
-		public ExpressionNode right;
+	public static class Equal extends Expression {
+		public Expression left;
+		public Expression right;
 
-		public Equal(Location location, ExpressionNode left, ExpressionNode right) {
+		public Equal(Location location, Expression left, Expression right) {
 			super(location);
 
 			this.left = left;
@@ -471,11 +471,11 @@ public abstract class AST {
 		}
 	}
 
-	public static class NotEqual extends ExpressionNode {
-		public ExpressionNode left;
-		public ExpressionNode right;
+	public static class NotEqual extends Expression {
+		public Expression left;
+		public Expression right;
 
-		public NotEqual(Location location, ExpressionNode left, ExpressionNode right) {
+		public NotEqual(Location location, Expression left, Expression right) {
 			super(location);
 
 			this.left = left;
@@ -488,11 +488,11 @@ public abstract class AST {
 		}
 	}
 
-	public static class And extends ExpressionNode {
-		public ExpressionNode left;
-		public ExpressionNode right;
+	public static class And extends Expression {
+		public Expression left;
+		public Expression right;
 
-		public And(Location location, ExpressionNode left, ExpressionNode right) {
+		public And(Location location, Expression left, Expression right) {
 			super(location);
 
 			this.left = left;
@@ -505,11 +505,11 @@ public abstract class AST {
 		}
 	}
 
-	public static class Or extends ExpressionNode {
-		public ExpressionNode left;
-		public ExpressionNode right;
+	public static class Or extends Expression {
+		public Expression left;
+		public Expression right;
 
-		public Or(Location location, ExpressionNode left, ExpressionNode right) {
+		public Or(Location location, Expression left, Expression right) {
 			super(location);
 
 			this.left = left;
@@ -522,10 +522,10 @@ public abstract class AST {
 		}
 	}
 
-	public static class Not extends ExpressionNode {
-		public ExpressionNode opd;
+	public static class Not extends Expression {
+		public Expression opd;
 
-		public Not(Location location, ExpressionNode opd) {
+		public Not(Location location, Expression opd) {
 			super(location);
 
 			this.opd = opd;
@@ -537,10 +537,10 @@ public abstract class AST {
 		}
 	}
 
-	public static class IntegerCast extends ExpressionNode {
-		public ExpressionNode opd;
+	public static class IntegerCast extends Expression {
+		public Expression opd;
 
-		public IntegerCast(Location location, ExpressionNode opd) {
+		public IntegerCast(Location location, Expression opd) {
 			super(location);
 
 			this.opd = opd;
@@ -553,10 +553,10 @@ public abstract class AST {
 		}
 	}
 
-	public static class FloatCast extends ExpressionNode {
-		public ExpressionNode opd;
+	public static class FloatCast extends Expression {
+		public Expression opd;
 
-		public FloatCast(Location location, ExpressionNode opd) {
+		public FloatCast(Location location, Expression opd) {
 			super(location);
 
 			this.opd = opd;
@@ -569,7 +569,7 @@ public abstract class AST {
 		}
 	}
 
-	public static class Variable extends ExpressionNode {
+	public static class Variable extends Expression {
 		public String id;
 		public VariableDeclaration declaration;
 
@@ -585,12 +585,12 @@ public abstract class AST {
 		}
 	}
 
-	public static class FunctionCall extends ExpressionNode {
+	public static class FunctionCall extends Expression {
 		public String id;
-		public List<ExpressionNode> arguments;
+		public List<Expression> arguments;
 		public FunctionDefinition declaration;
 
-		public FunctionCall(Location location, String id, List<ExpressionNode> arguments) {
+		public FunctionCall(Location location, String id, List<Expression> arguments) {
 			super(location);
 
 			this.id = id;
@@ -603,7 +603,7 @@ public abstract class AST {
 		}
 	}
 
-	public static class BooleanLiteral extends ExpressionNode {
+	public static class BooleanLiteral extends Expression {
 		public boolean value;
 
 		public BooleanLiteral(Location location, boolean value) {
@@ -618,7 +618,7 @@ public abstract class AST {
 		}
 	}
 
-	public static class IntegerLiteral extends ExpressionNode {
+	public static class IntegerLiteral extends Expression {
 		public int value;
 
 		public IntegerLiteral(Location location, int value) {
@@ -633,7 +633,7 @@ public abstract class AST {
 		}
 	}
 
-	public static class FloatLiteral extends ExpressionNode {
+	public static class FloatLiteral extends Expression {
 		public float value;
 
 		public FloatLiteral(Location location, float value) {

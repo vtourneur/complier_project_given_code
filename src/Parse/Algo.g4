@@ -1,12 +1,12 @@
 grammar Algo;
 
-algo: LF? (function LF)+ ;
+program: LF? (function LF)+ ;
 
 declarationList: (declaration (',' declaration)*)? ;
 
-function: FONCTION ID '(' declarationList ')' ':' type LF DÉBUT LF code return LF FIN ;
+function: FONCTION ID '(' declarationList ')' ':' type LF DÉBUT LF statements return LF FIN ;
 
-code: (statement LF)* ;
+statements: (statement LF)* ;
 
 statement
 	: assign      # StatAssignation
@@ -26,9 +26,9 @@ type
 	| RÉEL    # TypeFloat
 	;
 
-if: SI expression ALORS LF code (SINON LF code)? FSI ;
+if: SI expression ALORS LF statements (SINON LF statements)? FSI ;
 
-while: TANT_QUE expression FAIRE LF code FTQ ;
+while: TANT_QUE expression FAIRE LF statements FTQ ;
 
 return: RETOURNE expression ;
 

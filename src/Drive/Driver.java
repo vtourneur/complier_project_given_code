@@ -68,7 +68,7 @@ public class Driver {
 			CommonTokenStream tokens = new CommonTokenStream(lexer);
 			Parse.AlgoParser parser = new Parse.AlgoParser(tokens);
 
-			ParseTree tree = parser.algo();
+			ParseTree tree = parser.program();
 
 			if (print_cst) {
 				System.out.println(tree.toStringTree(parser));
@@ -76,7 +76,7 @@ public class Driver {
 			}
 
 			// Step 2
-			Algo.AST.Algo ast = Parse.ASTBuilder.build(tree);
+			Algo.AST.Program ast = Parse.ASTBuilder.build(tree);
 
 			if (print_ast) {
 				System.out.print(ast);
