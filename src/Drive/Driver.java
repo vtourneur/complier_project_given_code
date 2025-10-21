@@ -72,6 +72,7 @@ public class Driver {
 
 			if (print_cst) {
 				System.out.print(tree.toStringTree(parser));
+				System.exit(0);
 			}
 
 			// Step 2
@@ -79,6 +80,7 @@ public class Driver {
 
 			if (print_ast) {
 				System.out.print(ast);
+				System.exit(0);
 			}
 
 			// Step 3
@@ -86,6 +88,7 @@ public class Driver {
 
 			if (print_bound_ast) {
 				System.out.print(Print.AlgoPrinter.withOptions(true, false).print(ast));
+				System.exit(0);
 			}
 
 			// Step 4
@@ -93,6 +96,7 @@ public class Driver {
 
 			if (print_typed_ast) {
 				System.out.print(Print.AlgoPrinter.withOptions(false, true).print(ast));
+				System.exit(0);
 			}
 
 			// Step 5
