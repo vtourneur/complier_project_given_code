@@ -71,7 +71,7 @@ public class Driver {
 			ParseTree tree = parser.algo();
 
 			if (print_cst) {
-				System.out.print(tree.toStringTree(parser));
+				System.out.println(tree.toStringTree(parser));
 				System.exit(0);
 			}
 
