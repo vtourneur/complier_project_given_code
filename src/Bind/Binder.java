@@ -12,12 +12,12 @@ public class Binder extends Visitor<Void> {
 
 	private Binder previous;
 
-	public static void bind(AST.Node n) throws AlgoError.LocationError {
+	public static void bind(AST.Node n) {
 		Binder binder = new Binder();
 		binder.visit(n);
 	}
 
-	private void new_scope(AST.Node n) throws AlgoError.LocationError {
+	private void new_scope(AST.Node n) {
 		Binder binder = new Binder(this);
 		binder.visit(n);
 	}
@@ -34,7 +34,7 @@ public class Binder extends Visitor<Void> {
 		this.current_function = previous.current_function;
 	}
 
-	private AST.VariableDeclaration lookupVariable(AST.Variable variable) throws AlgoError.LocationError {
+	private AST.VariableDeclaration lookupVariable(AST.Variable variable) {
 		AST.VariableDeclaration declaration = variables.get(variable.id);
 
 		if (declaration != null) {
@@ -46,7 +46,7 @@ public class Binder extends Visitor<Void> {
 		}
 	}
 
-	private AST.FunctionDefinition lookupFunction(AST.FunctionCall function_call) throws AlgoError.LocationError {
+	private AST.FunctionDefinition lookupFunction(AST.FunctionCall function_call) {
 		AST.FunctionDefinition declaration = functions.get(function_call.id);
 
 		if (declaration != null) {
@@ -59,7 +59,7 @@ public class Binder extends Visitor<Void> {
 	}
 
 	@Override
-	protected Void visit(AST.Program n) throws AlgoError.LocationError {
+	protected Void visit(AST.Program n) {
 		for (AST.FunctionDefinition function : n.functions) {
 			new_scope(function);
 		}
@@ -68,7 +68,7 @@ public class Binder extends Visitor<Void> {
 	}
 
 	@Override
-	protected Void visit(AST.FunctionDefinition n) throws AlgoError.LocationError {
+	protected Void visit(AST.FunctionDefinition n) {
 		current_function = n;
 
 		for (AST.Node argument : n.arguments) {
@@ -86,7 +86,7 @@ public class Binder extends Visitor<Void> {
 
 
 	@Override
-	protected Void visit(AST.VariableDeclaration n) throws AlgoError.LocationError {
+	protected Void visit(AST.VariableDeclaration n) {
 		if (variables.put(n.id, n) != null) {
 			throw new Errors.VariableRedeclarationInSameScope(n);
 		}
@@ -97,7 +97,7 @@ public class Binder extends Visitor<Void> {
 	}
 
 	@Override
-	protected Void visit(AST.Variable n) throws AlgoError.LocationError {
+	protected Void visit(AST.Variable n) {
 		AST.VariableDeclaration declaration = lookupVariable(n);
 		n.declaration = declaration;
 
@@ -105,7 +105,7 @@ public class Binder extends Visitor<Void> {
 	}
 
 	@Override
-	protected Void visit(AST.FunctionCall n) throws AlgoError.LocationError {
+	protected Void visit(AST.FunctionCall n) {
 		AST.FunctionDefinition declaration = lookupFunction(n);
 		n.declaration = declaration;
 
@@ -117,7 +117,7 @@ public class Binder extends Visitor<Void> {
 	}
 
 	@Override
-	protected Void visit(AST.IfThenElse n) throws AlgoError.LocationError {
+	protected Void visit(AST.IfThenElse n) {
 		visit(n.cond);
 		new_scope(n.if_code);
 		new_scope(n.else_code);
@@ -126,7 +126,7 @@ public class Binder extends Visitor<Void> {
 	}
 
 	@Override
-	protected Void visit(AST.While n) throws AlgoError.LocationError {
+	protected Void visit(AST.While n) {
 		visit(n.cond);
 		new_scope(n.code);
 
@@ -134,7 +134,7 @@ public class Binder extends Visitor<Void> {
 	}
 
 	@Override
-	protected Void visit(AST.Return n) throws AlgoError.LocationError {
+	protected Void visit(AST.Return n) {
 		n.function = current_function;
 
 		visit(n.value);

@@ -1,6 +1,6 @@
 package AlgoError;
 
-public abstract class Error extends Exception {
+public abstract class Error extends RuntimeException {
 	public abstract String getMessage();
 
 	@Override

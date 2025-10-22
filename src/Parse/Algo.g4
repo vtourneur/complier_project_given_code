@@ -70,7 +70,7 @@ ALORS: 'alors' ;
 SINON: 'sinon' ;
 TANT_QUE: 'tant que' ;
 FAIRE: 'faire' ;
-LF: '\n'+ ;
+LF: ('\r'?'\n')+ ;
 VRAI: 'vrai' ;
 FAUX: 'faux' ;
 NOMBRE_ENTIER : [0-9]+ ;

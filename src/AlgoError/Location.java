@@ -35,6 +35,12 @@ public class Location {
 		this.end_column = tok.getCharPositionInLine() + tok.getText().length();
 	}
 
+	public Location(String filename, int line, int charPositionInLine) {
+		this.filename = filename;
+		this.start_line = line;
+		this.start_column = charPositionInLine;
+	}
+
 	public String toString() {
 		return filename + ":" + start_line + ":" + start_column;
 	}

@@ -65,8 +65,13 @@ public class Driver {
 			} catch (IOException e) {
 				throw new Errors.CantOpenFile(input_file);
 			}
+			lexer.removeErrorListeners();
+			lexer.addErrorListener(new Parse.Errors.ErrorListener());
+
 			CommonTokenStream tokens = new CommonTokenStream(lexer);
 			Parse.AlgoParser parser = new Parse.AlgoParser(tokens);
+			parser.removeErrorListeners();
+			parser.addErrorListener(new Parse.Errors.ErrorListener());
 
 			ParseTree tree = parser.program();
 

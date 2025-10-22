@@ -5,20 +5,20 @@ import java.util.List;
 
 public abstract class Translator {
 
-	public static SAlgo.AST.Program translate(Algo.AST.Program n) throws AlgoError.LocationError {
+	public static SAlgo.AST.Program translate(Algo.AST.Program n) {
 		return TranslateAlgo.translate(n);
 	}
 
 	private static class TranslateAlgo extends Algo.Visitor<SAlgo.AST.Program> {
 
-		private static SAlgo.AST.Program translate(Algo.AST.Program n) throws AlgoError.LocationError {
+		private static SAlgo.AST.Program translate(Algo.AST.Program n) {
 			TranslateAlgo translator = new TranslateAlgo();
 
 			return translator.visit(n);
 		}
 
 		@Override
-		protected SAlgo.AST.Program visit(Algo.AST.Program n) throws AlgoError.LocationError {
+		protected SAlgo.AST.Program visit(Algo.AST.Program n) {
 			List<SAlgo.AST.Function> functions = new ArrayList<SAlgo.AST.Function>();
 
 			for (Algo.AST.FunctionDefinition function : n.functions) {
@@ -31,21 +31,21 @@ public abstract class Translator {
 
 	private static class TranslateFunction extends Algo.Visitor<SAlgo.AST.Function> {
 
-		private static SAlgo.AST.Function translate(Algo.AST.FunctionDefinition n) throws AlgoError.LocationError {
+		private static SAlgo.AST.Function translate(Algo.AST.FunctionDefinition n) {
 			TranslateFunction translator = new TranslateFunction();
 
 			return translator.visit(n);
 		}
 
 		@Override
-		protected SAlgo.AST.Function visit(Algo.AST.FunctionDefinition n) throws AlgoError.LocationError {
+		protected SAlgo.AST.Function visit(Algo.AST.FunctionDefinition n) {
 			
 			List<SAlgo.AST.Instruction> instructions = translateCode(n.code, n.tempVarBuilder, n.labelBuilder);
 			return new SAlgo.AST.Function(n.id, instructions);
 		}
 	}
 
-	private static List<SAlgo.AST.Instruction> translateCode(Algo.AST.StatementList n, SAlgo.AST.TempVar.Builder tempVarBuilder, SAlgo.AST.Label.Builder labelBuilder) throws AlgoError.LocationError {
+	private static List<SAlgo.AST.Instruction> translateCode(Algo.AST.StatementList n, SAlgo.AST.TempVar.Builder tempVarBuilder, SAlgo.AST.Label.Builder labelBuilder) {
 		List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 		for (Algo.AST.Statement statement : n.statements) {
@@ -65,31 +65,31 @@ public abstract class Translator {
 			this.labelBuilder = labelBuilder;
 		}
 
-		private static List<SAlgo.AST.Instruction> translate(Algo.AST.Statement n, SAlgo.AST.TempVar.Builder tempVarBuilder, SAlgo.AST.Label.Builder labelBuilder) throws AlgoError.LocationError {
+		private static List<SAlgo.AST.Instruction> translate(Algo.AST.Statement n, SAlgo.AST.TempVar.Builder tempVarBuilder, SAlgo.AST.Label.Builder labelBuilder) {
 			TranslateStatement translator = new TranslateStatement(tempVarBuilder, labelBuilder);
 
 			return translator.visit(n);
 		}
 
 		@Override
-		protected List<SAlgo.AST.Instruction> visit(Algo.AST.VariableAssignation n) throws AlgoError.LocationError {
+		protected List<SAlgo.AST.Instruction> visit(Algo.AST.VariableAssignation n) {
 			TranslatedExpression expression = TranslateExpression.translate(n.value, tempVarBuilder);
 
 			return expression.store(n.variable.declaration.temp);
 		}
 
 		@Override
-		protected List<SAlgo.AST.Instruction> visit(Algo.AST.ExpressionStatement n) throws AlgoError.LocationError {
+		protected List<SAlgo.AST.Instruction> visit(Algo.AST.ExpressionStatement n) {
 			return new ArrayList<SAlgo.AST.Instruction>();
 		}
 
 		@Override
-		protected List<SAlgo.AST.Instruction> visit(Algo.AST.VariableDeclaration n) throws AlgoError.LocationError {
+		protected List<SAlgo.AST.Instruction> visit(Algo.AST.VariableDeclaration n) {
 			return new ArrayList<SAlgo.AST.Instruction>();
 		}
 
 		@Override
-		protected List<SAlgo.AST.Instruction> visit(Algo.AST.IfThenElse n) throws AlgoError.LocationError {
+		protected List<SAlgo.AST.Instruction> visit(Algo.AST.IfThenElse n) {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			TranslatedExpression.GetResult cond_expression = TranslateExpression.translate(n.cond, tempVarBuilder).get(tempVarBuilder);
@@ -113,7 +113,7 @@ public abstract class Translator {
 		}
 
 		@Override
-		protected List<SAlgo.AST.Instruction> visit(Algo.AST.While n) throws AlgoError.LocationError {
+		protected List<SAlgo.AST.Instruction> visit(Algo.AST.While n) {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			TranslatedExpression.GetResult cond_expression = TranslateExpression.translate(n.cond, tempVarBuilder).get(tempVarBuilder);
@@ -136,7 +136,7 @@ public abstract class Translator {
 		}
 
 		@Override
-		protected List<SAlgo.AST.Instruction> visit(Algo.AST.Return n) throws AlgoError.LocationError {
+		protected List<SAlgo.AST.Instruction> visit(Algo.AST.Return n) {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			TranslatedExpression.GetResult expression = TranslateExpression.translate(n.value, tempVarBuilder).get(tempVarBuilder);
@@ -156,42 +156,42 @@ public abstract class Translator {
 			this.tempVarBuilder = tempVarBuilder;
 		}
 
-		private static TranslatedExpression translate(Algo.AST.Expression n, SAlgo.AST.TempVar.Builder tempVarBuilder) throws AlgoError.LocationError {
+		private static TranslatedExpression translate(Algo.AST.Expression n, SAlgo.AST.TempVar.Builder tempVarBuilder) {
 			TranslateExpression translator = new TranslateExpression(tempVarBuilder);
 
 			return translator.visit(n);
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.IntegerLiteral n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.IntegerLiteral n) {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			return new TranslatedExpression(instructions, new SAlgo.AST.IntegerLiteral(n.value));
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.BooleanLiteral n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.BooleanLiteral n) {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			return new TranslatedExpression(instructions, new SAlgo.AST.BooleanLiteral(n.value));
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.FloatLiteral n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.FloatLiteral n) {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			return new TranslatedExpression(instructions, new SAlgo.AST.FloatLiteral(n.value));
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.Variable n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.Variable n) {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			return new TranslatedExpression(instructions, n.declaration.temp);
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.FunctionCall n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.FunctionCall n) {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			List<SAlgo.AST.Argument> arguments = new ArrayList<SAlgo.AST.Argument>();
@@ -207,12 +207,12 @@ public abstract class Translator {
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.UnaryPlus n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.UnaryPlus n) {
 			return visit(n.opd);
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.UnaryMinus n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.UnaryMinus n) {
 			TranslatedExpression.GetResult expression = visit(n.opd).get(tempVarBuilder);
 
 			if (n.type == Algo.AST.IntegerType.get()) {
@@ -225,7 +225,7 @@ public abstract class Translator {
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.Addition n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.Addition n) {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			TranslatedExpression.GetResult left_expression = visit(n.left).get(tempVarBuilder);
@@ -244,7 +244,7 @@ public abstract class Translator {
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.Subtraction n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.Subtraction n) {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			TranslatedExpression.GetResult left_result = visit(n.left).get(tempVarBuilder);
@@ -263,7 +263,7 @@ public abstract class Translator {
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.Multiplication n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.Multiplication n) {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			TranslatedExpression.GetResult left_result = visit(n.left).get(tempVarBuilder);
@@ -282,7 +282,7 @@ public abstract class Translator {
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.IntegerDivision n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.IntegerDivision n) {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			TranslatedExpression.GetResult left_result = visit(n.left).get(tempVarBuilder);
@@ -295,7 +295,7 @@ public abstract class Translator {
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.Modulo n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.Modulo n) {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			TranslatedExpression.GetResult left_result = visit(n.left).get(tempVarBuilder);
@@ -308,7 +308,7 @@ public abstract class Translator {
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.FloatDivision n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.FloatDivision n) {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			TranslatedExpression.GetResult left_result = visit(n.left).get(tempVarBuilder);
@@ -321,7 +321,7 @@ public abstract class Translator {
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.GreaterThan n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.GreaterThan n) {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			TranslatedExpression.GetResult left_result = visit(n.left).get(tempVarBuilder);
@@ -340,7 +340,7 @@ public abstract class Translator {
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.GreaterOrEqualThan n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.GreaterOrEqualThan n) {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			TranslatedExpression.GetResult left_result = visit(n.left).get(tempVarBuilder);
@@ -359,7 +359,7 @@ public abstract class Translator {
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.LessThan n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.LessThan n) {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			TranslatedExpression.GetResult left_result = visit(n.left).get(tempVarBuilder);
@@ -378,7 +378,7 @@ public abstract class Translator {
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.LessOrEqualThan n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.LessOrEqualThan n) {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			TranslatedExpression.GetResult left_result = visit(n.left).get(tempVarBuilder);
@@ -397,7 +397,7 @@ public abstract class Translator {
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.Equal n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.Equal n) {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			TranslatedExpression.GetResult left_result = visit(n.left).get(tempVarBuilder);
@@ -418,7 +418,7 @@ public abstract class Translator {
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.NotEqual n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.NotEqual n) {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			TranslatedExpression.GetResult left_result = visit(n.left).get(tempVarBuilder);
@@ -439,7 +439,7 @@ public abstract class Translator {
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.And n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.And n) {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			TranslatedExpression.GetResult left_result = visit(n.left).get(tempVarBuilder);
@@ -452,7 +452,7 @@ public abstract class Translator {
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.Or n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.Or n) {
 			List<SAlgo.AST.Instruction> instructions = new ArrayList<SAlgo.AST.Instruction>();
 
 			TranslatedExpression.GetResult left_result = visit(n.left).get(tempVarBuilder);
@@ -465,21 +465,21 @@ public abstract class Translator {
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.Not n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.Not n) {
 			TranslatedExpression.GetResult expression = visit(n.opd).get(tempVarBuilder);
 
 			return new TranslatedExpression(expression.instructions, new SAlgo.AST.Not(expression.argument));
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.IntegerCast n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.IntegerCast n) {
 			TranslatedExpression.GetResult expression = visit(n.opd).get(tempVarBuilder);
 
 			return new TranslatedExpression(expression.instructions, new SAlgo.AST.IntegerCast(expression.argument));
 		}
 
 		@Override
-		protected TranslatedExpression visit(Algo.AST.FloatCast n) throws AlgoError.LocationError {
+		protected TranslatedExpression visit(Algo.AST.FloatCast n) {
 			TranslatedExpression.GetResult expression = visit(n.opd).get(tempVarBuilder);
 
 			return new TranslatedExpression(expression.instructions, new SAlgo.AST.FloatCast(expression.argument));
