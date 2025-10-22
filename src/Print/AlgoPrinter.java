@@ -34,7 +34,7 @@ public class AlgoPrinter extends Visitor<String> {
 	}
 
 	protected String indent(AST.Node node) throws AlgoError.LocationError {
-		AlgoPrinter printer = new AlgoPrinter(indent + 1, show_bindings, show_types);
+		AlgoPrinter printer = new AlgoPrinter(indent + step, show_bindings, show_types);
 		return printer.visit(node);
 	}
 
