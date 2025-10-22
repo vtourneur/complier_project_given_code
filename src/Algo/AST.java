@@ -18,7 +18,7 @@ public abstract class AST {
 
 			try {
 				return printer.print(this);
-			} catch (Exception _) {
+			} catch (Exception e) {
 				return "";
 			}
 		}
