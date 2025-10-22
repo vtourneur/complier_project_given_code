@@ -1,0 +1,9 @@
+fonction comments() : entier
+début
+	a : entier /* an integer */
+	b : réel /* a float
+
+	a <- 0
+
+	retourne a
+fin
