@@ -1,4 +1,0 @@
-fonction ret() : réel
-début
-	retourne 3.0
-fin

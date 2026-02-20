@@ -1,9 +1,0 @@
-fonction calcul(x : entier) : booléen
-début
-	retourne x * x * x + x / x / (x + x) / x < 23 -----3 ou non 17 <= x * (x + x) * (1 + 2 + 3 - 4)
-fin
-
-fonction main() : booléen
-début
-	retourne calcul(4)
-fin

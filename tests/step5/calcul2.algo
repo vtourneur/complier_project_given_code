@@ -1,9 +1,0 @@
-fonction calcul(x : entier) : entier
-début
-	retourne (((x + x) + (x + x)) * ((x + x) + (x + x))) + (((x + x) + (x + x)) * ((x + x) + (x + x))) 
-fin
-
-fonction main() : entier
-début
-	retourne calcul(4)
-fin

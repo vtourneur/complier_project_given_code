@@ -1,5 +1,0 @@
-fonction f1(x : entier) : entier
-début
-	r : entier
-	r <- 5
-fin
