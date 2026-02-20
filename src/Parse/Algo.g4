@@ -2,79 +2,8 @@ grammar Algo;
 
 program: LF? (function LF)+ ;
 
-declarationList: (declaration (',' declaration)*)? ;
+// TODO complete the grammar
+function: ;
 
-function: FONCTION ID '(' declarationList ')' ':' type LF DÉBUT LF statements return LF FIN ;
-
-statements: (statement LF)* ;
-
-statement
-	: assign      # StatAssignation
-	| declaration # StatDeclaration
-	| expression  # StatExpression
-	| if          # StatIf
-	| while       # StatWhile
-	;
-
-assign: ID FLÈCHE_GAUCHE expression ;
-
-declaration: ID ':' type ;
-
-type
-	: BOOLÉEN # TypeBoolean
-	| ENTIER  # TypeInteger
-	| RÉEL    # TypeFloat
-	;
-
-if: SI expression ALORS LF statements (SINON LF statements)? FSI ;
-
-while: TANT_QUE expression FAIRE LF statements FTQ ;
-
-return: RETOURNE expression ;
-
-expression
-	: '(' expression ')'                                 # ExprParen
-	| ID                                                 # ExprID
-	| bool=(VRAI | FAUX)                                 # ExprBooleanLiteral
-	| NOMBRE_ENTIER                                      # ExprIntegerLiteral
-	| NOMBRE_RÉEL                                        # ExprFloatLiteral
-	| funCall                                            # ExprFunctionCall
-	| sign=('+' | '-') expression                        # ExprSign
-	| expression op=('*' | '÷' | 'mod' | '/') expression # ExprMultBinOp
-	| expression op=('+' | '-') expression               # ExprAddBinOp
-	| expression op=('=' | '!=' | '≠'
-		| '<' | '<=' | '≤' | '>' | '>='
-		| '≥') expression                                  # ExprComp
-	| NON expression                                     # ExprLogicalNot
-	| expression ET expression                           # ExprLogicalAnd
-	| expression OU expression                           # ExprLogicalOr
-	;
-
-funCall: ID '(' (expression (',' expression)*)? ')' ;
-
-FLÈCHE_GAUCHE: '<-' | '←' ;
-FONCTION: 'fonction' ;
-BOOLÉEN: 'booléen' ;
-ENTIER: 'entier' ;
-RÉEL: 'réel' ;
-NON: 'non' ;
-ET: 'et' ;
-OU: 'ou' ;
-DÉBUT: 'début' ;
-FIN: 'fin' ;
-FSI: 'fsi' ;
-FTQ: 'ftq' ;
-RETOURNE: 'retourne' ;
-SI: 'si' ;
-ALORS: 'alors' ;
-SINON: 'sinon' ;
-TANT_QUE: 'tant que' ;
-FAIRE: 'faire' ;
+// TODO complete the lexicon
 LF: ('\r'?'\n')+ ;
-VRAI: 'vrai' ;
-FAUX: 'faux' ;
-NOMBRE_ENTIER : [0-9]+ ;
-NOMBRE_RÉEL : [0-9]+'.'[0-9]* ;
-ID: [\p{Alpha}\p{General_Category=Other_Letter}_] [\p{Alnum}\p{General_Category=Other_Letter}_]* ;
-COMMENTAIRE : [ \t\r\n]* '/*' .*? '*/' -> skip;
-WS : [ \t\r]+ -> skip ;

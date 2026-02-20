@@ -42,8 +42,6 @@ public abstract class AST {
 		public List<VariableDeclaration> arguments;
 		public Type return_type;
 		public StatementList code;
-		public SAlgo.AST.TempVar.Builder tempVarBuilder;
-		public SAlgo.AST.Label.Builder labelBuilder;
 
 		public FunctionDefinition(Location location, String id, List<VariableDeclaration> arguments, Type return_type, StatementList code) {
 			super(location);
@@ -52,8 +50,6 @@ public abstract class AST {
 			this.arguments = arguments;
 			this.return_type = return_type;
 			this.code = code;
-			this.tempVarBuilder = new SAlgo.AST.TempVar.Builder();
-			this.labelBuilder = new SAlgo.AST.Label.Builder();
 		}
 
 		@Override
@@ -158,7 +154,6 @@ public abstract class AST {
 	public static class VariableDeclaration extends Statement {
 		public String id;
 		public Type type;
-		public SAlgo.AST.TempVar temp;
 
 		public VariableDeclaration(Location location, String id, Type type) {
 			super(location);

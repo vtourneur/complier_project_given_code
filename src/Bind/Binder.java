@@ -8,17 +8,8 @@ public class Binder extends Visitor<Void> {
 	private Environment<AST.VariableDeclaration> variables;
 	private Environment<AST.FunctionDefinition> functions;
 
-	private AST.FunctionDefinition current_function;
-
-	private Binder previous;
-
 	public static void bind(AST.Node n) {
 		Binder binder = new Binder();
-		binder.visit(n);
-	}
-
-	private void new_scope(AST.Node n) {
-		Binder binder = new Binder(this);
 		binder.visit(n);
 	}
 
@@ -27,118 +18,5 @@ public class Binder extends Visitor<Void> {
 		this.functions = new Environment<AST.FunctionDefinition>();
 	}
 
-	private Binder(Binder previous) {
-		this.variables = new Environment<AST.VariableDeclaration>();
-		this.functions = previous.functions;
-		this.previous = previous;
-		this.current_function = previous.current_function;
-	}
-
-	private AST.VariableDeclaration lookupVariable(AST.Variable variable) {
-		AST.VariableDeclaration declaration = variables.get(variable.id);
-
-		if (declaration != null) {
-			return declaration;
-		} else if (previous != null) {
-			return previous.lookupVariable(variable);
-		} else {
-			throw new Errors.UndeclaredVariable(variable);
-		}
-	}
-
-	private AST.FunctionDefinition lookupFunction(AST.FunctionCall function_call) {
-		AST.FunctionDefinition declaration = functions.get(function_call.id);
-
-		if (declaration != null) {
-			return declaration;
-		} else if (previous != null) {
-			return previous.lookupFunction(function_call);
-		} else {
-			throw new Errors.UndeclaredFunction(function_call);
-		}
-	}
-
-	@Override
-	protected Void visit(AST.Program n) {
-		for (AST.FunctionDefinition function : n.functions) {
-			new_scope(function);
-		}
-
-		return null;
-	}
-
-	@Override
-	protected Void visit(AST.FunctionDefinition n) {
-		current_function = n;
-
-		for (AST.Node argument : n.arguments) {
-			visit(argument);
-		}
-
-		if (functions.put(n.id, n) != null) {
-			throw new Errors.FunctionRedefinition(n);
-		}
-
-		visit(n.code);
-
-		return null;
-	}
-
-
-	@Override
-	protected Void visit(AST.VariableDeclaration n) {
-		if (variables.put(n.id, n) != null) {
-			throw new Errors.VariableRedeclarationInSameScope(n);
-		}
-
-		n.temp = current_function.tempVarBuilder.next();
-
-		return null;
-	}
-
-	@Override
-	protected Void visit(AST.Variable n) {
-		AST.VariableDeclaration declaration = lookupVariable(n);
-		n.declaration = declaration;
-
-		return null;
-	}
-
-	@Override
-	protected Void visit(AST.FunctionCall n) {
-		AST.FunctionDefinition declaration = lookupFunction(n);
-		n.declaration = declaration;
-
-		for (AST.Expression arg : n.arguments) {
-			visit(arg);
-		}
-
-		return null;
-	}
-
-	@Override
-	protected Void visit(AST.IfThenElse n) {
-		visit(n.cond);
-		new_scope(n.if_code);
-		new_scope(n.else_code);
-
-		return null;
-	}
-
-	@Override
-	protected Void visit(AST.While n) {
-		visit(n.cond);
-		new_scope(n.code);
-
-		return null;
-	}
-
-	@Override
-	protected Void visit(AST.Return n) {
-		n.function = current_function;
-
-		visit(n.value);
-
-		return null;
-	}
+	// TODO
 }
