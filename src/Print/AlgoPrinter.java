@@ -88,7 +88,7 @@ public class AlgoPrinter extends Visitor<String> {
 
 			first = false;
 		}
-		text += " : " + visit(n.return_type) + "\n" + spaces() + "début\n" + indent(n.code) + spaces() + "fin\n";
+		text += ") : " + visit(n.return_type) + "\n" + spaces() + "début\n" + indent(n.code) + spaces() + "fin\n";
 
 		return text;
 	}
